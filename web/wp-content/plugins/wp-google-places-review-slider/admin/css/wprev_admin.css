@@ -22,9 +22,9 @@ div#update_form_msg_div {
     display: none;
 }
 .wprevpro_btnicononlyhelp::before {
-    padding-top: 0px;
+    padding-top: 0;
     cursor: pointer;
-    margin-top: -2px;
+    margin-top: 0;
 }
 .badgeinfo {
     display: flex;
@@ -41,6 +41,26 @@ div#update_form_msg_div {
 }
 .badgeinfosetting.checkboxes label {
     cursor: pointer;
+}
+#wpfbr_new_template .badgeinfosetting:not(.checkboxes) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+#wpfbr_new_template .badgeinfosetting:not(.checkboxes) .bsetlabel {
+    flex: 0 0 auto;
+    margin: 0;
+}
+#wpfbr_new_template #upload_licon_button {
+    height: 32px;
+    min-height: 32px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+    vertical-align: middle;
 }
 .divmoreslidersettings {
     padding: 12px 4px 2px;
@@ -59,6 +79,17 @@ div#wpfbr_loading_prev_div {
 }
 div#wpfbr_preview_outer {
     padding-bottom: 30px;
+}
+div#wpfbr_preview_outer a.wprev_media_img_a,
+div#wpfbr_preview_outer a.wprev_media_img_a:hover,
+div#wpfbr_preview_outer a.wprev_media_img_a:active,
+div#wpfbr_preview_outer a.wprev_media_img_a:focus,
+div#wpfbr_preview_outer a.wprev_media_img_a:focus-visible {
+	border: none !important;
+	outline: none !important;
+	box-shadow: none !important;
+	color: inherit !important;
+	text-decoration: none !important;
 }
 img#loadingpreview {
     height: 20px;
@@ -87,8 +118,8 @@ span.nav-tab.nav-tab-active {
     cursor: pointer;
 }
 .dashicons-before::after {
-    padding-top: 3px;
-    padding-right: 0px;
+    padding-top: 0;
+    padding-right: 0;
 }
 .dashicons, .dashicons-before:after {
     font-family: dashicons;
@@ -105,7 +136,7 @@ span.nav-tab.nav-tab-active {
     width: 20px;
     height: 20px;
     font-size: 20px;
-    vertical-align: text-bottom;
+    vertical-align: middle;
     text-align: center;
     transition: color .1s ease-in;
 }
@@ -113,7 +144,7 @@ span.nav-tab.nav-tab-active {
     content: "\f139";
 }
 .dashicons-before:after, .dashicons-before:before {
-    vertical-align: text-bottom;
+    vertical-align: middle;
 }
 
 
@@ -247,7 +278,55 @@ div#setting-error-settings_updated {
 .popup-close:hover { color: #333; }
 
 #popup_bobytext2 {
-    font-weight: bold;
+    margin-top: 12px;
+    font-weight: normal;
+}
+#popup_review_list #popup_bobytext2 .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 28px;
+    min-height: 28px;
+    padding: 0 12px;
+    margin: 0 8px 8px 0;
+    box-sizing: border-box;
+    line-height: 1.2;
+    text-decoration: none;
+}
+#popup_review_list #popup_bobytext2 p {
+    margin: 12px 0 8px;
+}
+#popup_review_list #popup_bobytext2 .button.dashicons-before::before {
+    padding: 0;
+    margin: 0;
+    line-height: 1;
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+#popup_review_list #popup_bobytext2 a.button.dashicons-no {
+    background: #d63638;
+    border-color: #d63638;
+    color: #fff;
+}
+#popup_review_list #popup_bobytext2 a.button.dashicons-no:hover,
+#popup_review_list #popup_bobytext2 a.button.dashicons-no:focus {
+    background: #b32d2e;
+    border-color: #b32d2e;
+    color: #fff;
+}
+#popup_review_list #popup_bobytext2 a.button.dashicons-cart {
+    background: #2271b1;
+    border-color: #2271b1;
+    color: #fff;
+}
+#popup_review_list #popup_bobytext2 a.button.dashicons-cart:hover,
+#popup_review_list #popup_bobytext2 a.button.dashicons-cart:focus {
+    background: #135e96;
+    border-color: #135e96;
+    color: #fff;
 }
 /*---------------review list page-------------*/
 .editrev {
@@ -273,15 +352,30 @@ div#setting-error-settings_updated {
     margin-bottom: 20px;
 }
 .wpfbr_btnicononly {
-    padding-left: 4px !important;
-	padding-right: 3px !important;
+    width: 28px;
+    min-width: 28px;
+    max-width: 28px;
+    padding: 0 !important;
 }
 .dashicons-before::before {
-    padding-top: 3px;
+    padding-top: 0;
     padding-right: 2px;
 }
 #wpfb_review_list_pagination_bar {
     margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+#wpfb_review_list_pagination_bar .button,
+#wpfb_review_list_pagination_bar a.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    padding: 0 8px;
+    line-height: 1;
+    text-decoration: none;
 }
 a.button.blue_grey {
     background: #cccccc;
@@ -293,6 +387,35 @@ div#wpfbr_new_template {
     box-shadow: 0 1px 1px rgba(0,0,0,0.04);
     padding: 10px;
 	display: none;
+}
+#wpfbr_new_template input[type="text"],
+#wpfbr_new_template input[type="number"],
+#wpfbr_new_template select {
+    height: 32px;
+    min-height: 32px;
+    box-sizing: border-box;
+    line-height: 1.4;
+}
+#wpfbr_new_template select {
+    padding: 0 24px 0 8px;
+}
+#wpfbr_new_template .wp-picker-container .wp-color-result.button {
+    height: 32px;
+    min-height: 32px;
+    box-sizing: border-box;
+}
+#wpfbr_new_template table.form-table > tbody > tr.wpfbr_row:first-child th,
+#wpfbr_new_template table.form-table > tbody > tr.wpfbr_row:first-child td {
+    vertical-align: middle;
+}
+#wpfbr_new_template table.form-table > tbody > tr.wpfbr_row:first-child th {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    white-space: nowrap;
+}
+#wpfbr_new_template #wpfbr_template_title {
+    margin: 0;
+    vertical-align: middle;
 }
 .wpfbr_template_thumb{
     width: 200px;
@@ -333,6 +456,19 @@ input#wprevpro_filter_table_name {
 }
 div#wprevpro_list_pagination_bar {
     margin-top: 5px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+div#wprevpro_list_pagination_bar .button,
+div#wprevpro_list_pagination_bar a.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    padding: 0 8px;
+    line-height: 1;
+    text-decoration: none;
 }
 th.wprevpro_tablesort.manage-column {
     cursor: pointer;
@@ -371,10 +507,24 @@ font-size: 1.1em;
     color: #717171;
     font-size: 13px;
 }
-#wp_rev_maindiv .button, #wp_rev_maindiv .button-secondary {
+#wp_rev_maindiv .button,
+#wp_rev_maindiv .button-secondary,
+#wp_rev_maindiv a.button,
+#wp_rev_maindiv input.button,
+#wp_fb-settings .button,
+#wp_fb-settings .button-secondary,
+#wp_fb-settings a.button,
+#wp_fb-settings input.button {
     border-color: #ccc;
     background: #f6f7f7;
 	color: #505050;
+    height: 28px;
+    min-height: 28px;
+    max-height: 28px;
+    padding-top: 0;
+    padding-bottom: 0;
+    box-sizing: border-box;
+    line-height: 1;
 }
 img.wprev_headerimg {
     margin-bottom: 10px;
@@ -383,6 +533,32 @@ img.wprev_headerimg {
 #wp_rev_maindiv form p.description, #newreviewform p.description{
 	font-size:14px;
 	margin: .4em 0;
+}
+#wp_rev_maindiv #newtemplateform input[type="submit"].button,
+#wp_rev_maindiv #newtemplateform a.button,
+#wp_rev_maindiv #wpfbr_submittemplatebtn,
+#wp_rev_maindiv #wpfbr_addnewtemplate_cancel,
+#wp_rev_maindiv #wprevpro_addnewtemplate_update {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    min-height: 28px;
+    max-height: 28px;
+    padding: 0 12px;
+    margin: 0 6px 0 0;
+    box-sizing: border-box;
+    line-height: 1;
+    vertical-align: middle;
+    -webkit-appearance: none;
+    appearance: none;
+}
+#wp_rev_maindiv #newtemplateform input[type="submit"].button-primary,
+#wp_rev_maindiv #wpfbr_submittemplatebtn,
+#wp_rev_maindiv #wprevpro_addnewtemplate_update {
+    background: #2271b1;
+    border-color: #2271b1;
+    color: #fff;
 }
 .wppro_choose {
     margin-left: -5px;
@@ -405,6 +581,14 @@ span.locationlabel {
 .wprevdescription{
 font-size: 14px;
 color: #646970;
+}
+.wprevdescription a{
+color: #0073aa;
+text-decoration: none;
+}
+.wprevdescription a:hover{
+color: #005a87;
+text-decoration: underline;
 }
 .wprevloader {
 border: 5px solid #f3f3f3;
@@ -438,4 +622,63 @@ img.wprev_wpproimg {
 }
 tr.hiddenrow {
     background-color: #9c9c9c !important;
+}
+
+/* WP 7 admin: center dashicons in buttons */
+#wp_rev_maindiv .button.dashicons-before,
+#wp_rev_maindiv a.button.dashicons-before,
+#wp_rev_maindiv .button.dashicons-after,
+#wp_rev_maindiv a.button.dashicons-after,
+#wp_fb-settings .button.dashicons-before,
+#wp_fb-settings a.button.dashicons-before {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    line-height: 1.2;
+}
+
+#wp_rev_maindiv .button.dashicons-before::before,
+#wp_rev_maindiv a.button.dashicons-before::before,
+#wp_fb-settings .button.dashicons-before::before,
+#wp_fb-settings a.button.dashicons-before::before {
+    padding: 0;
+    margin: 0;
+    line-height: 1;
+    vertical-align: middle;
+    position: relative;
+    top: auto;
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+#wp_rev_maindiv .button.dashicons-after::after,
+#wp_rev_maindiv a.button.dashicons-after::after {
+    padding: 0;
+    margin: 0;
+    line-height: 1;
+    vertical-align: middle;
+    position: relative;
+    top: auto;
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+#wp_rev_maindiv .wpfbr_btnicononly.button.dashicons-before,
+#wp_rev_maindiv .wprevpro_btnicononlyhelp.button.dashicons-before {
+    padding: 0 !important;
+}
+
+#wp_rev_maindiv .wpfbr_margin10:has(> .button),
+#wp_rev_maindiv .wpfbr_margin10:has(> a.button),
+#wp_fb-settings .wpfbr_margin10:has(> .button),
+#wp_fb-settings .wpfbr_margin10:has(> a.button) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
 }
