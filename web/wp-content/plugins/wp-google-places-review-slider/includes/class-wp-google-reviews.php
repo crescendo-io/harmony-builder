@@ -70,7 +70,7 @@ class WP_Google_Reviews {
 	public function __construct() {
 
 		$this->_token = 'wp-google-reviews';
-		$this->version = '18.4';
+		$this->version = '18.7';
 		//using this for development
 		//$this->version = time();
 
@@ -326,6 +326,16 @@ class WP_Google_Reviews {
 		 * The class responsible for defining all actions that occur in the admin area.
 		 */
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-wp-google-reviews-admin.php';
+
+		/**
+		 * Analytics AJAX handlers.
+		 */
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-wp-google-reviews-analytics.php';
+
+		/**
+		 * Sample AI Analysis AJAX handlers.
+		 */
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-wp-google-reviews-ai.php';
 		
 		/**
 		 * The class responsible for reading html page
@@ -440,6 +450,23 @@ class WP_Google_Reviews {
 		$this->loader->add_action( 'wp_ajax_wpfbr_dfs_save_task_id', $plugin_admin, 'wpfbr_ajax_dfs_save_task_id' );
 		$this->loader->add_action( 'wp_ajax_wpfbr_dfs_update_task_status', $plugin_admin, 'wpfbr_ajax_dfs_update_task_status' );
 		$this->loader->add_action( 'wp_ajax_wpfbr_dfs_check_existing_task', $plugin_admin, 'wpfbr_ajax_dfs_check_existing_task' );
+
+		// Analytics page AJAX
+		$plugin_analytics = new WP_Google_Reviews_Analytics();
+		$this->loader->add_action( 'wp_ajax_wppro_get_overall_chart_data', $plugin_analytics, 'wppro_get_overall_chart_data' );
+		$this->loader->add_action( 'wp_ajax_wprevpro_analytics_volume', $plugin_analytics, 'wprevpro_ajax_analytics_volume' );
+		$this->loader->add_action( 'wp_ajax_wprevpro_analytics_platform', $plugin_analytics, 'wprevpro_ajax_analytics_platform' );
+		$this->loader->add_action( 'wp_ajax_wprevpro_analytics_platform_volume', $plugin_analytics, 'wprevpro_ajax_analytics_platform_volume' );
+		$this->loader->add_action( 'wp_ajax_wprevpro_analytics_rating_trends', $plugin_analytics, 'wprevpro_ajax_analytics_rating_trends' );
+
+		// Sample AI Analysis AJAX
+		$plugin_ai = new WP_Google_Reviews_AI();
+		$this->loader->add_action( 'wp_ajax_wprevpro_ai_get_latest_report', $plugin_ai, 'wprevpro_ai_get_latest_report_ajax' );
+		$this->loader->add_action( 'wp_ajax_wprevpro_ai_get_report', $plugin_ai, 'wprevpro_ai_get_report_ajax' );
+		$this->loader->add_action( 'wp_ajax_wprevpro_ai_list_reports', $plugin_ai, 'wprevpro_ai_list_reports_ajax' );
+		$this->loader->add_action( 'wp_ajax_wprevpro_ai_filters_options', $plugin_ai, 'wprevpro_ai_filters_options_ajax' );
+		$this->loader->add_action( 'wp_ajax_wprevpro_ai_delete_report', $plugin_ai, 'wprevpro_ai_delete_report_ajax' );
+		$this->loader->add_action( 'wp_ajax_wprevpro_ai_reviews_by_date', $plugin_ai, 'wprevpro_ai_reviews_by_date_ajax' );
 		
 		//add cron for cleaning up daily usage data
 		$this->loader->add_action( 'wpgoogle_daily_event', $plugin_admin, 'cleanup_daily_usage' );

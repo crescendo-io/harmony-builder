@@ -2,12 +2,12 @@
 # This file is distributed under the same license as the Plugins - CookieYes – Cookie Banner for Cookie Consent (Easy to setup GDPR/CCPA Compliant Cookie Notice) - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2025-10-23 11:36:44+0000\n"
+"PO-Revision-Date: 2026-09-12 17:46:56+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: GlotPress/4.0.3\n"
+"X-Generator: GlotPress/4.1.0\n"
 "Language: fr\n"
 "Project-Id-Version: Plugins - CookieYes – Cookie Banner for Cookie Consent (Easy to setup GDPR/CCPA Compliant Cookie Notice) - Stable (latest release)\n"
 
@@ -25,7 +25,7 @@ msgstr "Veuillez indiquer quelle extension"
 msgid "<a id=\"wt-cli-script-blocker-action\">%s</a>"
 msgstr "<a id=\"wt-cli-script-blocker-action\">%s</a>"
 
-#: lite/admin/modules/settings/includes/class-controller.php:263
+#: lite/admin/modules/settings/includes/class-controller.php:274
 msgid "Free"
 msgstr "Gratuit"
 
@@ -56,7 +56,7 @@ msgstr "Réinitialiser les paramètres"
 msgid "Modify/edit the content of the cookie consent bar."
 msgstr "Modifier/éditer le contenu de la barre de consentement aux cookies."
 
-#: legacy/admin/class-cookie-law-info-admin.php:373
+#: legacy/admin/class-cookie-law-info-admin.php:377
 msgid "Close consent bar"
 msgstr "Fermer la barre de consentement"
 
@@ -115,7 +115,7 @@ msgid "Are you sure?"
 msgstr "Confirmez-vous ?"
 
 #: legacy/admin/modules/cookie-scaner/views/scan-results.php:33
-#: lite/admin/dist/js/3.js:131
+#: lite/admin/dist/js/index.js:67119
 msgid "Total cookies"
 msgstr "Nombre total de cookies"
 
@@ -139,7 +139,7 @@ msgstr "Impossible de traiter votre demande"
 msgid "Cookie scan result for your website"
 msgstr "Résultat de l’analyse des cookies pour votre site"
 
-#: legacy/admin/modules/cookie-scaner/views/settings.php:195
+#: legacy/admin/modules/cookie-scaner/views/settings.php:196
 msgid "Cookie scanner"
 msgstr "Outil d’analyse des cookies"
 
@@ -163,15 +163,16 @@ msgstr "L’analyse a bien démarré"
 msgid "Scanner API is temporarily down please try again later."
 msgstr "L’API de l’outil d’analyse est temporairement indisponible, veuillez réessayer ultérieurement."
 
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1201
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1200
 msgid "Scan website for cookies"
 msgstr "Analyse des cookies sur le site"
 
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1164
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1163
 msgid "Why scan your website for cookies?"
 msgstr "Pourquoi analyser votre site pour les cookies ?"
 
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1029
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1017
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1030
 msgid "Invalid scan token"
 msgstr "Jeton d’analyse non valide"
 
@@ -296,7 +297,7 @@ msgstr "Nom du Cookie"
 msgid "Cookie Duration:"
 msgstr "Durée du Cookie"
 
-#: legacy/admin/partials/cookie-law-info-admin_settings.php:60
+#: legacy/admin/partials/cookie-law-info-admin_settings.php:62
 msgid "Cookie Compliance Made Easy"
 msgstr "La Conformité des Cookies Facile"
 
@@ -369,7 +370,7 @@ msgid "Disconnected from CookieYes"
 msgstr "Déconnexion de CookieYes"
 
 #: legacy/includes/class-cookie-law-info-cookieyes.php:174
-#: lite/admin/dist/js/7.js:47
+#: lite/admin/dist/js/index.js:81966
 msgid "Disconnect"
 msgstr "Déconnexion"
 
@@ -383,8 +384,8 @@ msgstr "Propulsé par"
 
 #: legacy/admin/modules/cookie-scaner/views/scan-results.php:73
 #: legacy/admin/modules/cookies/cookies.php:250
-#: legacy/public/modules/script-blocker/views/settings.php:166
-#: lite/admin/dist/js/4.js:191
+#: legacy/public/modules/script-blocker/views/settings.php:167
+#: lite/admin/dist/js/index.js:69316
 msgid "Category"
 msgstr "Catégorie"
 
@@ -428,7 +429,7 @@ msgstr "Adresse e-mail déjà vérifiée"
 #: legacy/includes/class-cookie-law-info-cookieyes.php:273
 #: legacy/includes/class-cookie-law-info-cookieyes.php:287
 #: legacy/includes/class-cookie-law-info-cookieyes.php:1071
-#: lite/admin/dist/js/7.js:47
+#: lite/admin/dist/js/index.js:82118
 msgid "Email"
 msgstr "Adresse e-mail"
 
@@ -449,7 +450,7 @@ msgid "Send password reset email"
 msgstr "Envoyer un e-mail de réinitialisation de mot de passe"
 
 #: legacy/admin/modules/cookie-scaner/cookie-scaner.php:443
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1215
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1214
 msgid "Connect & scan"
 msgstr "Se connecter et analyser"
 
@@ -471,7 +472,7 @@ msgstr "Nombre total d’URL"
 msgid "It might take a few minutes to a few hours to complete the scanning of your website. This depends on the number of pages to scan and the website speed. Once the scanning is complete, we will notify you by email."
 msgstr "L’analyse de votre site web peut durer de quelques minutes à quelques heures. Cela dépend du nombre de pages à analyser et de la vitesse du site. Une fois l’analyse terminée, nous vous en informerons par e-mail."
 
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1166
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1165
 msgid "Our cookie scanning solution lets you:"
 msgstr "Notre solution d’analyse des cookies vous permet de :"
 
@@ -545,7 +546,7 @@ msgid "View scan result"
 msgstr "Voir le résultat de l’analyse"
 
 #: legacy/admin/modules/cookie-scaner/cookie-scaner.php:307
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1210
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1209
 msgid "Scan again"
 msgstr "Analyser à nouveau"
 
@@ -652,19 +653,19 @@ msgstr "Saisissez votre adresse e-mail pour créer un compte CookieYes. En cliqu
 msgid "Term meta cannot be added to terms that are shared between taxonomies."
 msgstr "Les méta de termes ne peuvent pas être ajoutées à des termes partagés entre plusieurs taxonomies."
 
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1165
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1164
 msgid "Your website needs to obtain prior consent from your users before setting any cookies other than those required for the proper functioning of your website. Therefore, you need to identify and keep track of all the cookies used on your website."
 msgstr "Votre site doit recueillir un consentement préalable de vos utilisateurs et utilisatrices avant de déposer des cookies autres que ceux nécessaires à son bon fonctionnement. Vous devez donc tenir une liste des cookies utilisés sur votre site."
 
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1170
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1169
 msgid "Determine whether you need to comply with the data protection laws governing cookies. Eg:- EU’s GDPR, ePrivacy Directive (EU Cookie Law), California’s CCPA, etc."
 msgstr "Déterminer si vous devez vous conformer aux lois sur la protection des données régissant les cookies. Ex : RGPD de l’UE, la directive ePrivacy (loi sur les cookies de l’UE), CCPA de Californie, etc."
 
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1169
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1168
 msgid "Identify what personal data they collect and what are the other purposes they serve."
 msgstr "Identifier quelles données personnelles ils collectent et quels autres rôles ils jouent."
 
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1168
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1167
 msgid "Discover the first-party and third-party cookies that are being used on your website ( Limited upto 100 pages )."
 msgstr "Découvrir les cookies natifs et les cookies tiers utilisés sur votre site (limité à 100 pages)."
 
@@ -710,29 +711,31 @@ msgstr "Réviser le consentement"
 msgid "We do not collect any personal data when you submit this form. It's your feedback that we value."
 msgstr "Nous ne collectons aucune donnée personnelle lorsque vous envoyez ce formulaire. C’est votre commentaire que nous valorisons."
 
-#: legacy/admin/modules/cookies/views/necessary-settings.php:35
-#: legacy/admin/modules/cookies/views/non-necessary-settings.php:49
-#: legacy/admin/partials/cookie-law-info-privacy_overview.php:33
-#: lite/admin/dist/js/app.js:1745 lite/admin/dist/js/app.js:1757
-#: lite/admin/dist/js/app.js:1769
+#: legacy/admin/modules/cookies/views/necessary-settings.php:36
+#: legacy/admin/modules/cookies/views/non-necessary-settings.php:50
+#: legacy/admin/partials/cookie-law-info-privacy_overview.php:34
+#: lite/admin/dist/js/index.js:75959 lite/admin/dist/js/index.js:76089
+#: lite/admin/dist/js/index.js:77055 lite/admin/dist/js/index.js:83773
+#: lite/admin/dist/js/index.js:83871 lite/admin/dist/js/index.js:84296
+#: lite/admin/dist/js/index.js:84581
 msgid "Title"
 msgstr "Titre"
 
-#: legacy/admin/partials/cookie-law-info-admin_settings.php:48
+#: legacy/admin/partials/cookie-law-info-admin_settings.php:50
 msgid "Cookie bar is currently inactive"
 msgstr "La barre de cookie est actuellement inactive"
 
-#: legacy/public/modules/script-blocker/views/settings.php:200
-#: lite/admin/dist/js/3.js:239
+#: legacy/public/modules/script-blocker/views/settings.php:201
+#: lite/admin/dist/js/index.js:65926
 msgid "Inactive"
 msgstr "Inactif"
 
-#: legacy/public/modules/script-blocker/views/settings.php:163
-#: lite/admin/dist/js/4.js:191
+#: legacy/public/modules/script-blocker/views/settings.php:164
+#: lite/admin/dist/js/index.js:69436
 msgid "Name"
 msgstr "Références"
 
-#: legacy/public/modules/script-blocker/views/settings.php:122
+#: legacy/public/modules/script-blocker/views/settings.php:123
 msgid "Manage Script Blocking"
 msgstr "Gérer le blocage de script"
 
@@ -759,12 +762,13 @@ msgid "Status updated"
 msgstr "Statut mis à jour"
 
 #: legacy/includes/class-cookie-law-info-review-request.php:65
-#: lite/admin/modules/review-feedback/class-review-feedback.php:101
-#: lite/admin/dist/js/app.js:1685
+#: lite/admin/modules/review-feedback/class-review-feedback.php:100
+#: lite/admin/dist/js/index.js:66793
 msgid "Review now"
 msgstr "Noter maintenant"
 
 #: legacy/includes/class-cookie-law-info-review-request.php:63
+#: lite/admin/cross-promotion-banners/class-wbte-accessibility-banner.php:313
 msgid "Remind me later"
 msgstr "Me le rappeler ultérieurement"
 
@@ -782,11 +786,11 @@ msgstr "Le rendu avancé de script est actuellement désactivé. Cela doit être
 msgid "Advanced script rendering"
 msgstr "Rendu avancé de script"
 
-#: legacy/admin/partials/cookie-law-info-admin_settings.php:40
+#: legacy/admin/partials/cookie-law-info-admin_settings.php:42
 msgid "Cookie bar is currently active"
 msgstr "La barre de cookie est actuellement active"
 
-#: legacy/public/modules/script-blocker/views/settings.php:164
+#: legacy/public/modules/script-blocker/views/settings.php:165
 msgid "Disabled: Plugins will be rendered prior to obtaining consent."
 msgstr "Désactivé : Les extensions vont être traitées avant l’obtention du consentement"
 
@@ -794,12 +798,12 @@ msgstr "Désactivé : Les extensions vont être traitées avant l’obtention du
 msgid "Advanced script rendering will render the blocked scripts using javascript thus eliminating the need for a page refresh. It is also optimized for caching since there is no server-side processing after obtaining the consent."
 msgstr "Le rendu avancé de script va traiter les scripts bloqués en utilisant du javascript, permettant ainsi de se passer d’une actualisation de la page. Il est également optimisé pour la mise en cache étant donné qu’il n’y a aucun processus du côté du serveur afin d’obtenir le consentement."
 
-#: legacy/public/modules/script-blocker/views/settings.php:164
+#: legacy/public/modules/script-blocker/views/settings.php:165
 msgid "Enabled: Plugins will be blocked by default prior to obtaining user consent."
 msgstr "Activé : les extensions seront bloquées par défaut jusqu’à obtention de l’accord de l’utilisateur/utilisatrice."
 
 #. translators: %s: plugin help URL
-#: legacy/public/modules/script-blocker/views/settings.php:147
+#: legacy/public/modules/script-blocker/views/settings.php:148
 msgid "Below is the list of plugins currently supported for auto blocking. Plugins marked inactive are either not installed or activated on your website. Enabled plugins will be blocked by default on the front-end of your website prior to obtaining user consent and rendered respectively based on consent. <a href=\"%s\" target=\"_blank\">Read more.</a>"
 msgstr "La liste des extensions supportées pour la fonctionnalité de blocage automatique se trouve ci-dessous. Les extensions marquées inactives sont soit non installées soit inactives sur votre site. Les extensions actives seront bloquées par défaut sur l’interface de votre site jusqu’à obtenir le consentement de l’utilisateur ou de l’utilisatrice et traitées en fonction de ce consentement. <a href=\"%s\" target=\"_blank\">En savoir plus.</a>"
 
@@ -849,7 +853,7 @@ msgid "Show cookie bar as"
 msgstr "Afficher la barre de cookie en tant que"
 
 #: legacy/admin/views/admin-settings-buttons.php:353
-#: lite/admin/dist/js/app.js:1757
+#: lite/admin/dist/js/index.js:77107 lite/admin/dist/js/index.js:84648
 msgid "Checkbox"
 msgstr "Case à cocher"
 
@@ -881,7 +885,8 @@ msgstr "Fermer la barre de cookie"
 msgid "Close and Accept"
 msgstr "Fermer et Accepter"
 
-#: legacy/admin/modules/ccpa/ccpa.php:149
+#: legacy/admin/modules/ccpa/ccpa.php:149 lite/admin/dist/js/index.js:82473
+#: lite/admin/dist/js/index.js:82536
 msgid "GDPR"
 msgstr "RGPD"
 
@@ -892,9 +897,10 @@ msgstr "Sélectionner le type de loi"
 #: legacy/admin/modules/ccpa/ccpa.php:105
 #: legacy/admin/modules/cookie-scaner/cookie-scaner.php:317
 #: legacy/admin/modules/uninstall-feedback/uninstall-feedback.php:176
-#: lite/admin/dist/js/4.js:83 lite/admin/dist/js/4.js:191
-#: lite/admin/dist/js/5.js:70 lite/admin/dist/js/6.js:71
-#: lite/admin/dist/js/6.js:83 lite/admin/dist/js/7.js:47
+#: lite/admin/dist/js/index.js:67945 lite/admin/dist/js/index.js:68091
+#: lite/admin/dist/js/index.js:68544 lite/admin/dist/js/index.js:69405
+#: lite/admin/dist/js/index.js:69480 lite/admin/dist/js/index.js:69492
+#: lite/admin/dist/js/index.js:80557 lite/admin/dist/js/index.js:82148
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -922,65 +928,67 @@ msgstr "Le droit de refus dans le California Consumer Privacy Act donne aux cons
 msgid "Enable cookie bar"
 msgstr "Activer la barre de cookie"
 
+#: legacy/admin/partials/wt-cli-update-modals.php:36
 #: legacy/public/views/cookie-law-info_bar.php:34
+#: lite/admin/dist/js/index.js:30821 lite/admin/dist/js/index.js:66904
 msgid "Close"
 msgstr "Fermer"
 
-#: legacy/admin/modules/cookies/views/non-necessary-settings.php:39
+#: legacy/admin/modules/cookies/views/non-necessary-settings.php:40
 msgid "Default state"
 msgstr "État par défaut"
 
 #: legacy/admin/modules/cookies/cookies.php:603
 #: legacy/admin/modules/cookies/cookies.php:629
-#: legacy/admin/modules/cookies/views/non-necessary-settings.php:43
+#: legacy/admin/modules/cookies/views/non-necessary-settings.php:44
 msgid "If you enable this option, the category toggle button will be in the active state for cookie consent."
 msgstr "Si vous activez cette option, le bouton pour permuter la catégorie sera à l’état actif pour l’autorisation de cookie."
 
-#: legacy/admin/class-cookie-law-info-admin.php:461
+#: legacy/admin/class-cookie-law-info-admin.php:465
 msgid "Verdana"
 msgstr "Verdana"
 
-#: legacy/admin/class-cookie-law-info-admin.php:457
+#: legacy/admin/class-cookie-law-info-admin.php:461
 msgid "Trebuchet"
 msgstr "Trebuchet"
 
-#: legacy/admin/class-cookie-law-info-admin.php:453
+#: legacy/admin/class-cookie-law-info-admin.php:457
 msgid "Times New Roman"
 msgstr "Times New Roman"
 
-#: legacy/admin/class-cookie-law-info-admin.php:449
+#: legacy/admin/class-cookie-law-info-admin.php:453
 msgid "Tahoma"
 msgstr "Tahoma"
 
-#: legacy/admin/class-cookie-law-info-admin.php:445
+#: legacy/admin/class-cookie-law-info-admin.php:449
 msgid "Lucida"
 msgstr "Lucida"
 
-#: legacy/admin/class-cookie-law-info-admin.php:441
+#: legacy/admin/class-cookie-law-info-admin.php:445
 msgid "Helvetica"
 msgstr "Helvetica"
 
-#: legacy/admin/class-cookie-law-info-admin.php:437
+#: legacy/admin/class-cookie-law-info-admin.php:441
 msgid "Georgia, serif"
 msgstr "Georgia, serif"
 
-#: legacy/admin/class-cookie-law-info-admin.php:433
+#: legacy/admin/class-cookie-law-info-admin.php:437
 msgid "Arial Black"
 msgstr "Arial Black"
 
-#: legacy/admin/class-cookie-law-info-admin.php:429
+#: legacy/admin/class-cookie-law-info-admin.php:433
 msgid "Arial"
 msgstr "Arial"
 
-#: legacy/admin/class-cookie-law-info-admin.php:425
+#: legacy/admin/class-cookie-law-info-admin.php:429
 msgid "Serif"
 msgstr "Serif"
 
-#: legacy/admin/class-cookie-law-info-admin.php:421
+#: legacy/admin/class-cookie-law-info-admin.php:425
 msgid "Sans Serif"
 msgstr "Sans Serif"
 
-#: legacy/admin/class-cookie-law-info-admin.php:417
+#: legacy/admin/class-cookie-law-info-admin.php:421
 msgid "Default theme font"
 msgstr "Police par défaut du thème"
 
@@ -990,48 +998,48 @@ msgstr "Type de cookie"
 
 #: legacy/admin/modules/cookies/cookies.php:404
 #: legacy/admin/modules/cookies/cookies.php:405
-#: legacy/public/modules/script-blocker/views/settings.php:199
+#: legacy/public/modules/script-blocker/views/settings.php:200
 msgid "Non-necessary"
 msgstr "Non nécessaire"
 
 #: legacy/admin/modules/cookies/cookies.php:412
-#: legacy/admin/modules/cookies/cookies.php:413 lite/admin/dist/js/6.js:71
-#: lite/admin/dist/js/6.js:95
+#: legacy/admin/modules/cookies/cookies.php:413
+#: lite/admin/dist/js/index.js:67971 lite/admin/dist/js/index.js:79920
 msgid "Necessary"
 msgstr "Nécessaire"
 
 #: legacy/admin/modules/cookies/cookies.php:602
 #: legacy/admin/modules/cookies/cookies.php:628
-#: legacy/admin/modules/cookies/views/non-necessary-settings.php:41
-#: legacy/public/views/cookie-law-info_popup_content.php:7
+#: legacy/admin/modules/cookies/views/non-necessary-settings.php:42
+#: legacy/public/views/cookie-law-info_popup_content.php:12
 msgid "Disabled"
 msgstr "Désactivé"
 
 #: legacy/admin/modules/cookies/cookies.php:601
 #: legacy/admin/modules/cookies/cookies.php:627
-#: legacy/admin/modules/cookies/views/non-necessary-settings.php:40
-#: legacy/public/modules/script-blocker/views/settings.php:164
-#: legacy/public/views/cookie-law-info_popup_content.php:6
+#: legacy/admin/modules/cookies/views/non-necessary-settings.php:41
+#: legacy/public/modules/script-blocker/views/settings.php:165
+#: legacy/public/views/cookie-law-info_popup_content.php:11
 msgid "Enabled"
 msgstr "Activé"
 
-#: legacy/public/views/cookie-law-info_popup_content.php:5
+#: legacy/public/views/cookie-law-info_popup_content.php:10
 msgid "Always Enabled"
 msgstr "Toujours activé"
 
-#: legacy/admin/class-cookie-law-info-admin.php:403
+#: legacy/admin/class-cookie-law-info-admin.php:407
 msgid "Small"
 msgstr "Petit"
 
-#: legacy/admin/class-cookie-law-info-admin.php:399
+#: legacy/admin/class-cookie-law-info-admin.php:403
 msgid "Medium"
 msgstr "Moyen"
 
-#: legacy/admin/class-cookie-law-info-admin.php:395
+#: legacy/admin/class-cookie-law-info-admin.php:399
 msgid "Large"
 msgstr "Grand"
 
-#: legacy/admin/class-cookie-law-info-admin.php:391
+#: legacy/admin/class-cookie-law-info-admin.php:395
 msgid "Extra Large"
 msgstr "Très grand"
 
@@ -1040,11 +1048,11 @@ msgstr "Très grand"
 msgid "Settings Button"
 msgstr "Boutons des réglages"
 
-#: legacy/admin/modules/cookies/views/necessary-settings.php:26
+#: legacy/admin/modules/cookies/views/necessary-settings.php:27
 msgid "Necessary Cookie Settings"
 msgstr "Réglages des cookies nécessaires"
 
-#: legacy/admin/partials/cookie-law-info-privacy_overview.php:66
+#: legacy/admin/partials/cookie-law-info-privacy_overview.php:67
 msgid "Save Settings"
 msgstr "Enregistrer les réglages"
 
@@ -1052,9 +1060,9 @@ msgstr "Enregistrer les réglages"
 msgid "Cookie Sensitivity"
 msgstr "Sensibilité du cookie"
 
-#: legacy/admin/class-cookie-law-info-admin.php:196
-#: legacy/admin/class-cookie-law-info-admin.php:197
-#: legacy/admin/partials/cookie-law-info-privacy_overview.php:25
+#: legacy/admin/class-cookie-law-info-admin.php:200
+#: legacy/admin/class-cookie-law-info-admin.php:201
+#: legacy/admin/partials/cookie-law-info-privacy_overview.php:26
 msgid "Privacy Overview"
 msgstr "Aperçu de confidentialité"
 
@@ -1062,13 +1070,13 @@ msgstr "Aperçu de confidentialité"
 msgid "This is the cookie settings button rendering shortcode."
 msgstr "Voici le bouton des réglages des cookies qui permet d’afficher le code court."
 
-#: legacy/public/views/cookie-law-info_popup_content.php:8
-msgid "Show more"
-msgstr "Voir plus"
-
-#: legacy/public/views/cookie-law-info_popup_content.php:8
+#: legacy/public/views/cookie-law-info_popup_content.php:13
 msgid "Show less"
-msgstr "Voir moins"
+msgstr "Afficher moins"
+
+#: legacy/public/views/cookie-law-info_popup_content.php:13
+msgid "Show more"
+msgstr "Afficher plus"
 
 #: legacy/public/modules/shortcode/shortcode.php:100
 msgid "Manage your consent."
@@ -1102,12 +1110,12 @@ msgstr "ici"
 msgid "Click"
 msgstr "Cliquez"
 
-#: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:27
-#: lite/admin/dist/js/5.js:130 lite/admin/dist/js/6.js:95
+#: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:28
+#: lite/admin/dist/js/index.js:79981 lite/admin/dist/js/index.js:80246
 msgid "Delete"
 msgstr "Supprimer"
 
-#: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:26
+#: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:27
 msgid "Sample content"
 msgstr "Contenu de démonstration"
 
@@ -1131,7 +1139,7 @@ msgstr "Aucun consentement donné."
 msgid "Setup margin for above buttons"
 msgstr "Configurez la marge au dessus des boutons"
 
-#: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:96
+#: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:97
 msgid "Live preview"
 msgstr "Aperçu en direct"
 
@@ -1139,25 +1147,25 @@ msgstr "Aperçu en direct"
 msgid " to generate content for Cookie Policy page."
 msgstr "pour générer le contenu de la page de politique de cookies."
 
-#: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:92
+#: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:93
 msgid "Create Cookie Policy page"
 msgstr "Créer la page de politique de cookies"
 
-#: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:86
+#: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:87
 msgid "Update existing Cookie Policy page"
 msgstr "Mettre à jour la page de politique de cookies"
 
-#: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:47
+#: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:48
 msgid "Add new"
 msgstr "Ajouter"
 
-#: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:25
+#: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:26
 msgid "Sample heading"
 msgstr "Intertire de démonstration"
 
 #: legacy/admin/modules/cli-policy-generator/cli-policy-generator.php:97
 #: legacy/admin/modules/cli-policy-generator/cli-policy-generator.php:98
-#: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:21
+#: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:22
 msgid "Policy generator"
 msgstr "Générateur de politique"
 
@@ -1178,7 +1186,7 @@ msgstr "Impossible de traiter votre demande."
 msgid "Your current state:"
 msgstr "Votre état actuel :"
 
-#: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:51
+#: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:52
 msgid "Heading"
 msgstr "Titre"
 
@@ -1199,7 +1207,7 @@ msgid "Bottom Right"
 msgstr "En bas à droite"
 
 #: legacy/admin/views/admin-settings-messagebar.php:73
-#: lite/admin/dist/js/app.js:1781
+#: lite/admin/dist/js/index.js:76373 lite/admin/dist/js/index.js:85031
 msgid "Position"
 msgstr "Position"
 
@@ -1208,12 +1216,12 @@ msgid "Widget"
 msgstr "Widget"
 
 #: legacy/admin/views/admin-settings-messagebar.php:68
-#: lite/admin/dist/js/app.js:4392
+#: lite/admin/dist/js/index.js:82207
 msgid "Popup"
 msgstr "Fenêtre surgissante"
 
 #: legacy/admin/views/admin-settings-messagebar.php:67
-#: lite/admin/dist/js/app.js:4392
+#: lite/admin/dist/js/index.js:82206
 msgid "Banner"
 msgstr "Bannière"
 
@@ -1265,7 +1273,7 @@ msgstr "Oui"
 msgid "Size"
 msgstr "Taille"
 
-#: legacy/admin/modules/cookies/views/non-necessary-settings.php:34
+#: legacy/admin/modules/cookies/views/non-necessary-settings.php:35
 #: legacy/admin/views/admin-settings-buttons.php:76
 #: legacy/admin/views/admin-settings-buttons.php:162
 #: legacy/admin/views/admin-settings-buttons.php:326
@@ -1277,11 +1285,11 @@ msgstr "Taille"
 #: legacy/admin/views/admin-settings-general.php:80
 #: legacy/admin/views/admin-settings-general.php:87
 #: legacy/admin/views/admin-settings-messagebar.php:86
-#: legacy/public/modules/script-blocker/views/settings.php:162
+#: legacy/public/modules/script-blocker/views/settings.php:163
 msgid "No"
 msgstr "Non"
 
-#: legacy/admin/modules/cookies/views/non-necessary-settings.php:33
+#: legacy/admin/modules/cookies/views/non-necessary-settings.php:34
 #: legacy/admin/views/admin-settings-buttons.php:74
 #: legacy/admin/views/admin-settings-buttons.php:161
 #: legacy/admin/views/admin-settings-buttons.php:325
@@ -1301,7 +1309,7 @@ msgstr "Oui"
 #: legacy/admin/views/admin-settings-buttons.php:279
 #: legacy/admin/views/admin-settings-buttons.php:286
 #: legacy/admin/views/admin-settings-buttons.php:412
-#: lite/admin/dist/js/app.js:1745
+#: lite/admin/dist/js/index.js:76011 lite/admin/dist/js/index.js:84015
 msgid "URL"
 msgstr "URL"
 
@@ -1313,8 +1321,8 @@ msgstr "URL"
 msgid "Background colour"
 msgstr "Couleur d’arrière-plan"
 
-#: legacy/admin/class-cookie-law-info-admin.php:265
-#: lite/admin/class-admin.php:704 lite/admin/dist/js/app.js:1661
+#: legacy/admin/class-cookie-law-info-admin.php:269
+#: lite/admin/class-admin.php:925 lite/admin/dist/js/index.js:65357
 msgid "Support"
 msgstr "Support"
 
@@ -1364,7 +1372,9 @@ msgstr "Couleur du texte"
 #: legacy/admin/views/admin-settings-buttons.php:190
 #: legacy/admin/views/admin-settings-buttons.php:246
 #: legacy/admin/views/admin-settings-buttons.php:374
-#: lite/admin/dist/js/app.js:1709 lite/admin/dist/js/app.js:1721
+#: lite/admin/dist/js/index.js:75534 lite/admin/dist/js/index.js:76530
+#: lite/admin/dist/js/index.js:77187 lite/admin/dist/js/index.js:84725
+#: lite/admin/dist/js/index.js:85274
 msgid "Text"
 msgstr "Texte"
 
@@ -1373,8 +1383,8 @@ msgstr "Texte"
 msgid "Documentation"
 msgstr "Documentation"
 
-#: legacy/admin/modules/cookies/views/necessary-settings.php:53
-#: legacy/admin/modules/cookies/views/non-necessary-settings.php:92
+#: legacy/admin/modules/cookies/views/necessary-settings.php:54
+#: legacy/admin/modules/cookies/views/non-necessary-settings.php:93
 #: legacy/admin/views/admin-settings-save-button.php:11
 msgid "Update Settings"
 msgstr "Mettre à jour les réglages"
@@ -1458,16 +1468,17 @@ msgstr "Conformément aux dernières politiques GDPR, un consentement explicite 
 msgid "This is the \"read more\" link you customise above."
 msgstr "Voici le lien « en savoir plus » que vous personnalisez ci-dessus."
 
-#: legacy/admin/partials/cookie-law-info-admin_settings.php:71
+#: legacy/admin/partials/cookie-law-info-admin_settings.php:72
 #: legacy/admin/views/admin-settings-general.php:9
+#: lite/admin/dist/js/index.js:82156
 msgid "General"
 msgstr "Général"
 
-#: legacy/admin/partials/cookie-law-info-admin_settings.php:75
+#: legacy/admin/partials/cookie-law-info-admin_settings.php:76
 msgid "Help Guide"
 msgstr "Guide d’aide"
 
-#: legacy/admin/partials/cookie-law-info-admin_settings.php:72
+#: legacy/admin/partials/cookie-law-info-admin_settings.php:73
 msgid "Customise Cookie Bar"
 msgstr "Personnaliser la barre de cookie"
 
@@ -1495,21 +1506,22 @@ msgstr "Masquer automatiquement la barre de cookie si l’utilisateur fait défi
 msgid "Reload after Accept button click"
 msgstr "Recharger la page au clic sur le bouton de consentement"
 
-#: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:55
+#: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:56
 #: legacy/admin/modules/cookie-scaner/views/scan-results.php:74
 #: legacy/admin/modules/cookies/cookies.php:254
-#: legacy/admin/modules/cookies/views/necessary-settings.php:41
-#: legacy/admin/modules/cookies/views/non-necessary-settings.php:55
-#: legacy/public/modules/script-blocker/views/settings.php:168
+#: legacy/admin/modules/cookies/views/necessary-settings.php:42
+#: legacy/admin/modules/cookies/views/non-necessary-settings.php:56
+#: legacy/public/modules/script-blocker/views/settings.php:169
 #: legacy/public/modules/shortcode/shortcode.php:239
-#: lite/admin/dist/js/4.js:179 lite/admin/dist/js/4.js:191
+#: lite/admin/dist/js/index.js:68622 lite/admin/dist/js/index.js:69335
+#: lite/admin/dist/js/index.js:69457
 msgid "Description"
 msgstr "Description"
 
 #: legacy/admin/modules/cookie-scaner/views/scan-results.php:72
 #: legacy/admin/modules/cookies/cookies.php:251
 #: legacy/public/modules/shortcode/shortcode.php:236
-#: lite/admin/dist/js/4.js:179 lite/admin/dist/js/4.js:191
+#: lite/admin/dist/js/index.js:68618 lite/admin/dist/js/index.js:69293
 msgid "Duration"
 msgstr "Durée"
 
@@ -1520,7 +1532,7 @@ msgstr "Type"
 
 #: legacy/admin/modules/cookies/cookies.php:121
 #: legacy/public/modules/shortcode/shortcode.php:230
-#: lite/admin/dist/js/4.js:179
+#: lite/admin/dist/js/index.js:68614
 msgid "Cookie"
 msgstr "Cookie"
 
@@ -1536,13 +1548,13 @@ msgstr "Modifier le type de Cookie"
 msgid "Add New Cookie Type"
 msgstr "Ajouter un nouveau type de Cookie"
 
-#: legacy/admin/modules/cookies/cookies.php:120 lite/admin/dist/js/4.js:107
-#: lite/admin/dist/js/4.js:191 lite/admin/dist/js/4.js:215
-#: lite/admin/dist/js/app.js:1733
+#: legacy/admin/modules/cookies/cookies.php:120
+#: lite/admin/dist/js/index.js:69186 lite/admin/dist/js/index.js:76192
+#: lite/admin/dist/js/index.js:78978 lite/admin/dist/js/index.js:84850
 msgid "Cookie List"
 msgstr "Liste des Cookies"
 
-#: legacy/admin/partials/cookie-law-info-admin_settings.php:74
+#: legacy/admin/partials/cookie-law-info-admin_settings.php:75
 #: legacy/admin/views/admin-settings-advanced.php:8
 msgid "Advanced"
 msgstr "Avancé"
@@ -1570,19 +1582,22 @@ msgid "Font"
 msgstr "Police"
 
 #: legacy/admin/views/admin-settings-messagebar.php:25
-#: lite/admin/dist/js/app.js:1745
+#: lite/admin/dist/js/index.js:75971 lite/admin/dist/js/index.js:83817
+#: lite/admin/dist/js/index.js:83880
 msgid "Message"
 msgstr "Message"
 
 #: legacy/admin/views/admin-settings-messagebar.php:77
 #: legacy/admin/views/admin-settings-messagebar.php:175
-#: lite/admin/dist/js/app.js:1781
+#: lite/admin/dist/js/index.js:76401 lite/admin/dist/js/index.js:82316
+#: lite/admin/dist/js/index.js:85065
 msgid "Left"
 msgstr "Gauche"
 
 #: legacy/admin/views/admin-settings-messagebar.php:78
 #: legacy/admin/views/admin-settings-messagebar.php:174
-#: lite/admin/dist/js/app.js:1781
+#: lite/admin/dist/js/index.js:76418 lite/admin/dist/js/index.js:82317
+#: lite/admin/dist/js/index.js:85082
 msgid "Right"
 msgstr "Droite"
 
@@ -1605,16 +1620,16 @@ msgstr "Au chargement"
 msgid "On hide"
 msgstr "Au masquage"
 
-#: legacy/admin/class-cookie-law-info-admin.php:188
-#: legacy/admin/class-cookie-law-info-admin.php:189
-#: legacy/admin/class-cookie-law-info-admin.php:264
-#: legacy/admin/partials/cookie-law-info-admin_settings.php:31
-#: lite/admin/class-admin.php:705
+#: legacy/admin/class-cookie-law-info-admin.php:192
+#: legacy/admin/class-cookie-law-info-admin.php:193
+#: legacy/admin/class-cookie-law-info-admin.php:268
+#: legacy/admin/partials/cookie-law-info-admin_settings.php:33
+#: lite/admin/class-admin.php:926
 msgid "Settings"
 msgstr "Réglages"
 
-#: legacy/admin/class-cookie-law-info-admin.php:258
-#: legacy/admin/class-cookie-law-info-admin.php:297
+#: legacy/admin/class-cookie-law-info-admin.php:262
+#: legacy/admin/class-cookie-law-info-admin.php:301
 #: legacy/admin/modules/cookies/cookies.php:787
 msgid "Settings Updated."
 msgstr "Réglages mis à jour."
@@ -1644,27 +1659,27 @@ msgstr "Rechercher des cookies"
 msgid "View Cookie Type"
 msgstr "Voir le type de cookie"
 
-#: legacy/admin/modules/cookies/views/non-necessary-settings.php:68
+#: legacy/admin/modules/cookies/views/non-necessary-settings.php:69
 msgid "Print scripts in the head tag on the front end if above cookie settings is enabled and user has given consent."
 msgstr "Intégrer les scripts dans l’élément head en frontal, si le visiteur a donné son consentement à l’utilisation des cookies et si son navigateur permet leur usage."
 
-#: legacy/admin/modules/cookies/views/non-necessary-settings.php:75
+#: legacy/admin/modules/cookies/views/non-necessary-settings.php:76
 msgid "This script will be added right after the BODY section if the above settings is enabled and user has given consent."
 msgstr "Ce script sera ajouté juste après l’élément BODY si le réglage ci-dessus est activé et si le visiteur a donné son consentement."
 
-#: legacy/admin/modules/cookies/views/non-necessary-settings.php:82
+#: legacy/admin/modules/cookies/views/non-necessary-settings.php:83
 msgid "Print scripts before the closing body tag on the front end if above cookie settings is enabled and user has given consent."
 msgstr "Intégrer les scripts avant la fermeture de l’élément body en frontal, si le visiteur a donné son consentement à l’utilisation des cookies et si son navigateur permet leur usage."
 
-#: legacy/admin/modules/cookies/views/non-necessary-settings.php:61
+#: legacy/admin/modules/cookies/views/non-necessary-settings.php:62
 msgid "This script will be added to the page HEAD section if the above settings is enabled and user has give consent."
 msgstr "Ce script sera ajouté dans l’élément HEAD si le réglage ci-dessus est activé et si le visiteur a donné son consentement."
 
-#: legacy/admin/modules/cookies/views/non-necessary-settings.php:23
+#: legacy/admin/modules/cookies/views/non-necessary-settings.php:24
 msgid "Non-necessary Cookie Settings"
 msgstr "Réglages de cookies non indispensables"
 
-#: legacy/admin/modules/cookies/views/non-necessary-settings.php:32
+#: legacy/admin/modules/cookies/views/non-necessary-settings.php:33
 msgid "Enable Non-necessary Cookie"
 msgstr "Activer les cookies non indispensables"
 
@@ -1708,7 +1723,7 @@ msgstr "Depuis la marge externe de gauche"
 msgid "Tab Position"
 msgstr "Position de l’onglet"
 
-#: legacy/admin/partials/cookie-law-info-admin_settings.php:73
+#: legacy/admin/partials/cookie-law-info-admin_settings.php:74
 msgid "Customise Buttons"
 msgstr "Personnaliser les boutons"
 
@@ -1737,8 +1752,8 @@ msgstr "Recharger après l’événement d’acceptation lié au défilement ?"
 msgid "Milliseconds until hidden"
 msgstr "Millièmes de secondes avant le masquage"
 
-#: legacy/admin/class-cookie-law-info-admin.php:239
-#: legacy/admin/class-cookie-law-info-admin.php:275
+#: legacy/admin/class-cookie-law-info-admin.php:243
+#: legacy/admin/class-cookie-law-info-admin.php:279
 #: legacy/admin/modules/cli-policy-generator/classes/class-policy-generator-ajax.php:19
 #: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:24
 #: legacy/admin/modules/cookie-scaner/cookie-scaner.php:282
@@ -1748,7 +1763,7 @@ msgstr "Millièmes de secondes avant le masquage"
 #: legacy/includes/class-cookie-law-info-cookieyes.php:922
 #: legacy/public/modules/script-blocker/script-blocker.php:180
 #: legacy/public/modules/script-blocker/script-blocker.php:221
-#: legacy/public/modules/script-blocker/script-blocker.php:355
+#: legacy/public/modules/script-blocker/script-blocker.php:356
 #: legacy/public/modules/script-blocker/script-blocker.php:670
 msgid "You do not have sufficient permission to perform this operation"
 msgstr "Vous n’avez pas les droits suffisants pour exécuter cette opération."
@@ -1762,7 +1777,8 @@ msgid "Specify milliseconds (not seconds)"
 msgstr "Spécifiez en millisecondes (et non en secondes)"
 
 #: legacy/admin/modules/cookies/cookies.php:179
-#: legacy/admin/modules/cookies/cookies.php:190 lite/admin/dist/js/4.js:191
+#: legacy/admin/modules/cookies/cookies.php:190
+#: lite/admin/dist/js/index.js:69261
 msgid "Cookie ID"
 msgstr "ID du cookie :"
 
