@@ -322,9 +322,20 @@ foreach ($googleapisarray as $key =>$savedplace) {
 			),
 			'wprev_del_google_source'
 		);
+		$edit_url = wp_nonce_url(
+			add_query_arg(
+				array(
+					'page'    => 'wp_google-googleplacesapi',
+					'ract'    => 'edit',
+					'placeid' => $key,
+				),
+				admin_url( 'admin.php' )
+			),
+			'wprev_edit_google_api'
+		);
 		echo "<tr><td> ".esc_html(limit_text($tempbusiness)) ."</td><td>".$placeid_link."</td><td> Places API : ".esc_html($savedplace['google_location_sort']) ."</td><td> 
 		<a class='w3-button w3-red w3-padding-small' href='".esc_url( $delete_url )."'>Delete</a>
-		<a class='w3-button w3-dark-grey w3-padding-small' href='".$urlgoogleapi."&ract=edit&placeid=".urlencode($key)."'>Edit</a>
+		<a class='w3-button w3-dark-grey w3-padding-small' href='".esc_url( $edit_url )."'>Edit</a>
 		<a onclick='getgooglereviewsfunction(\"".esc_js($key)."\")' class='w3-button w3-green w3-padding-small' data-type='api' data-placeid='".esc_attr($key)."' data-place='".urlencode($tempbusiness)."' data-nhful='".urlencode($nhful)."'>Download Reviews</a>&nbsp;<img class='buttonloader2 loadinggifchoosepage' width='20' height='20' src='".plugin_dir_url( __FILE__ )."loading.gif' style='display:none;'><span class='googletestresults2'></span>
 		</td></tr>";
 

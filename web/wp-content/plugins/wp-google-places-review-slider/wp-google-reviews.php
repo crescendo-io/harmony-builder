@@ -16,7 +16,7 @@
  * Plugin Name:       WP Google Review Slider
  * Plugin URI:        https://wpreviewslider.com/
  * Description:       Display Google reviews on your site with a slider or grid. Reviews are saved locally on your server for fast loading. No address? No problem — works with service area businesses, multiple locations, and product reviews.
- * Version:           18.7
+ * Version:           18.13
  * Author:            LJ Apps
  * Author URI:        https://wpreviewslider.com
  * License:           GPL-2.0+
@@ -207,7 +207,9 @@ $filename2 = plugin_dir_path( __DIR__ ).'/wp-review-slider-pro/wp-review-slider-
 add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'wprevgoo_action_links' );
 function wprevgoo_action_links( $links )
 {
-    $links[] = '<a href="https://wpreviewslider.com/" target="_blank"><strong style="color: #009040; display: inline;">Go Pro!</strong></a>';
+    // Black Friday sale until the end of Dec 2, 2026 (site time), then back to "Go Pro!".
+    $pro_label = ( current_time( 'Y-m-d' ) <= '2026-12-02' ) ? __( '30% Off Black Friday Special', 'wp-google-reviews' ) : 'Go Pro!';
+    $links[] = '<a href="https://wpreviewslider.com/" target="_blank"><strong style="color: #009040; display: inline;">' . esc_html( $pro_label ) . '</strong></a>';
     return $links;
 }
 run_WP_Google_Reviews();

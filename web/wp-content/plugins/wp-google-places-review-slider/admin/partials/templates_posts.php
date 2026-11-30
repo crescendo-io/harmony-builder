@@ -91,14 +91,32 @@
 		$title = htmlentities($_POST['wpfbr_template_title']);
 		$template_type = htmlentities($_POST['wpfbr_template_type']);
 		$style = htmlentities($_POST['wprevpro_template_style']);
+		if ( $style !== '1' && $style !== '6' ) {
+			$style = '1';
+			if ( ! empty( $t_id ) ) {
+				$existing_style = $wpdb->get_var( $wpdb->prepare( "SELECT style FROM {$table_name} WHERE id = %d", absint( $t_id ) ) );
+				if ( $existing_style === '1' || $existing_style === '6' ) {
+					$style = $existing_style;
+				}
+			}
+		}
 		$display_num = htmlentities($_POST['wpfbr_t_display_num']);
 		$display_num_rows = htmlentities($_POST['wpfbr_t_display_num_rows']);
 		$display_order = htmlentities($_POST['wpfbr_t_display_order']);
 		$hide_no_text = htmlentities($_POST['wpfbr_t_hidenotext']);
 		$template_css = sanitize_textarea_field($_POST['wpfbr_template_css']);
 		
-		$createslider = htmlentities($_POST['wpfbr_t_createslider']);
-		$numslides = htmlentities($_POST['wpfbr_t_numslides']);
+		$createslider = sanitize_text_field( wp_unslash( $_POST['wpfbr_t_createslider'] ) );
+		if ( 'no' !== $createslider ) {
+			$createslider = 'yes';
+		}
+		$numslides = absint( $_POST['wpfbr_t_numslides'] );
+		if ( $numslides < 2 ) {
+			$numslides = 3;
+		}
+		if ( $numslides > 10 ) {
+			$numslides = 10;
+		}
 		
 		$read_more = sanitize_text_field($_POST['wprevpro_t_read_more']);
 		$read_more_text = sanitize_text_field($_POST['wprevpro_t_read_more_text']);
@@ -106,9 +124,9 @@
 		$review_same_height = sanitize_text_field($_POST['wprevpro_t_review_same_height']);
 		
 
-		$slidermobileview ="";
-		if(isset($_POST['wprevpro_slidermobileview'])){
-		$slidermobileview = sanitize_text_field($_POST['wprevpro_slidermobileview']);
+		$slidermobileview = '';
+		if ( isset( $_POST['wprevpro_slidermobileview'] ) && 'one' === sanitize_text_field( wp_unslash( $_POST['wprevpro_slidermobileview'] ) ) ) {
+			$slidermobileview = 'one';
 		}
 
 		
@@ -182,17 +200,23 @@
 		//more slider options.
 		$templatemiscarray['slideautodelay']=sanitize_text_field($_POST['wpfbr_t_slideautodelay']);
 		$templatemiscarray['slidespeed']=sanitize_text_field($_POST['wpfbr_t_slidespeed']);
-		if(isset($_POST['wprevpro_sliderautoplay'])){
-			$templatemiscarray['sliderautoplay']=sanitize_text_field($_POST['wprevpro_sliderautoplay']);
+		if ( isset( $_POST['wprevpro_sliderautoplay'] ) ) {
+			$templatemiscarray['sliderautoplay'] = sanitize_text_field( wp_unslash( $_POST['wprevpro_sliderautoplay'] ) );
 		}
-		if(isset($_POST['wprevpro_sliderhideprevnext'])){
-			$templatemiscarray['sliderhideprevnext']=sanitize_text_field($_POST['wprevpro_sliderhideprevnext']);
+		if ( isset( $_POST['wprevpro_sliderarrows'] ) ) {
+			$templatemiscarray['sliderhideprevnext'] = ( 'no' === sanitize_text_field( wp_unslash( $_POST['wprevpro_sliderarrows'] ) ) ) ? 'yes' : '';
+		} elseif ( isset( $_POST['wprevpro_sliderhideprevnext'] ) ) {
+			$templatemiscarray['sliderhideprevnext'] = sanitize_text_field( wp_unslash( $_POST['wprevpro_sliderhideprevnext'] ) );
 		}
-		if(isset($_POST['wprevpro_sliderhidedots'])){
-			$templatemiscarray['sliderhidedots']=sanitize_text_field($_POST['wprevpro_sliderhidedots']);
+		if ( isset( $_POST['wprevpro_sliderdots'] ) ) {
+			$templatemiscarray['sliderhidedots'] = ( 'no' === sanitize_text_field( wp_unslash( $_POST['wprevpro_sliderdots'] ) ) ) ? 'yes' : '';
+		} elseif ( isset( $_POST['wprevpro_sliderhidedots'] ) ) {
+			$templatemiscarray['sliderhidedots'] = sanitize_text_field( wp_unslash( $_POST['wprevpro_sliderhidedots'] ) );
 		}
-		if(isset($_POST['wprevpro_sliderfixedheight'])){
-			$templatemiscarray['sliderfixedheight']=sanitize_text_field($_POST['wprevpro_sliderfixedheight']);
+		if ( isset( $_POST['wprevpro_sliderheight'] ) ) {
+			$templatemiscarray['sliderfixedheight'] = ( 'no' === sanitize_text_field( wp_unslash( $_POST['wprevpro_sliderheight'] ) ) ) ? 'yes' : '';
+		} elseif ( isset( $_POST['wprevpro_sliderfixedheight'] ) ) {
+			$templatemiscarray['sliderfixedheight'] = sanitize_text_field( wp_unslash( $_POST['wprevpro_sliderfixedheight'] ) );
 		}
 		
 		$templatemiscarray['bbradius']=sanitize_text_field($_POST['wprevpro_t_bbradius']);
@@ -457,6 +481,7 @@ echo $dbmsg;
 	<span id="settingtab1" class="settingtab nav-tab cursorpointer gotopage1">General Settings</span>
 	<span id="settingtab2" class="settingtab nav-tab cursorpointer gotopage2">Filter Settings</span>
 	<span id="settingtab3" class="settingtab nav-tab cursorpointer gotopage3">Badge Settings</span>
+	<span id="settingtab5" class="settingtab nav-tab cursorpointer gotopage5"><?php _e( 'Header Options', 'wp-google-reviews' ); ?> <span style="background:#ff6b35;color:#fff;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:bold;margin-left:4px;">PRO</span></span>
 	<span id="settingtab4" class="settingtab nav-tab cursorpointer gotopage4">AI Summary <span style="background:#ff6b35;color:#fff;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:bold;margin-left:4px;">PRO</span></span>
 </h2>
 <table id="settingtable0" class="form-table settingstable ">
@@ -525,8 +550,24 @@ echo $dbmsg;
 							<div class="w3_wprs-col s6">
 								<div class="wprevpre_temp_label_row">
 									<select name="wprevpro_template_style" id="wprevpro_template_style">
-									  <option value="1" <?php if($currenttemplate->style=='1' || $currenttemplate->style==""){echo "selected";} ?>><?php _e('Style', 'wp-google-reviews'); ?> 1</option>
-									  <option value="6" <?php if($currenttemplate->style=='6'){echo "selected";} ?>><?php _e('Style', 'wp-google-reviews'); ?> 6</option>
+									<?php
+									$wprev_pro_only_styles = array( '2', '3', '4', '5', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17' );
+									for ( $wprev_style_num = 1; $wprev_style_num <= 17; $wprev_style_num++ ) {
+										$wprev_style_val = (string) $wprev_style_num;
+										$wprev_style_selected = ( $currenttemplate->style == $wprev_style_val || ( $wprev_style_val === '1' && $currenttemplate->style == '' ) );
+										$wprev_style_is_pro = in_array( $wprev_style_val, $wprev_pro_only_styles, true );
+										echo '<option value="' . esc_attr( $wprev_style_val ) . '"';
+										if ( $wprev_style_is_pro ) {
+											echo ' class="wprevpro-pro-style" style="color:#a7aaad;background-color:#fff;"';
+										} else {
+											echo ' style="color:#1d2327;background-color:#fff;"';
+										}
+										if ( $wprev_style_selected ) {
+											echo ' selected';
+										}
+										echo '>' . esc_html( sprintf( __( 'Style %d', 'wp-google-reviews' ), $wprev_style_num ) ) . '</option>';
+									}
+									?>
 									</select>
 									<a href="https://wpreviewslider.com/features/#templatedivid" target="_blank" rel="noopener noreferrer" style="font-size: 11px; margin-left: 8px; vertical-align: middle; display: inline-block; line-height: 1.2;"><?php echo wp_kses( __( 'Pro Version<br>Styles...', 'wp-google-reviews' ), array( 'br' => array() ) ); ?></a>
 								</div>
@@ -638,6 +679,7 @@ echo $dbmsg;
 							</div>
 						  </div>
 						  <div class="w3_wprs-col s6" id="">
+								<p id="wprevpro_pro_style_note" class="wprevpro-pro-style-note"><?php esc_html_e( 'Pro version only style', 'wp-google-reviews' ); ?></p>
 								<div class="w3_wprs-col" id="wprevpro_template_preview">
 
 								</div>
@@ -694,97 +736,215 @@ echo $dbmsg;
 			</tr>
 			
 			<?php
-			if(!isset($template_misc_array['sliderhideprevnext'])){
-					$template_misc_array['sliderhideprevnext']='';
+			if ( ! isset( $template_misc_array['sliderhideprevnext'] ) ) {
+				$template_misc_array['sliderhideprevnext'] = '';
 			}
-			if(!isset($template_misc_array['sliderautoplay'])){
-					$template_misc_array['sliderautoplay']='';
+			if ( ! isset( $template_misc_array['sliderautoplay'] ) ) {
+				$template_misc_array['sliderautoplay'] = '';
 			}
-			if(!isset($template_misc_array['slidespeed'])){
-					$template_misc_array['slidespeed']='';
+			if ( ! isset( $template_misc_array['slidespeed'] ) ) {
+				$template_misc_array['slidespeed'] = '';
 			}
-			if(!isset($template_misc_array['slideautodelay'])){
-					$template_misc_array['slideautodelay']='';
+			if ( ! isset( $template_misc_array['slideautodelay'] ) ) {
+				$template_misc_array['slideautodelay'] = '';
 			}
-			if(!isset($template_misc_array['sliderhidedots'])){
-					$template_misc_array['sliderhidedots']='';
+			if ( ! isset( $template_misc_array['sliderhidedots'] ) ) {
+				$template_misc_array['sliderhidedots'] = '';
 			}
-			if(!isset($template_misc_array['sliderhidedots'])){
-					$template_misc_array['sliderhidedots']='';
+			if ( ! isset( $template_misc_array['sliderfixedheight'] ) ) {
+				$template_misc_array['sliderfixedheight'] = '';
 			}
-			if(!isset($template_misc_array['sliderfixedheight'])){
-					$template_misc_array['sliderfixedheight']='';
-			}
+			$wprev_slider_arrows   = ( 'yes' === $template_misc_array['sliderhideprevnext'] ) ? 'no' : 'yes';
+			$wprev_slider_dots     = ( 'yes' === $template_misc_array['sliderhidedots'] ) ? 'no' : 'yes';
+			$wprev_slider_height   = ( 'yes' === $template_misc_array['sliderfixedheight'] ) ? 'no' : 'yes';
+			$wprev_slider_mobile   = ( 'one' === $currenttemplate->slidermobileview ) ? 'one' : 'stack';
+			$wprev_slider_autoplay = ( 'yes' === $template_misc_array['sliderautoplay'] ) ? 'yes' : 'no';
+			$wprev_slider_delay    = ( $template_misc_array['slideautodelay'] > 0 ) ? (string) $template_misc_array['slideautodelay'] : '5';
+			$wprev_slider_speed    = ( $template_misc_array['slidespeed'] > 0 ) ? $template_misc_array['slidespeed'] : '1';
+			$wprev_pro_slide_counts = array( 15, 20, 25, 30, 40, 50, 75, 100, 150, 200 );
+			$wprev_pro_badge        = '<span class="wprevpro-pro-badge">' . esc_html__( 'PRO', 'wp-google-reviews' ) . '</span>';
 			?>
 
 			<tr class="wpfbr_row">
-				<th scope="row"  style="min-width:220px">
-					<?php _e('Slider or Grid', 'wp-google-reviews'); ?><a class="wprevpro_helpicon_p wprevpro_btnicononlyhelp dashicons-before dashicons-editor-help"></a>
+				<th scope="row" style="min-width:220px">
+					<?php esc_html_e( 'Slider Or Grid', 'wp-google-reviews' ); ?><a class="wprevpro_helpicon_p wprevpro_btnicononlyhelp dashicons-before dashicons-editor-help"></a>
 				</th>
 				<td>
 					<div class="divtemplatestyles">
-						<label for="wpfbr_t_createslider"><?php _e('', 'wp-google-reviews'); ?>&nbsp;</label>
 						<select name="wpfbr_t_createslider" id="wpfbr_t_createslider">
-							<option value="no" <?php if($currenttemplate->createslider=="no"){echo "selected";} ?>><?php _e('Grid', 'wp-google-reviews'); ?></option>
-							<option value="yes" <?php if($currenttemplate->createslider=="yes"){echo "selected";} ?>><?php _e('Slider', 'wp-google-reviews'); ?></option>
+							<option value="no" <?php selected( $currenttemplate->createslider, 'no' ); ?>><?php esc_html_e( 'Grid', 'wp-google-reviews' ); ?></option>
+							<option value="yes" <?php selected( $currenttemplate->createslider, 'yes' ); ?>><?php esc_html_e( 'Slider - Normal', 'wp-google-reviews' ); ?></option>
+							<option value="sli" class="wprevpro-pro-style" style="color:#a7aaad;background-color:#fff;"><?php esc_html_e( 'Slider - Advanced', 'wp-google-reviews' ); ?></option>
 						</select>
 						&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-						<label for="wpfbr_t_display_num_rows"><?php _e('Total slides:', 'wp-google-reviews'); ?>&nbsp;</label>
-						<select name="wpfbr_t_numslides" id="wpfbr_t_numslides">
-							<option value="2" <?php if($currenttemplate->numslides=="2"){echo "selected";} ?>>2</option>
-							<option value="3" <?php if($currenttemplate->numslides=="3"){echo "selected";} ?>>3</option>
-							<option value="4" <?php if($currenttemplate->numslides=="4"){echo "selected";} ?>>4</option>
-							<option value="5" <?php if($currenttemplate->numslides=="5"){echo "selected";} ?>>5</option>
-							<option value="6" <?php if($currenttemplate->numslides=="6"){echo "selected";} ?>>6</option>
-							<option value="7" <?php if($currenttemplate->numslides=="7"){echo "selected";} ?>>7</option>
-							<option value="8" <?php if($currenttemplate->numslides=="8"){echo "selected";} ?>>8</option>
-							<option value="9" <?php if($currenttemplate->numslides=="9"){echo "selected";} ?>>9</option>
-							<option value="10" <?php if($currenttemplate->numslides=="10"){echo "selected";} ?>>10</option>
+						<label id="wpfbr_t_numslides_label" for="wpfbr_t_numslides" <?php echo ( 'no' === $currenttemplate->createslider || '' === $currenttemplate->createslider ) ? 'style="display:none;"' : ''; ?>><?php esc_html_e( 'How many total slides?', 'wp-google-reviews' ); ?></label>&nbsp;
+						<select name="wpfbr_t_numslides" id="wpfbr_t_numslides" <?php echo ( 'no' === $currenttemplate->createslider || '' === $currenttemplate->createslider ) ? 'style="display:none;"' : ''; ?>>
+							<?php
+							for ( $wprev_slide_count = 2; $wprev_slide_count <= 10; $wprev_slide_count++ ) {
+								echo '<option value="' . esc_attr( $wprev_slide_count ) . '" ' . selected( (string) $currenttemplate->numslides, (string) $wprev_slide_count, false ) . '>' . esc_html( $wprev_slide_count ) . '</option>';
+							}
+							foreach ( $wprev_pro_slide_counts as $wprev_slide_count ) {
+								echo '<option value="' . esc_attr( $wprev_slide_count ) . '" class="wprevpro-pro-style" disabled="disabled" style="color:#a7aaad;background-color:#fff;">' . esc_html( $wprev_slide_count ) . '</option>';
+							}
+							?>
 						</select>
-						&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-						<label for="wpfbr_t_slidespeed"><?php _e('Slide speed:', 'wp-google-reviews'); ?>&nbsp;</label>
-						<input id="wpfbr_t_slidespeed" type="number" name="wpfbr_t_slidespeed" placeholder="" value="<?php if($template_misc_array['slidespeed']>0){echo $template_misc_array['slidespeed'];} else {echo "1";}?>" style="width: 4em">
-						&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-						<label for="wpfbr_t_slideautodelay"><?php _e('Auto-play delay:', 'wp-google-reviews'); ?>&nbsp;</label>
-						<input id="wpfbr_t_slideautodelay" type="number" name="wpfbr_t_slideautodelay" placeholder="" value="<?php if($template_misc_array['slideautodelay']>0){echo $template_misc_array['slideautodelay'];} else {echo "5";}?>" style="width: 4em">
-						
-						
-					</div>
-					<div class="divmoreslidersettings">
-						<div class="badgeinfo">
-							<div class="badgeinfosetting checkboxes">
-							<input type="checkbox" id="wprevpro_slidermobileview" name="wprevpro_slidermobileview" value="one" <?php if($currenttemplate->slidermobileview){echo 'checked="checked"';}?>>
-							<label for="wprevpro_slidermobileview"> <?php _e('One review on mobile', 'wp-google-reviews'); ?></label>
-							</div>
-
-							<div class="badgeinfosetting checkboxes">
-							<input type="checkbox" id="wprevpro_sliderhideprevnext" name="wprevpro_sliderhideprevnext" value="yes" <?php if($template_misc_array['sliderhideprevnext']== "yes"){echo 'checked="checked"';}?>>
-							<label for="wprevpro_sliderhideprevnext"> <?php _e('Hide Prev/Next', 'wp-google-reviews'); ?></label>
-							</div>
-							
-							<div class="badgeinfosetting checkboxes">
-							<input type="checkbox" id="wprevpro_sliderhidedots" name="wprevpro_sliderhidedots" value="yes" <?php if($template_misc_array['sliderhidedots']== "yes"){echo 'checked="checked"';}?>>
-							<label for="wprevpro_sliderhidedots"> <?php _e('Hide Dots', 'wp-google-reviews'); ?></label>
-							</div>
-							
-							<div class="badgeinfosetting checkboxes">
-							<input type="checkbox" id="wprevpro_sliderautoplay" name="wprevpro_sliderautoplay" value="yes" <?php if($template_misc_array['sliderautoplay']== "yes"){echo 'checked="checked"';}?>>
-							<label for="wprevpro_sliderautoplay"> <?php _e('Auto-play', 'wp-google-reviews'); ?></label>
-							</div>
-							
-							<div class="badgeinfosetting checkboxes">
-							<input type="checkbox" id="wprevpro_sliderfixedheight" name="wprevpro_sliderfixedheight" value="yes" <?php if($template_misc_array['sliderfixedheight']== "yes"){echo 'checked="checked"';}?>>
-							<label for="wprevpro_animateHeight"> <?php _e('Static Height', 'wp-google-reviews'); ?></label>
-							</div>
-							
-						</div>
 					</div>
 					<p class="description">
-					<?php _e('Allows you to create a slide show with your reviews.', 'wp-google-reviews'); ?><br>
-
+						<?php esc_html_e( 'Allows you to create a slide show with your reviews. One slide equals one page of reviews.', 'wp-google-reviews' ); ?>
 					</p>
+					<p id="wprevpro_pro_slider_note" class="wprevpro-pro-style-note"><?php esc_html_e( 'Slider - Advanced is available in Pro.', 'wp-google-reviews' ); ?></p>
+				</td>
+			</tr>
 
-			
+			<tr class="wprevpro_row" id="slidersettingsrow" <?php echo ( 'no' === $currenttemplate->createslider ) ? 'style="display:none;"' : ''; ?>>
+				<th scope="row">
+					<?php esc_html_e( 'Slider Settings:', 'wp-google-reviews' ); ?>
+				</th>
+				<td>
+					<div class="w3_wprs-row slidersettingsdivs">
+						<div class="w3_wprs-col s12">
+							<div class="w3_wprs-col s4 slidersettingsdivtoprow"><?php esc_html_e( 'Autoplay Slides:', 'wp-google-reviews' ); ?></div>
+							<div class="w3_wprs-col s8">
+								<input type="radio" name="wprevpro_sliderautoplay" id="wprevpro_sliderautoplay1-radio" value="no" <?php checked( $wprev_slider_autoplay, 'no' ); ?>>
+								<label for="wprevpro_sliderautoplay1-radio"><?php esc_html_e( 'No', 'wp-google-reviews' ); ?></label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+								<input type="radio" name="wprevpro_sliderautoplay" id="wprevpro_sliderautoplay2-radio" value="yes" <?php checked( $wprev_slider_autoplay, 'yes' ); ?>>
+								<label for="wprevpro_sliderautoplay2-radio"><?php esc_html_e( 'Yes', 'wp-google-reviews' ); ?></label>
+								&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+								<label class="timedelay <?php echo ( 'yes' !== $wprev_slider_autoplay ) ? 'wprevhiddenClass' : ''; ?>" for="wpfbr_t_slideautodelay"><?php esc_html_e( 'Time delay between slides:', 'wp-google-reviews' ); ?></label>
+								<select class="timedelay <?php echo ( 'yes' !== $wprev_slider_autoplay ) ? 'wprevhiddenClass' : ''; ?>" name="wpfbr_t_slideautodelay" id="wpfbr_t_slideautodelay">
+									<option value="0" disabled="disabled"><?php esc_html_e( '0 sec', 'wp-google-reviews' ); ?></option>
+									<?php
+									$wprev_delay_options = array( '1', '3', '5', '7', '9', '11', '13', '15', '20', '25' );
+									if ( ! in_array( $wprev_slider_delay, $wprev_delay_options, true ) ) {
+										$wprev_delay_options[] = $wprev_slider_delay;
+										sort( $wprev_delay_options, SORT_NUMERIC );
+									}
+									foreach ( $wprev_delay_options as $wprev_delay_option ) {
+										echo '<option value="' . esc_attr( $wprev_delay_option ) . '" ' . selected( $wprev_slider_delay, $wprev_delay_option, false ) . '>' . esc_html( sprintf( /* translators: %s: number of seconds. */ __( '%s sec', 'wp-google-reviews' ), $wprev_delay_option ) ) . '</option>';
+									}
+									?>
+								</select>
+							</div>
+						</div>
+						<div class="w3_wprs-col s12">
+							<div class="w3_wprs-col s4 slidersettingsdiv"><?php esc_html_e( 'Slide Animation:', 'wp-google-reviews' ); ?></div>
+							<div class="w3_wprs-col s8 slidersettingsdivrt">
+								<input type="radio" name="wprevpro_sliderdirection" id="wprevpro_sliderdirection1-radio" value="horizontal" checked="checked">
+								<label for="wprevpro_sliderdirection1-radio"><?php esc_html_e( 'Horizontal', 'wp-google-reviews' ); ?></label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+								<span class="wprevpro-pro-locked">
+									<input type="radio" id="wprevpro_sliderdirection3-radio" value="fade" disabled="disabled">
+									<label for="wprevpro_sliderdirection3-radio"><?php esc_html_e( 'Fade', 'wp-google-reviews' ); ?></label>
+									<?php echo $wprev_pro_badge; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								</span>
+							</div>
+						</div>
+						<div class="w3_wprs-col s12">
+							<div class="w3_wprs-col s4 slidersettingsdiv"><?php esc_html_e( 'Show Navigation Arrows:', 'wp-google-reviews' ); ?></div>
+							<div class="w3_wprs-col s8 slidersettingsdivrt">
+								<input type="radio" name="wprevpro_sliderarrows" id="wprevpro_sliderarrows1-radio" value="yes" <?php checked( $wprev_slider_arrows, 'yes' ); ?>>
+								<label for="wprevpro_sliderarrows1-radio"><?php esc_html_e( 'Yes', 'wp-google-reviews' ); ?></label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+								<span class="wprevpro-pro-locked">
+									<input type="radio" id="wprevpro_sliderarrows3-radio" value="des" disabled="disabled">
+									<label for="wprevpro_sliderarrows3-radio"><?php esc_html_e( 'Desktop Only', 'wp-google-reviews' ); ?></label>
+									<?php echo $wprev_pro_badge; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+								<input type="radio" name="wprevpro_sliderarrows" id="wprevpro_sliderarrows2-radio" value="no" <?php checked( $wprev_slider_arrows, 'no' ); ?>>
+								<label for="wprevpro_sliderarrows2-radio"><?php esc_html_e( 'No', 'wp-google-reviews' ); ?></label>
+								&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+								<span class="wprevpro-pro-locked">
+									<label><?php esc_html_e( 'Color:', 'wp-google-reviews' ); ?></label>
+									<input type="text" value="" disabled="disabled" class="wprevpro-pro-color-placeholder" title="<?php esc_attr_e( 'Arrow color is available in Pro.', 'wp-google-reviews' ); ?>">
+									<?php echo $wprev_pro_badge; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								</span>
+							</div>
+						</div>
+						<div class="w3_wprs-col s12">
+							<div class="w3_wprs-col s4 slidersettingsdiv"><?php esc_html_e( 'Show Navigation Dots:', 'wp-google-reviews' ); ?></div>
+							<div class="w3_wprs-col s8 slidersettingsdivrt">
+								<input type="radio" name="wprevpro_sliderdots" id="wprevpro_sliderdots1-radio" value="yes" <?php checked( $wprev_slider_dots, 'yes' ); ?>>
+								<label for="wprevpro_sliderdots1-radio"><?php esc_html_e( 'Yes', 'wp-google-reviews' ); ?></label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+								<span class="wprevpro-pro-locked">
+									<input type="radio" id="wprevpro_sliderdots3-radio" value="des" disabled="disabled">
+									<label for="wprevpro_sliderdots3-radio"><?php esc_html_e( 'Desktop Only', 'wp-google-reviews' ); ?></label>
+									<?php echo $wprev_pro_badge; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+								<input type="radio" name="wprevpro_sliderdots" id="wprevpro_sliderdots2-radio" value="no" <?php checked( $wprev_slider_dots, 'no' ); ?>>
+								<label for="wprevpro_sliderdots2-radio"><?php esc_html_e( 'No', 'wp-google-reviews' ); ?></label>
+								&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+								<span class="wprevpro-pro-locked">
+									<label><?php esc_html_e( 'Color:', 'wp-google-reviews' ); ?></label>
+									<input type="text" value="" disabled="disabled" class="wprevpro-pro-color-placeholder" title="<?php esc_attr_e( 'Dot color is available in Pro.', 'wp-google-reviews' ); ?>">
+									<?php echo $wprev_pro_badge; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								</span>
+							</div>
+						</div>
+						<div class="w3_wprs-col s12">
+							<div class="w3_wprs-col s4 slidersettingsdiv"><?php esc_html_e( 'Change Height of Each Slide:', 'wp-google-reviews' ); ?></div>
+							<div class="w3_wprs-col s8 slidersettingsdivrt">
+								<input type="radio" name="wprevpro_sliderheight" id="wprevpro_sliderheight2-radio" value="no" <?php checked( $wprev_slider_height, 'no' ); ?>>
+								<label for="wprevpro_sliderheight2-radio"><?php esc_html_e( 'No', 'wp-google-reviews' ); ?></label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+								<input type="radio" name="wprevpro_sliderheight" id="wprevpro_sliderheight1-radio" value="yes" <?php checked( $wprev_slider_height, 'yes' ); ?>>
+								<label for="wprevpro_sliderheight1-radio"><?php esc_html_e( 'Yes', 'wp-google-reviews' ); ?></label>
+							</div>
+						</div>
+						<div class="w3_wprs-col s12">
+							<div class="w3_wprs-col s4 slidersettingsdiv"><?php esc_html_e( 'Animation Speed:', 'wp-google-reviews' ); ?></div>
+							<div class="w3_wprs-col s8 slidersettingsdivrt">
+								<input type="number" name="wpfbr_t_slidespeed" id="wpfbr_t_slidespeed" style="width: 4em;min-width: 4em;" min="0" step="0.1" value="<?php echo esc_attr( $wprev_slider_speed ); ?>">
+								<label for="wpfbr_t_slidespeed"><?php esc_html_e( 'How long (in seconds) the slider should animate between slides.', 'wp-google-reviews' ); ?></label>
+							</div>
+						</div>
+						<div class="w3_wprs-col s12 onepermobilerow">
+							<div class="w3_wprs-col s4 slidersettingsdiv"><?php esc_html_e( 'Mobile Slide View:', 'wp-google-reviews' ); ?></div>
+							<div class="w3_wprs-col s8 slidersettingsdivrt">
+								<input type="radio" name="wprevpro_slidermobileview" id="wprevpro_slidermobile2-radio" value="stack" <?php checked( $wprev_slider_mobile, 'stack' ); ?>>
+								<label for="wprevpro_slidermobile2-radio"><?php esc_html_e( 'Stack Reviews', 'wp-google-reviews' ); ?></label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+								<input type="radio" name="wprevpro_slidermobileview" id="wprevpro_slidermobile1-radio" value="one" <?php checked( $wprev_slider_mobile, 'one' ); ?>>
+								<label for="wprevpro_slidermobile1-radio"><?php esc_html_e( 'One Review per Slide', 'wp-google-reviews' ); ?></label>
+							</div>
+						</div>
+						<div class="w3_wprs-col s12 slickdiv wprevpro-pro-locked-heading wprevpro-pro-locked" <?php echo ( 'sli' !== $currenttemplate->createslider ) ? 'style="display:none;"' : ''; ?>>
+							<strong><?php esc_html_e( 'Advanced Slider', 'wp-google-reviews' ); ?></strong>
+							<?php echo $wprev_pro_badge; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						</div>
+						<div class="w3_wprs-col s12 slickdiv wprevpro-pro-locked" <?php echo ( 'sli' !== $currenttemplate->createslider ) ? 'style="display:none;"' : ''; ?>>
+							<div class="w3_wprs-col s4 slidersettingsdiv"><?php esc_html_e( 'Infinite Scroll:', 'wp-google-reviews' ); ?></div>
+							<div class="w3_wprs-col s8 slidersettingsdivrt">
+								<input type="checkbox" id="wprevpro_sli_infinite" value="yes" disabled="disabled">
+							</div>
+						</div>
+						<div class="w3_wprs-col s12 slickdiv wprevpro-pro-locked" <?php echo ( 'sli' !== $currenttemplate->createslider ) ? 'style="display:none;"' : ''; ?>>
+							<div class="w3_wprs-col s4 slidersettingsdiv"><?php esc_html_e( 'Scroll One Review:', 'wp-google-reviews' ); ?></div>
+							<div class="w3_wprs-col s8 slidersettingsdivrt">
+								<input type="checkbox" id="wprevpro_sli_slidestoscroll" value="yes" disabled="disabled">
+							</div>
+						</div>
+						<div class="w3_wprs-col s12 slickdiv wprevpro-pro-locked" <?php echo ( 'sli' !== $currenttemplate->createslider ) ? 'style="display:none;"' : ''; ?>>
+							<div class="w3_wprs-col s4 slidersettingsdiv"><?php esc_html_e( 'Center Mode:', 'wp-google-reviews' ); ?></div>
+							<div class="w3_wprs-col s8 slidersettingsdivrt">
+								<input type="checkbox" id="wprevpro_sli_centermode" value="yes" disabled="disabled">
+								&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+								<label for="wprevpro_sli_centermode_padding"><?php esc_html_e( 'Center Padding:', 'wp-google-reviews' ); ?></label>
+								<input type="number" style="width: 4em;min-width: 4em;" id="wprevpro_sli_centermode_padding" value="60" disabled="disabled">
+							</div>
+						</div>
+						<div class="w3_wprs-col s12 slickdiv wprevpro-pro-locked" <?php echo ( 'sli' !== $currenttemplate->createslider ) ? 'style="display:none;"' : ''; ?>>
+							<div class="w3_wprs-col s4 slidersettingsdiv"><?php esc_html_e( 'Avatar Navigation:', 'wp-google-reviews' ); ?></div>
+							<div class="w3_wprs-col s8 slidersettingsdivrt">
+								<input type="checkbox" id="wprevpro_sli_avatarnav" value="yes" disabled="disabled">
+							</div>
+						</div>
+						<div class="w3_wprs-col s12 slickdiv wprevpro-pro-locked" <?php echo ( 'sli' !== $currenttemplate->createslider ) ? 'style="display:none;"' : ''; ?>>
+							<div class="w3_wprs-col s4 slidersettingsdiv"><?php esc_html_e( 'Responsive Breakpoints:', 'wp-google-reviews' ); ?></div>
+							<div class="w3_wprs-col s8 slidersettingsdivrt">
+								<label for="wprevpro_sli_bp_tablet"><?php esc_html_e( 'Tablet (px):', 'wp-google-reviews' ); ?></label>
+								<input type="number" style="width: 5em;min-width: 5em;" id="wprevpro_sli_bp_tablet" value="992" disabled="disabled">
+								&nbsp;&nbsp;
+								<label for="wprevpro_sli_bp_mobile"><?php esc_html_e( 'Mobile (px):', 'wp-google-reviews' ); ?></label>
+								<input type="number" style="width: 5em;min-width: 5em;" id="wprevpro_sli_bp_mobile" value="600" disabled="disabled">
+							</div>
+						</div>
+					</div>
 				</td>
 			</tr>
 			
@@ -1196,13 +1356,67 @@ if(!isset($template_misc_array['bimgsize'])){
 			<tr class="wprevpro_row">
 				<th scope="row" colspan="2">
 				<span class="nextprevbtn w3-green button button-secondary dashicons-before dashicons-arrow-left gotopage2">Previous</span>
-				<span class="nextprevbtn w3-green button button-secondary dashicons-before dashicons-arrow-right-after gotopage4">Next</span>
+				<span class="nextprevbtn w3-green button button-secondary dashicons-before dashicons-arrow-right-after gotopage5">Next</span>
 				</th>
 			</tr>
 			
 		</tbody>
 	</table>
 
+	<table id="settingtable5" class="form-table settingstable " style="display:none;">
+		<tbody>
+			<tr class="wpfbr_row">
+				<td colspan="2" class="wpfbr-pro-tab-banner-cell">
+					<div class="wpfbr-pro-tab-banner">
+						<p style="margin:0;">
+							<?php echo wp_kses_post( __( '<strong>Header Options</strong> add a rating banner or a custom average rating line above your reviews, plus search, sort, and filter controls so visitors can find the reviews they care about.', 'wp-google-reviews' ) ); ?>
+						</p>
+					</div>
+				</td>
+			</tr>
+			<tr class="wpfbr_row">
+				<th scope="row">
+					<?php esc_html_e( 'Example', 'wp-google-reviews' ); ?>
+				</th>
+				<td>
+					<?php
+					$header_img1 = plugin_dir_url( __FILE__ ) . 'imgs/header_example.png';
+					$header_img2 = plugin_dir_url( __FILE__ ) . 'imgs/header_example2.png';
+					?>
+					<div class="wpfbr-ai-summary-thumbs">
+						<a href="<?php echo esc_url( $header_img1 ); ?>" data-lity class="wpfbr-ai-summary-thumb">
+							<img src="<?php echo esc_url( $header_img1 ); ?>" alt="<?php esc_attr_e( 'Review header with a rating banner, search bar, sort and rating filters, and search tags', 'wp-google-reviews' ); ?>">
+						</a>
+						<a href="<?php echo esc_url( $header_img2 ); ?>" data-lity class="wpfbr-ai-summary-thumb">
+							<img src="<?php echo esc_url( $header_img2 ); ?>" alt="<?php esc_attr_e( 'Review header with an average rating line, search bar, sort and rating filters, and search tags', 'wp-google-reviews' ); ?>">
+						</a>
+					</div>
+				</td>
+			</tr>
+			<tr class="wpfbr_row">
+				<th scope="row">
+					<?php esc_html_e( 'Settings in Pro', 'wp-google-reviews' ); ?>
+				</th>
+				<td>
+					<ul style="list-style: disc; margin: 0 0 0 1.5em; line-height: 1.7;">
+						<li><?php esc_html_e( 'Show a rating banner above the reviews with the overall rating, total reviews, and a tab for each review source.', 'wp-google-reviews' ); ?></li>
+						<li><?php esc_html_e( 'Or show one line of text with your average rating and total reviews, in your own words.', 'wp-google-reviews' ); ?></li>
+						<li><?php esc_html_e( 'Style the banner background, text, border, corner radius, and drop shadow, and add a “Review Us” button.', 'wp-google-reviews' ); ?></li>
+						<li><?php esc_html_e( 'Add a search bar so visitors can search the review text.', 'wp-google-reviews' ); ?></li>
+						<li><?php esc_html_e( 'Add a sort dropdown and filters for star rating, review source, and language.', 'wp-google-reviews' ); ?></li>
+						<li><?php esc_html_e( 'Add clickable search tags, such as “friendly” or “price”, that filter the reviews.', 'wp-google-reviews' ); ?></li>
+						<li><?php esc_html_e( 'Add review type buttons so visitors can show reviews from one site at a time.', 'wp-google-reviews' ); ?></li>
+					</ul>
+				</td>
+			</tr>
+			<tr class="wpfbr_row">
+				<th scope="row" colspan="2">
+					<span class="nextprevbtn w3-green button button-secondary dashicons-before dashicons-arrow-left gotopage3"><?php _e( 'Previous', 'wp-google-reviews' ); ?></span>
+					<span class="nextprevbtn w3-green button button-secondary dashicons-before dashicons-arrow-right-after gotopage4"><?php _e( 'Next', 'wp-google-reviews' ); ?></span>
+				</th>
+			</tr>
+		</tbody>
+	</table>
 	<table id="settingtable4" class="form-table settingstable " style="display:none;">
 		<tbody>
 			<tr class="wpfbr_row">
@@ -1251,7 +1465,7 @@ if(!isset($template_misc_array['bimgsize'])){
 			</tr>
 			<tr class="wprevpro_row">
 				<th scope="row" colspan="2">
-					<span class="nextprevbtn w3-green button button-secondary dashicons-before dashicons-arrow-left gotopage3">Previous</span>
+					<span class="nextprevbtn w3-green button button-secondary dashicons-before dashicons-arrow-left gotopage5">Previous</span>
 				</th>
 			</tr>
 		</tbody>
@@ -1265,6 +1479,7 @@ if(!isset($template_misc_array['bimgsize'])){
 	<a id="wpfbr_addnewtemplate_cancel" class="button button-secondary"><?php _e('Cancel', 'wp-google-reviews'); ?></a>
 	<input type="submit" name="wpfbr_submittemplatebtn" id="wpfbr_submittemplatebtn" class="button button-primary" value="<?php _e('Save & Close', 'wp-google-reviews'); ?>">
 	<a id="wprevpro_addnewtemplate_update" class="button button-primary"><?php if($currenttemplate->id>0){_e('Update', 'wp-google-reviews');} else {_e('Update', 'wp-google-reviews');} ?></a>
+	<span id="wprevpro_pro_save_note" class="wprevpro-pro-save-note" data-msg="<?php echo esc_attr( __( 'Style %s is Pro version only, please select style 1 or 6.', 'wp-google-reviews' ) ); ?>"></span>
 	<div id="update_form_msg_div"><img src="<?php echo WPREV_GOOGLE_PLUGIN_URL; ?>/public/partials/imgs/loading_ripple.gif" id="savingformimg" class="wprptemplate_update_loading_image" style="display:none;"><span id="update_form_msg" style="display:none;"><span class="dashicons dashicons-saved"></span></span></div>
 	</form>
 </div>

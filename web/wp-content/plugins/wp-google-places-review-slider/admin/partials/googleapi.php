@@ -19,48 +19,38 @@
  
     // add error/update messages
  
-    // check if the user have submitted the settings
-    // wordpress will add the "settings-updated" $_GET parameter to the url
+    // WordPress adds "settings-updated" after options.php saves. That request
+    // already verified the settings nonce. Copying the configuration into the
+    // multi-location store happens in the sanitize callback, not here, so a
+    // crafted settings-updated link cannot write options.
 	$savedform = "";
     if (isset($_GET['settings-updated'])) {
 		$savedform = "yes";
-		$currenturl = remove_query_arg('newplace', false);
-        // add settings saved message with the class of "updated"
         add_settings_error('wpfbr_messages', 'wpfbr_message', __('Settings Saved', 'wp-google-reviews'), 'updated');
-		$savedoptions = get_option('wpfbr_google_options');
-
-		//print "<pre>";
-//print_r($savedoptions);
-//print "</pre>";
-
-		//save this in multi-array so we can do multiple ones.
-		$multisaved = json_decode(get_option('wprev_google_apis'),true);
-		
-		//wprev_google_apis
-		$multisaved[$savedoptions['google_location_set']['place_id']] = $savedoptions;
-		update_option('wprev_google_apis',json_encode($multisaved));
-		//print "<pre>";
-//print_r($multisaved);
-//print "</pre>";
-		/*
-		Array
-		(
-			[select_google_api] => mine
-			[google_api_key] => AIzaSyArYqOys5ww-zn_KAvqwaT6AustB2FvuNQ
-			[google_location_txt] => Yellowhammer Brewing, Clinton Avenue West, Huntsville, AL, USA
-			[google_location_set] => Array
-				(
-					[location] => Yellowhammer Brewing
-					[place_id] => ChIJC8DB3J5sYogRV8b_lTk20U4
-				)
-
-			[google_location_minrating] => 1
-			[google_location_sort] => newest
-			[google_language_option] => en
-			[google_review_cron] => 1
-		)
-		*/
     }
+
+	// Switching the active Places configuration is a state change. Require a nonce
+	// and only load a configuration that is already stored. A missing key must not
+	// overwrite the active option.
+	if ( isset( $_GET['ract'] ) && is_string( $_GET['ract'] ) && 'edit' === sanitize_text_field( wp_unslash( $_GET['ract'] ) ) ) {
+		check_admin_referer( 'wprev_edit_google_api' );
+
+		$placeid = '';
+		if ( isset( $_GET['placeid'] ) && is_string( $_GET['placeid'] ) ) {
+			$placeid = sanitize_text_field( wp_unslash( $_GET['placeid'] ) );
+		}
+		$googleapisarray = json_decode( get_option( 'wprev_google_apis' ), true );
+		if ( '' !== $placeid && is_array( $googleapisarray ) && isset( $googleapisarray[ $placeid ] ) && is_array( $googleapisarray[ $placeid ] ) ) {
+			update_option( 'wpfbr_google_options', $googleapisarray[ $placeid ] );
+		} else {
+			add_settings_error(
+				'wpfbr_messages',
+				'wpfbr_google_api_missing',
+				__( 'That saved Google Places configuration could not be found.', 'wp-google-reviews' ),
+				'error'
+			);
+		}
+	}
     // show error/update messages
     settings_errors('wpfbr_messages');
 ?>
@@ -77,22 +67,8 @@ include("tabmenu.php");
 <div class="w3-col welcomediv w3-container w3-white w3-border w3-border-light-gray2 w3-round-small">
 	<form action="options.php" method="post" id='newreviewform'>
 		<?php
-		//if we are here from an edit click then we need to load presaved values
-		if($_GET['ract']=="edit" ){
-			$placeid = urldecode($_GET['placeid']);
-			$googleapisarray = Array();
-			$googleapisarray[] =Array("empty");
-			//get values from saved options.
-			$googleapisarray = json_decode(get_option('wprev_google_apis'),true);
-			
-			$options = $googleapisarray[$placeid];
-			update_option('wpfbr_google_options',$options);
-		} else {
-			// get the value of the setting we've registered with register_setting()
-			$options = get_option('wpfbr_google_options');
-			//$options = Array();
-			//delete_option('wpfbr_google_options');
-		}
+		// Active configuration is loaded above when a valid edit link is used.
+		$options = get_option('wpfbr_google_options');
 
 		// output security fields for the registered setting "wp_fb-google_settings"
 		settings_fields('wp_fb-google_settings');

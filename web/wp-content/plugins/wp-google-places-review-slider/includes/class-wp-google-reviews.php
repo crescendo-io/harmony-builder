@@ -70,7 +70,7 @@ class WP_Google_Reviews {
 	public function __construct() {
 
 		$this->_token = 'wp-google-reviews';
-		$this->version = '18.7';
+		$this->version = '18.13';
 		//using this for development
 		//$this->version = time();
 
@@ -82,6 +82,8 @@ class WP_Google_Reviews {
 			
 		}
 		$this->define_public_hooks();
+		$this->define_block_hooks();
+		$this->define_cron_hooks();
 		//save version number to db
 		$this->_log_version_number();
 		
@@ -140,7 +142,13 @@ class WP_Google_Reviews {
 			//create table in database
 			global $wpdb;
 			$table_name = $wpdb->prefix . 'wpfb_reviews';
-			$charset_collate = $wpdb->get_charset_collate();
+			// Create new tables as utf8mb4 so emoji in review text can be stored.
+			$has_utf8mb4 = $wpdb->get_var( "SHOW CHARACTER SET LIKE 'utf8mb4'" ) !== null;
+			if ( $has_utf8mb4 ) {
+				$charset_collate = 'DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci';
+			} else {
+				$charset_collate = $wpdb->get_charset_collate();
+			}
 
 		$sql = "CREATE TABLE $table_name (
 				id mediumint(9) NOT NULL AUTO_INCREMENT,
@@ -193,6 +201,9 @@ class WP_Google_Reviews {
 
 			require_once( ABSPATH . 'wp-admin/includes/upgrade.php' );
 			dbDelta( $sql );
+
+			// Convert a legacy 3-byte reviews table to utf8mb4 so emoji can be stored.
+			self::wpgr_maybe_convert_table_to_utf8mb4( $this->version );
 			
 			//create template posts table in dbDelta 
 			$table_name = $wpdb->prefix . 'wpfb_post_templates';
@@ -328,6 +339,11 @@ class WP_Google_Reviews {
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-wp-google-reviews-admin.php';
 
 		/**
+		 * Setup wizard screen and its AJAX handlers.
+		 */
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-wp-google-reviews-wizard.php';
+
+		/**
 		 * Analytics AJAX handlers.
 		 */
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-wp-google-reviews-analytics.php';
@@ -357,6 +373,11 @@ class WP_Google_Reviews {
 		 * The class responsible for displaying review template via do_action in template file
 		 */
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/class-wp-google-reviews-template_action.php';
+
+		/**
+		 * The Google Reviews block.
+		 */
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-wp-google-reviews-block.php';
 
 		//register the loader
 		$this->loader = new WP_Google_Reviews_Loader();
@@ -401,6 +422,9 @@ class WP_Google_Reviews {
 		
 		//add menu page
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'add_menu_pages' );
+
+		$this->loader->add_filter( 'admin_footer_text', $plugin_admin, 'admin_footer_text', 1 );
+		$this->loader->add_action( 'wp_ajax_wpgoogle_footer_rated', $plugin_admin, 'ajax_footer_rated' );
 
 		//add ajax for adding google reviews to table
 		$this->loader->add_action( 'wp_ajax_wpfbr_google_reviews', $plugin_admin, 'wpfbr_ajax_google_reviews' ); 
@@ -451,6 +475,17 @@ class WP_Google_Reviews {
 		$this->loader->add_action( 'wp_ajax_wpfbr_dfs_update_task_status', $plugin_admin, 'wpfbr_ajax_dfs_update_task_status' );
 		$this->loader->add_action( 'wp_ajax_wpfbr_dfs_check_existing_task', $plugin_admin, 'wpfbr_ajax_dfs_check_existing_task' );
 
+		//setup wizard (opened from the Welcome page)
+		$plugin_wizard = new WP_Google_Reviews_Wizard( $plugin_admin, $this->get_version() );
+		$this->loader->add_action( 'admin_menu', $plugin_wizard, 'menu' );
+		$this->loader->add_filter( 'admin_title', $plugin_wizard, 'admin_title', 10, 2 );
+		$this->loader->add_filter( 'parent_file', $plugin_wizard, 'parent_file' );
+		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_wizard, 'assets' );
+		$this->loader->add_action( 'wp_ajax_wpgoogle_wizard_poll_reviews', $plugin_wizard, 'ajax_poll_reviews' );
+		$this->loader->add_action( 'wp_ajax_wpgoogle_wizard_save_template', $plugin_wizard, 'ajax_save_template' );
+		$this->loader->add_action( 'wp_ajax_wpgoogle_wizard_create_page', $plugin_wizard, 'ajax_create_page' );
+		$this->loader->add_action( 'wp_ajax_wpgoogle_wizard_finish', $plugin_wizard, 'ajax_finish' );
+
 		// Analytics page AJAX
 		$plugin_analytics = new WP_Google_Reviews_Analytics();
 		$this->loader->add_action( 'wp_ajax_wppro_get_overall_chart_data', $plugin_analytics, 'wppro_get_overall_chart_data' );
@@ -498,6 +533,43 @@ class WP_Google_Reviews {
 		
 	}
 
+	/**
+	 * Register the Google Reviews block.
+	 *
+	 * Runs on the front end as well as in wp-admin so the render callback is available.
+	 *
+	 * @since 18.12
+	 */
+	private function define_block_hooks() {
+		$block = new WP_Google_Reviews_Block();
+
+		$this->loader->add_action( 'init', $block, 'register_block' );
+		$this->loader->add_action( 'enqueue_block_editor_assets', $block, 'enqueue_editor_data' );
+		$this->loader->add_action( 'enqueue_block_assets', $block, 'enqueue_preview_assets' );
+	}
+
+	/**
+	 * Register the WP-Cron hooks.
+	 *
+	 * @since 18.13
+	 */
+	private function define_cron_hooks() {
+		// Registered on every request (not only in wp-admin) so wp-cron.php can run them.
+		$this->loader->add_action( WP_Google_Reviews_Admin::DFS_TASK_CRON, $this, 'run_dfs_task_check' );
+		// A setup-wizard template saved before its reviews arrived gets its source when they do.
+		$this->loader->add_action( 'wpgoogle_dfs_task_completed', 'WP_Google_Reviews_Wizard', 'task_completed', 10, 2 );
+	}
+
+	/**
+	 * WP-Cron: finish Google downloads that DataForSEO is still working on.
+	 *
+	 * @since 18.13
+	 */
+	public function run_dfs_task_check() {
+		$admin = new WP_Google_Reviews_Admin( $this->get_token(), $this->get_version() );
+		$admin->wpfbr_check_dfs_tasks();
+	}
+
 	//google cron get reviews, ... wp_cron runs from front end , .... we do need to call admin here, .... !!!
 	public function wpfbr_cron_googlereviews()
 	{
@@ -511,6 +583,84 @@ class WP_Google_Reviews {
 	 *
 	 * @since    1.0.0
 	 */
+	/**
+	 * Convert an existing 3-byte (utf8/utf8mb3) reviews table to utf8mb4 so emoji can be saved.
+	 *
+	 * dbDelta() never changes the charset of an existing table, so sites whose table was
+	 * created as utf8 reject inserts containing 4-byte characters such as emoji.
+	 * Skips tables with non-utf8 columns, very large tables, or sites whose database
+	 * connection is not utf8mb4. When a version is passed (plugin update path) the
+	 * conversion is attempted at most once per version; activation passes nothing so a
+	 * manual deactivate/reactivate always retries.
+	 *
+	 * @param string $version Optional. Current plugin version, used to limit attempts.
+	 * @return bool True if the table is utf8mb4 after this call.
+	 */
+	public static function wpgr_maybe_convert_table_to_utf8mb4( $version = '' ) {
+		global $wpdb;
+
+		if ( 'utf8mb4' !== $wpdb->charset ) {
+			return false;
+		}
+
+		$table = $wpdb->prefix . 'wpfb_reviews';
+
+		$suppress = $wpdb->suppress_errors();
+		$columns  = $wpdb->get_results( "SHOW FULL COLUMNS FROM `{$table}`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$wpdb->suppress_errors( $suppress );
+		$wpdb->last_error = '';
+
+		if ( empty( $columns ) ) {
+			return false;
+		}
+
+		$three_byte    = array( 'utf8', 'utf8mb3' );
+		$needs_convert = false;
+		foreach ( $columns as $column ) {
+			if ( empty( $column->Collation ) ) {
+				continue; // numeric / blob column
+			}
+			list( $charset ) = explode( '_', $column->Collation );
+			$charset = strtolower( $charset );
+			if ( 'utf8mb4' === $charset ) {
+				continue;
+			}
+			if ( ! in_array( $charset, $three_byte, true ) ) {
+				// latin1 or other: converting could scramble stored text.
+				return false;
+			}
+			$needs_convert = true;
+		}
+
+		if ( ! $needs_convert ) {
+			return true;
+		}
+
+		// Skip very large tables; the rebuild could outlast the request. Handle those manually.
+		$status = $wpdb->get_row( $wpdb->prepare( 'SHOW TABLE STATUS LIKE %s', $table ) );
+		if ( $status ) {
+			$bytes = (int) $status->Data_length + (int) $status->Index_length;
+			if ( $bytes > 256 * 1024 * 1024 ) {
+				return false;
+			}
+		}
+
+		// Only try once per plugin version so a killed request does not retry on every admin load.
+		if ( '' !== (string) $version ) {
+			if ( get_option( 'wpgr_reviews_utf8mb4_attempted', '' ) === (string) $version ) {
+				return false;
+			}
+			update_option( 'wpgr_reviews_utf8mb4_attempted', (string) $version, false );
+		}
+
+		$suppress = $wpdb->suppress_errors();
+		$result   = $wpdb->query( "ALTER TABLE `{$table}` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$wpdb->suppress_errors( $suppress );
+		$wpdb->last_error = '';
+
+		return false !== $result;
+	}
+
 	public function run() {
 	
 		$this->loader->run();

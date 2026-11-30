@@ -79,7 +79,8 @@ class WP_Google_Reviews_Admin {
 		 */
 		//only load for this plugin
 		if(isset($_GET['page'])){
-			if( strpos( $_GET['page'], "wp_google-" ) !== false ){
+			// The setup wizard (wp_google-setup) brings its own styles and scripts.
+			if( strpos( $_GET['page'], "wp_google-" ) !== false && 'wp_google-setup' !== $_GET['page'] ){
 				//wp_enqueue_style( $this->_token."_wprev_fonta", plugin_dir_url( __FILE__ ) . 'css/font-awesome.min.css', array(), '4.7.0', 'all' );
 				
 				wp_register_style( 'Font_Awesome', 'https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css' );
@@ -87,13 +88,16 @@ class WP_Google_Reviews_Admin {
 				
 				wp_enqueue_style( $this->_token."_wprev_w3", plugin_dir_url( __FILE__ ) . 'css/wprev_w3.css', array(), $this->version, 'all' );
 				
-				wp_enqueue_style( $this->_token, plugin_dir_url( __FILE__ ) . 'css/wprev_admin.css', array(), $this->version, 'all' );
+				wp_enqueue_style( $this->_token, plugin_dir_url( __FILE__ ) . 'css/wprev_admin.css', array(), filemtime( plugin_dir_path( __FILE__ ) . 'css/wprev_admin.css' ), 'all' );
 			}
 			
 			//load template styles for wp_pro-templates_posts page
 			if($_GET['page']=="wp_google-templates_posts" || $_GET['page']=="wp_google-get_pro" || $_GET['page']=="wp_google-welcome"){
 				//enque template styles for preview
 				wp_enqueue_style( $this->_token."_style1", plugin_dir_url(dirname(__FILE__)) . 'public/css/wprev-public_combine.css', array(), $this->version, 'all' );
+				if ( $_GET['page'] == 'wp_google-templates_posts' ) {
+					wp_enqueue_style( $this->_token . '_pro_style_preview', plugin_dir_url( __FILE__ ) . 'css/wprev_pro_style_preview.css', array( $this->_token . '_style1' ), filemtime( plugin_dir_path( __FILE__ ) . 'css/wprev_pro_style_preview.css' ), 'all' );
+				}
 				
 				//also load javascript for creating preview.
 				wp_enqueue_script( $this->_token."_plublic_comb", plugin_dir_url(dirname(__FILE__)) . 'public/js/wprev-public-com-min.js', array( 'jquery' ), $this->version, true );
@@ -157,7 +161,8 @@ class WP_Google_Reviews_Admin {
 
 		//scripts for all pages in this plugin
 		if(isset($_GET['page'])){
-			if( strpos( $_GET['page'], "wp_google-" ) !== false ){
+			// The setup wizard (wp_google-setup) brings its own styles and scripts.
+			if( strpos( $_GET['page'], "wp_google-" ) !== false && 'wp_google-setup' !== $_GET['page'] ){
 				//pop-up script
 				wp_register_script( 'simple-popup-js',  plugin_dir_url( __FILE__ ) . 'js/wprev_simple-popup.min.js' , '', $this->version, false );
 				wp_enqueue_script( 'simple-popup-js' );
@@ -284,7 +289,7 @@ class WP_Google_Reviews_Admin {
 			//scripts for templates posts page
 			if($_GET['page']=="wp_google-templates_posts"){
 				//admin js
-				wp_enqueue_script('templates_posts_page-js', plugin_dir_url( __FILE__ ) . 'js/templates_posts_page.js', array( 'jquery' ), $this->version, false );
+				wp_enqueue_script('templates_posts_page-js', plugin_dir_url( __FILE__ ) . 'js/templates_posts_page.js', array( 'jquery' ), filemtime( plugin_dir_path( __FILE__ ) . 'js/templates_posts_page.js' ), false );
 				wp_localize_script('templates_posts_page-js', 'adminjs_script_vars', 
 					array(
 					'wpfb_nonce'=> wp_create_nonce('randomnoncestring'),
@@ -379,7 +384,7 @@ class WP_Google_Reviews_Admin {
 					'wprevpro_ai_analysis_page-js',
 					plugin_dir_url( __FILE__ ) . 'js/wprevpro_ai_analysis_page.js',
 					array( 'jquery', 'thickbox', $this->_token . 'chart-js' ),
-					$this->version,
+					filemtime( plugin_dir_path( __FILE__ ) . 'js/wprevpro_ai_analysis_page.js' ),
 					false
 				);
 				wp_localize_script(
@@ -764,7 +769,40 @@ class WP_Google_Reviews_Admin {
 			else
 				wp_clear_scheduled_hook( 'wpfbr_cron_google_review' );
 		}
+
+		// Persist this configuration with the other saved Places entries. This runs
+		// only from the nonce-checked settings save (or an internal update_option),
+		// not from the settings-updated query argument.
+		$this->wpfbr_remember_google_api_config( $input );
+
 		return $input;
+	}
+
+	/**
+	 * Store one Places configuration in the multi-location option, keyed by Place ID.
+	 *
+	 * @param mixed $input Settings value being saved.
+	 */
+	private function wpfbr_remember_google_api_config( $input ) {
+		if ( ! is_array( $input ) || empty( $input['google_location_set']['place_id'] ) || ! is_string( $input['google_location_set']['place_id'] ) ) {
+			return;
+		}
+
+		$place_id = trim( $input['google_location_set']['place_id'] );
+		if ( '' === $place_id ) {
+			return;
+		}
+
+		$stored = json_decode( get_option( 'wprev_google_apis' ), true );
+		if ( ! is_array( $stored ) ) {
+			$stored = array();
+		}
+
+		$stored[ $place_id ] = $input;
+		$encoded = wp_json_encode( $stored );
+		if ( is_string( $encoded ) ) {
+			update_option( 'wprev_google_apis', $encoded );
+		}
 	}
 	
 	
@@ -1828,21 +1866,21 @@ class WP_Google_Reviews_Admin {
 		}
 		$thirtydaysago = time() - (86400*15);
 		
-		//check if an option was clicked on
-		if (isset($_GET['wprevpronotice'])) {
-		  $wprevpronotice = $_GET['wprevpronotice'];
-		} else {
-		  //Handle the case where there is no parameter
-		   $wprevpronotice = '';
+		// Dismissing the notice writes options, so the link must carry a nonce.
+		$wprevpronotice = '';
+		if ( isset( $_GET['wprevpronotice'] ) && is_string( $_GET['wprevpronotice'] ) ) {
+			$wprevpronotice = sanitize_text_field( wp_unslash( $_GET['wprevpronotice'] ) );
 		}
-		if($wprevpronotice=='mlater_google'){		//hide the notice for another 30 days
-			update_option( 'wprev_notice_hide_google', 'later' );
-			$newtime = time() - (86400*15);
-			update_option( 'wprev_activated_time_google', $newtime );
-			$activatedtime = $newtime;
-			
-		} else if($wprevpronotice=='notagain_google'){		//hide the notice forever
-			update_option( 'wprev_notice_hide_google', 'never' );
+		if ( 'mlater_google' === $wprevpronotice || 'notagain_google' === $wprevpronotice ) {
+			check_admin_referer( 'wprev_google_notice' );
+			if ( 'mlater_google' === $wprevpronotice ) {
+				update_option( 'wprev_notice_hide_google', 'later' );
+				$newtime = time() - (86400*15);
+				update_option( 'wprev_activated_time_google', $newtime );
+				$activatedtime = $newtime;
+			} else {
+				update_option( 'wprev_notice_hide_google', 'never' );
+			}
 		}
 		
 		$wprev_notice_hide = get_option('wprev_notice_hide_google');
@@ -1850,8 +1888,8 @@ class WP_Google_Reviews_Admin {
 		if($activatedtime<$thirtydaysago && $wprev_notice_hide!='never'){
 		
 			$urltrimmedtab = remove_query_arg( array('taction', 'tid', 'sortby', 'sortdir', 'opt') );
-			$urlmayberlater = esc_url( add_query_arg( 'wprevpronotice', 'mlater_google',$urltrimmedtab ) );
-			$urlnotagain = esc_url( add_query_arg( 'wprevpronotice', 'notagain_google',$urltrimmedtab ) );
+			$urlmayberlater = esc_url( wp_nonce_url( add_query_arg( 'wprevpronotice', 'mlater_google', $urltrimmedtab ), 'wprev_google_notice' ) );
+			$urlnotagain = esc_url( wp_nonce_url( add_query_arg( 'wprevpronotice', 'notagain_google', $urltrimmedtab ), 'wprev_google_notice' ) );
 			
 			$temphtml = '<p>Hey, I noticed you\'ve been using my <b>WP Google Review Slider</b> plugin for a while now – that’s awesome! Could you please do me a BIG favor and give it a 5-star rating on WordPress? <br>
 			Thanks!<br>
@@ -2240,14 +2278,59 @@ class WP_Google_Reviews_Admin {
 			wp_send_json_error(array('message' => 'Insufficient permissions'));
 			return;
 		}
-		
-		$formdata = stripslashes($_POST['data']);
+
+		$formdata = isset( $_POST['data'] ) ? stripslashes( $_POST['data'] ) : '';
 		$formarray = json_decode($formdata,true);
 		//print_r($formarray);
 		//die();
-		
+
 		check_ajax_referer('randomnoncestring', 'wpfb_nonce');
-		
+
+		if ( ! is_array( $formarray ) ) {
+			echo json_encode( array( 'ack' => 'error', 'ackmessage' => 'Invalid form data.' ) );
+			die();
+		}
+
+		echo json_encode( $this->wprp_save_template_fields( $formarray ) );
+		die();
+	}
+
+	/**
+	 * Insert or update a review template from Templates page field values.
+	 *
+	 * Shared by the Templates page (ajax save) and the setup wizard, so both
+	 * store templates the same way.
+	 *
+	 * @since 18.13
+	 * @param array $formarray Field name => value, as posted by the Templates page form.
+	 * @return array Save result with iu, ack, ackmessage, t_id and the rendered templatehtml.
+	 */
+	public function wprp_save_template_fields( $formarray ) {
+		if ( ! is_array( $formarray ) ) {
+			$formarray = array();
+		}
+		// Fields read below without an isset() check. A caller that leaves some out gets ''.
+		$formarray = array_merge(
+			array_fill_keys(
+				array(
+					'edittid', 'wpfbr_template_title', 'wpfbr_template_type', 'wprevpro_template_style',
+					'wpfbr_t_display_num', 'wpfbr_t_display_num_rows', 'wpfbr_t_display_order', 'wpfbr_t_hidenotext',
+					'wpfbr_template_css', 'wpfbr_t_createslider', 'wpfbr_t_numslides', 'wprevpro_t_read_more',
+					'wprevpro_t_read_more_text', 'wprevpro_t_review_same_height', 'wprevpro_template_misc_showstars',
+					'wprevpro_template_misc_showdate', 'wprevpro_template_misc_avataropt', 'wprevpro_template_misc_showicon',
+					'wprevpro_template_misc_bgcolor1', 'wprevpro_template_misc_bgcolor2', 'wprevpro_template_misc_tcolor1',
+					'wprevpro_template_misc_tcolor2', 'wprevpro_template_misc_tcolor3', 'wprevpro_template_misc_bradius',
+					'wprevpro_t_showmedia', 'wprevpro_template_misc_verified', 'wprevpro_template_misc_lastname',
+					'wprevpro_t_blocation', 'wprevpro_t_bshape', 'wprevpro_t_bimgsize', 'wprevpro_t_bbradius',
+					'wprevpro_t_bbwidth', 'wprevpro_t_bbcolor', 'wprevpro_t_bbkcolor', 'wprevpro_t_bbtnurl',
+					'wprevpro_t_bbtncolor', 'wprevpro_t_bimgurl', 'wprevpro_t_bname', 'wprevpro_t_bnameurl',
+					'wprevpro_t_read_more_num', 'wprevpro_t_read_more_color', 'wpfbr_t_min_rating',
+				),
+				''
+			),
+			$formarray
+		);
+
 		global $wpdb;
 		$table_name = $wpdb->prefix . 'wpfb_post_templates';
 
@@ -2258,22 +2341,40 @@ class WP_Google_Reviews_Admin {
 		$title = htmlentities($formarray['wpfbr_template_title']);
 		$template_type = htmlentities($formarray['wpfbr_template_type']);
 		$style = htmlentities($formarray['wprevpro_template_style']);
+		if ( $style !== '1' && $style !== '6' ) {
+			$style = '1';
+			if ( ! empty( $t_id ) ) {
+				$existing_style = $wpdb->get_var( $wpdb->prepare( "SELECT style FROM {$table_name} WHERE id = %d", absint( $t_id ) ) );
+				if ( $existing_style === '1' || $existing_style === '6' ) {
+					$style = $existing_style;
+				}
+			}
+		}
 		$display_num = htmlentities($formarray['wpfbr_t_display_num']);
 		$display_num_rows = htmlentities($formarray['wpfbr_t_display_num_rows']);
 		$display_order = htmlentities($formarray['wpfbr_t_display_order']);
 		$hide_no_text = htmlentities($formarray['wpfbr_t_hidenotext']);
 		$template_css = htmlentities($formarray['wpfbr_template_css']);
 		
-		$createslider = htmlentities($formarray['wpfbr_t_createslider']);
-		$numslides = htmlentities($formarray['wpfbr_t_numslides']);
+		$createslider = sanitize_text_field( $formarray['wpfbr_t_createslider'] );
+		if ( 'no' !== $createslider ) {
+			$createslider = 'yes';
+		}
+		$numslides = absint( $formarray['wpfbr_t_numslides'] );
+		if ( $numslides < 2 ) {
+			$numslides = 3;
+		}
+		if ( $numslides > 10 ) {
+			$numslides = 10;
+		}
 		
 		$read_more = sanitize_text_field($formarray['wprevpro_t_read_more']);
 		$read_more_text = sanitize_text_field($formarray['wprevpro_t_read_more_text']);
 		$review_same_height = sanitize_text_field($formarray['wprevpro_t_review_same_height']);
 
-		$slidermobileview ="";
-		if(isset($formarray['wprevpro_slidermobileview'])){
-		$slidermobileview = sanitize_text_field($formarray['wprevpro_slidermobileview']);
+		$slidermobileview = '';
+		if ( isset( $formarray['wprevpro_slidermobileview'] ) && 'one' === sanitize_text_field( $formarray['wprevpro_slidermobileview'] ) ) {
+			$slidermobileview = 'one';
 		}
 
 		
@@ -2341,19 +2442,25 @@ class WP_Google_Reviews_Admin {
 			$templatemiscarray['borevus']=sanitize_text_field($formarray['wprevpro_t_borevus']);
 		}
 				//more slider options.
-		$templatemiscarray['slideautodelay']=sanitize_text_field($formarray['wpfbr_t_slideautodelay']);
-		$templatemiscarray['slidespeed']=sanitize_text_field($formarray['wpfbr_t_slidespeed']);
-		if(isset($formarray['wprevpro_sliderautoplay'])){
-			$templatemiscarray['sliderautoplay']=sanitize_text_field($formarray['wprevpro_sliderautoplay']);
+		$templatemiscarray['slideautodelay'] = isset( $formarray['wpfbr_t_slideautodelay'] ) ? sanitize_text_field( $formarray['wpfbr_t_slideautodelay'] ) : '';
+		$templatemiscarray['slidespeed'] = isset( $formarray['wpfbr_t_slidespeed'] ) ? sanitize_text_field( $formarray['wpfbr_t_slidespeed'] ) : '';
+		if ( isset( $formarray['wprevpro_sliderautoplay'] ) ) {
+			$templatemiscarray['sliderautoplay'] = sanitize_text_field( $formarray['wprevpro_sliderautoplay'] );
 		}
-		if(isset($formarray['wprevpro_sliderhideprevnext'])){
-			$templatemiscarray['sliderhideprevnext']=sanitize_text_field($formarray['wprevpro_sliderhideprevnext']);
+		if ( isset( $formarray['wprevpro_sliderarrows'] ) ) {
+			$templatemiscarray['sliderhideprevnext'] = ( 'no' === sanitize_text_field( $formarray['wprevpro_sliderarrows'] ) ) ? 'yes' : '';
+		} elseif ( isset( $formarray['wprevpro_sliderhideprevnext'] ) ) {
+			$templatemiscarray['sliderhideprevnext'] = sanitize_text_field( $formarray['wprevpro_sliderhideprevnext'] );
 		}
-		if(isset($formarray['wprevpro_sliderhidedots'])){
-			$templatemiscarray['sliderhidedots']=sanitize_text_field($formarray['wprevpro_sliderhidedots']);
+		if ( isset( $formarray['wprevpro_sliderdots'] ) ) {
+			$templatemiscarray['sliderhidedots'] = ( 'no' === sanitize_text_field( $formarray['wprevpro_sliderdots'] ) ) ? 'yes' : '';
+		} elseif ( isset( $formarray['wprevpro_sliderhidedots'] ) ) {
+			$templatemiscarray['sliderhidedots'] = sanitize_text_field( $formarray['wprevpro_sliderhidedots'] );
 		}
-		if(isset($formarray['wprevpro_sliderfixedheight'])){
-			$templatemiscarray['sliderfixedheight']=sanitize_text_field($formarray['wprevpro_sliderfixedheight']);
+		if ( isset( $formarray['wprevpro_sliderheight'] ) ) {
+			$templatemiscarray['sliderfixedheight'] = ( 'no' === sanitize_text_field( $formarray['wprevpro_sliderheight'] ) ) ? 'yes' : '';
+		} elseif ( isset( $formarray['wprevpro_sliderfixedheight'] ) ) {
+			$templatemiscarray['sliderfixedheight'] = sanitize_text_field( $formarray['wprevpro_sliderfixedheight'] );
 		}
 
 		$templatemiscarray['bshape']=sanitize_text_field($formarray['wprevpro_t_bshape']);
@@ -2478,7 +2585,8 @@ class WP_Google_Reviews_Admin {
 			//update
 			$returnarray['iu'] ='update';
 			$updatetempquery = $wpdb->update($table_name, $data, array( 'id' => $t_id ), $format, array( '%d' ));
-			if($updatetempquery>0){
+			// 0 rows is a save with nothing changed (same values in the same second), not a failure.
+			if ( false !== $updatetempquery ) {
 				$returnarray['ack'] ='success';
 				$dbmsg = __('Template Updated!', 'wp-review-slider-pro');
 			} else {
@@ -2493,15 +2601,12 @@ class WP_Google_Reviews_Admin {
 		
 		$returnarray['t_id']=$t_id;
 		$returnarray['ackmessage'] =$dbmsg;
-		$returnjson = json_encode($returnarray);
-		
+
 		//can we go ahead and return the html for the preview here?
 		$returnpreview = $this->wprp_previewtemplate_ajax_get($t_id);
 		$returnarray['templatehtml'] = $returnpreview['templatehtml'];
-		
-		$returnjson = json_encode($returnarray);
-		echo $returnjson;
-		die();
+
+		return $returnarray;
 	}
 		
 	
@@ -2596,7 +2701,7 @@ class WP_Google_Reviews_Admin {
 		));
 
 		//check for block
-		$serverresponse  = $response['body']; // use the content
+		$serverresponse  = wp_remote_retrieve_body( $response ); // use the content ('' when the request failed)
 		//$serverresponse = "Please wait while your request is being verified"; //testing
 		if (strpos($serverresponse, "Please wait while your request is being verified") !== false || !isset($serverresponse) || $serverresponse=='' || strpos($serverresponse, "Access denied by Imunify360 bot-protection.") !== false || strpos($serverresponse, "415 Unsupported Media Type") !== false) {
 			//this site is greylisted by imunify360 on cloudways, call backup digital ocean server
@@ -2632,8 +2737,12 @@ class WP_Google_Reviews_Admin {
 		$body = wp_remote_retrieve_body($response);
 		$results = json_decode($body, true);
 		
-		if ($results && $results['ack'] === 'crawling') {
-			
+		if ($results && $results['ack'] === 'crawling' && isset($results['result']['ack']) && $results['result']['ack'] === 'error') {
+			// The crawl server could not start the task; pass its reason on instead of an empty task id.
+			$error_msg = !empty($results['result']['ackmsg']) ? $results['result']['ackmsg'] : 'Unknown error occurred';
+			wp_send_json_error(array('message' => $error_msg));
+		} elseif ($results && $results['ack'] === 'crawling') {
+
 			// Check if task_id is in the main results or nested in result array
 			$task_id = null;
 			if (isset($results['task_id'])) {
@@ -2788,15 +2897,36 @@ class WP_Google_Reviews_Admin {
 			wp_send_json_error(array('message' => 'Insufficient permissions'));
 			return;
 		}
-		
+
 		check_ajax_referer('randomnoncestring', 'nonce');
-		
-		$task_id = sanitize_text_field($_POST['task_id']);
-		
-		if (empty($task_id)) {
-			wp_send_json_error(array('message' => 'Task ID is required'));
+
+		$task_id = isset($_POST['task_id']) ? sanitize_text_field($_POST['task_id']) : '';
+
+		$result = $this->wpfbr_dfs_poll_task($task_id);
+		if (!empty($result['success'])) {
+			wp_send_json_success($result['data']);
 		}
-		
+		wp_send_json_error($result['data']);
+	}
+
+	/**
+	 * Check a DataForSEO task once and save its reviews when it is done.
+	 *
+	 * Shared by the Get Reviews page (ajax), the setup wizard and the background
+	 * check (WP-Cron), so a task finishes the same way wherever it is noticed.
+	 *
+	 * @since 18.13
+	 * @param string $task_id DataForSEO task id.
+	 * @return array{success:bool,data:array} What the ajax handler sends: success with
+	 *               completed true/false, or an error with 'message' or 'error'.
+	 */
+	public function wpfbr_dfs_poll_task( $task_id ) {
+		$task_id = (string) $task_id;
+
+		if (empty($task_id)) {
+			return array('success' => false, 'data' => array('message' => 'Task ID is required'));
+		}
+
 		// Prepare request to external crawler server
 		$ip_server = isset($_SERVER['SERVER_ADDR']) ? $_SERVER['SERVER_ADDR'] : urlencode(get_site_url());
 		$siteurl = urlencode(get_site_url());
@@ -2819,9 +2949,9 @@ class WP_Google_Reviews_Admin {
 				'Accept' => 'application/json'
 			)
 		));
-		
+
 		//check for block
-		$serverresponse    = $response['body']; // use the content
+		$serverresponse    = wp_remote_retrieve_body( $response ); // use the content ('' when the request failed)
 		//$serverresponse = "Please wait while your request is being verified"; //testing
 		if (strpos($serverresponse, "Please wait while your request is being verified") !== false || !isset($serverresponse) || $serverresponse=='' || strpos($serverresponse, "Access denied by Imunify360 bot-protection.") !== false || strpos($serverresponse, "415 Unsupported Media Type") !== false || strpos($serverresponse, "503 Service Unavailable") !== false || strpos($serverresponse, "502 Bad Gateway") !== false || strpos($serverresponse, "504 Gateway Timeout") !== false || strpos($serverresponse, "500 Internal Server Error") !== false || strpos($serverresponse, "404 Not Found") !== false || strpos($serverresponse,"stream_socket_client") !== false || strpos($serverresponse,"Failed to connect to") !== false) {
 			//this site is greylisted by imunify360 on cloudways, call backup digital ocean server
@@ -2841,11 +2971,11 @@ class WP_Google_Reviews_Admin {
 		}
 
 		if (is_wp_error($response)) {
-			wp_send_json_error(array('message' => 'Failed to contact crawler server: ' . $response->get_error_message()));
+			return array('success' => false, 'data' => array('message' => 'Failed to contact crawler server: ' . $response->get_error_message()));
 		}
-		
+
 		$body = wp_remote_retrieve_body($response);
-		
+
 		// Handle malformed JSON (multiple JSON objects concatenated)
 		$results = null;
 		if (strpos($body, '}{') !== false) {
@@ -2939,7 +3069,17 @@ class WP_Google_Reviews_Admin {
 					}
 				}
 				
-				wp_send_json_success(array(
+				/**
+				 * Fires when a DataForSEO task has finished and its reviews are saved.
+				 *
+				 * @since 18.13
+				 * @param string $task_id       DataForSEO task id.
+				 * @param array  $business_info Business found: businessname, foundplaceid, rating, totalreviews, address, ...
+				 * @param int    $saved_count   New reviews saved by this check.
+				 */
+				do_action( 'wpgoogle_dfs_task_completed', $task_id, is_array( $business_info ) ? $business_info : array(), $saved_count );
+
+				return array('success' => true, 'data' => array(
 					'completed' => true,
 					'business_info' => $business_info,
 					'daily_remaining' => $daily_remaining,
@@ -2950,7 +3090,7 @@ class WP_Google_Reviews_Admin {
 				));
 			} else {
 				// Task still processing
-				wp_send_json_success(array(
+				return array('success' => true, 'data' => array(
 					'completed' => false,
 					'status' => isset($results['status']) ? $results['status'] : 'Processing...'
 				));
@@ -2962,7 +3102,179 @@ class WP_Google_Reviews_Admin {
 			} else {
 				$error_msg = isset($results['ackmsg']) ? $results['ackmsg'] : 'Unknown error occurred';
 			}
-			wp_send_json_error(array('error' => $error_msg));
+			return array('success' => false, 'data' => array('error' => $error_msg));
+		}
+	}
+
+	/**
+	 * WP-Cron hook that finishes DataForSEO tasks in the background.
+	 */
+	const DFS_TASK_CRON = 'wpgoogle_check_dfs_tasks';
+
+	/**
+	 * Seconds to keep checking a DataForSEO task before giving up (one day).
+	 */
+	const DFS_TASK_MAX_AGE = 86400;
+
+	/**
+	 * Saved Google sources (the wprev_google_crawls option), keyed by the search terms or place ID entered.
+	 *
+	 * @since 18.13
+	 * @return array
+	 */
+	public function wpfbr_dfs_get_crawls() {
+		$crawls = json_decode( (string) get_option( 'wprev_google_crawls' ), true );
+		return is_array( $crawls ) ? $crawls : array();
+	}
+
+	/**
+	 * Save a source's task status, and the reason when it failed.
+	 *
+	 * @since 18.13
+	 * @param string $key    Source key in wprev_google_crawls.
+	 * @param string $status processing, completed or error.
+	 * @param string $error  Error message ('' to clear).
+	 */
+	public function wpfbr_dfs_set_task_status( $key, $status, $error = '' ) {
+		// Read again: the check that just ran may have saved business info for this source.
+		$crawls = $this->wpfbr_dfs_get_crawls();
+		if ( ! isset( $crawls[ $key ] ) || ! is_array( $crawls[ $key ] ) ) {
+			return;
+		}
+		$crawls[ $key ]['task_status'] = $status;
+		if ( '' === (string) $error ) {
+			unset( $crawls[ $key ]['task_error'] );
+		} else {
+			$crawls[ $key ]['task_error'] = sanitize_text_field( (string) $error );
+		}
+		update_option( 'wprev_google_crawls', json_encode( $crawls ) );
+	}
+
+	/**
+	 * Whether a poll error only means "not ready yet" (or one missed check), so checking again later is right.
+	 *
+	 * @param string $message Error from wpfbr_dfs_poll_task().
+	 * @return bool
+	 */
+	private function wpfbr_dfs_is_waiting_error( $message ) {
+		$message = strtolower( (string) $message );
+		foreach ( array( 'task in queue', 'task handed', 'failed to contact crawler server', 'invalid response format' ) as $waiting ) {
+			if ( false !== strpos( $message, $waiting ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Check once on the task of one saved source.
+	 *
+	 * DataForSEO can take from seconds to many minutes. The Get Reviews page and
+	 * the setup wizard check while they are open; WP-Cron checks every five
+	 * minutes until the task is done, so closing the page doesn't lose it.
+	 *
+	 * @since 18.13
+	 * @param string $key Source key in wprev_google_crawls.
+	 * @return array ack ('success', 'pending' or 'error'), ackmsg, status, started, saved, business_info
+	 */
+	public function wpfbr_dfs_check_task( $key ) {
+		$crawls  = $this->wpfbr_dfs_get_crawls();
+		$entry   = ( isset( $crawls[ $key ] ) && is_array( $crawls[ $key ] ) ) ? $crawls[ $key ] : array();
+		$task_id = ! empty( $entry['task_id'] ) ? (string) $entry['task_id'] : '';
+		$status  = isset( $entry['task_status'] ) ? (string) $entry['task_status'] : '';
+		$started = ! empty( $entry['task_started'] ) ? (int) $entry['task_started'] : 0;
+
+		if ( '' === $task_id || 'processing' !== $status ) {
+			// Nothing waiting: finished earlier (here, in another tab, or in the background), or never started.
+			if ( '' !== $task_id && 'completed' === $status ) {
+				return array( 'ack' => 'success', 'ackmsg' => '', 'saved' => 0 );
+			}
+			if ( ! empty( $entry['task_error'] ) ) {
+				return array( 'ack' => 'error', 'ackmsg' => (string) $entry['task_error'] );
+			}
+			return array( 'ack' => 'error', 'ackmsg' => __( 'This download is no longer running. Start it again.', 'wp-google-reviews' ) );
+		}
+
+		$pending = array(
+			'ack'     => 'pending',
+			'ackmsg'  => '',
+			'status'  => '',
+			'started' => $started ? $started : time(),
+		);
+
+		if ( $started && ( time() - $started ) > self::DFS_TASK_MAX_AGE ) {
+			$message = __( 'Google didn\'t send the reviews within a day. Start the download again.', 'wp-google-reviews' );
+			$this->wpfbr_dfs_set_task_status( $key, 'error', $message );
+			return array( 'ack' => 'error', 'ackmsg' => $message );
+		}
+
+		$poll = $this->wpfbr_dfs_poll_task( $task_id );
+		$data = ( isset( $poll['data'] ) && is_array( $poll['data'] ) ) ? $poll['data'] : array();
+
+		if ( ! empty( $poll['success'] ) ) {
+			if ( empty( $data['completed'] ) ) {
+				$pending['status'] = isset( $data['status'] ) ? sanitize_text_field( (string) $data['status'] ) : '';
+				return $pending;
+			}
+			$this->wpfbr_dfs_set_task_status( $key, 'completed' );
+			return array(
+				'ack'           => 'success',
+				'ackmsg'        => '',
+				'saved'         => isset( $data['saved_reviews'] ) ? (int) $data['saved_reviews'] : 0,
+				'business_info' => isset( $data['business_info'] ) && is_array( $data['business_info'] ) ? $data['business_info'] : array(),
+			);
+		}
+
+		$message = isset( $data['error'] ) ? (string) $data['error'] : ( isset( $data['message'] ) ? (string) $data['message'] : '' );
+		if ( $this->wpfbr_dfs_is_waiting_error( $message ) ) {
+			return $pending;
+		}
+		$this->wpfbr_dfs_set_task_status( $key, 'error', $message );
+		return array( 'ack' => 'error', 'ackmsg' => $message );
+	}
+
+	/**
+	 * Keys of sources whose task the background check follows.
+	 *
+	 * Only tasks started by this version (they have task_started), so older
+	 * abandoned tasks are not imported by surprise.
+	 *
+	 * @since 18.13
+	 * @return string[]
+	 */
+	public function wpfbr_dfs_waiting_tasks() {
+		$keys = array();
+		foreach ( $this->wpfbr_dfs_get_crawls() as $key => $entry ) {
+			if ( is_array( $entry ) && ! empty( $entry['task_id'] ) && ! empty( $entry['task_started'] ) && isset( $entry['task_status'] ) && 'processing' === $entry['task_status'] ) {
+				$keys[] = (string) $key;
+			}
+		}
+		return $keys;
+	}
+
+	/**
+	 * Make sure the background check runs while any task is waiting.
+	 *
+	 * @since 18.13
+	 */
+	public function wpfbr_dfs_schedule_check() {
+		if ( ! wp_next_scheduled( self::DFS_TASK_CRON ) ) {
+			wp_schedule_single_event( time() + 5 * MINUTE_IN_SECONDS, self::DFS_TASK_CRON );
+		}
+	}
+
+	/**
+	 * WP-Cron: check every waiting DataForSEO task, save the ones that finished,
+	 * and check again in five minutes while any are still waiting.
+	 *
+	 * @since 18.13
+	 */
+	public function wpfbr_check_dfs_tasks() {
+		foreach ( $this->wpfbr_dfs_waiting_tasks() as $key ) {
+			$this->wpfbr_dfs_check_task( $key );
+		}
+		if ( $this->wpfbr_dfs_waiting_tasks() ) {
+			$this->wpfbr_dfs_schedule_check();
 		}
 	}
 	
@@ -3281,10 +3593,16 @@ class WP_Google_Reviews_Admin {
 		}
 		$googlecrawlsarray[$place_id]['task_id'] = $task_id;
 		$googlecrawlsarray[$place_id]['task_status'] = 'processing';
-		
+		// When it started, so the background check knows to follow it and when to give up.
+		$googlecrawlsarray[$place_id]['task_started'] = time();
+		unset($googlecrawlsarray[$place_id]['task_error']);
+
 		// Save the updated array
 		update_option('wprev_google_crawls', json_encode($googlecrawlsarray));
-		
+
+		// Finish the task in the background too, in case this page is closed before it's done.
+		$this->wpfbr_dfs_schedule_check();
+
 		wp_send_json_success(array('message' => 'Task ID saved successfully'));
 	}
 
@@ -3528,6 +3846,56 @@ class WP_Google_Reviews_Admin {
 				}
 			}
 		}
+	}
+
+	/**
+	 * Ask for a WordPress.org review in the admin footer on this plugin's screens.
+	 *
+	 * @param string $footer_text Footer text to be rendered.
+	 * @return string
+	 */
+	public function admin_footer_text( $footer_text ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return $footer_text;
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only admin screen check.
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		if ( '' === $page || 0 !== strpos( $page, 'wp_google-' ) ) {
+			return $footer_text;
+		}
+
+		if ( get_option( 'wpgoogle_admin_footer_text_rated' ) ) {
+			return '<span id="footer-thankyou">' . esc_html__( 'Thank you for using WP Google Review Slider.', 'wp-google-reviews' ) . '</span>';
+		}
+
+		$footer_text = sprintf(
+			/* translators: 1: plugin name, 2: five star rating link. */
+			__( 'If you like %1$s please leave us a %2$s rating. A huge thanks in advance!', 'wp-google-reviews' ),
+			'<strong>' . esc_html__( 'WP Google Review Slider', 'wp-google-reviews' ) . '</strong>',
+			'<a href="' . esc_url( 'https://wordpress.org/support/plugin/wp-google-reviews/reviews?rate=5#new-post' ) . '" target="_blank" rel="noopener noreferrer" class="wprev-rating-link" style="color:#2271b1" aria-label="' . esc_attr__( 'five star', 'wp-google-reviews' ) . '" data-rated="' . esc_attr__( 'Thanks :)', 'wp-google-reviews' ) . '">&#9733;&#9733;&#9733;&#9733;&#9733;</a>'
+		);
+
+		wp_register_script( 'wpgoogle-admin-footer-rating', '', array(), $this->version, true );
+		wp_enqueue_script( 'wpgoogle-admin-footer-rating' );
+		wp_add_inline_script(
+			'wpgoogle-admin-footer-rating',
+			"(function(){'use strict';var ratingLink=document.querySelector('a.wprev-rating-link');if(!ratingLink){return;}ratingLink.addEventListener('click',function(){var formData=new FormData();formData.append('action','wpgoogle_footer_rated');formData.append('_ajax_nonce','" . esc_js( wp_create_nonce( 'wpgoogle_footer_rated' ) ) . "');fetch('" . esc_js( admin_url( 'admin-ajax.php' ) ) . "',{method:'POST',body:formData,credentials:'same-origin'});var parent=ratingLink.parentElement;if(parent){parent.textContent=ratingLink.getAttribute('data-rated');}});})();"
+		);
+
+		return '<span id="footer-thankyou">' . $footer_text . '</span>';
+	}
+
+	/**
+	 * Remember that the footer review link was clicked.
+	 */
+	public function ajax_footer_rated() {
+		check_ajax_referer( 'wpgoogle_footer_rated' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( -1 );
+		}
+		update_option( 'wpgoogle_admin_footer_text_rated', '1' );
+		wp_die();
 	}
 
 

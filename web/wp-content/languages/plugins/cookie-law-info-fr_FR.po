@@ -1,15 +1,451 @@
-# Translation of Plugins - CookieYes – Cookie Banner for Cookie Consent (Easy to setup GDPR/CCPA Compliant Cookie Notice) - Stable (latest release) in French (France)
-# This file is distributed under the same license as the Plugins - CookieYes – Cookie Banner for Cookie Consent (Easy to setup GDPR/CCPA Compliant Cookie Notice) - Stable (latest release) package.
+# Translation of Plugins - CookieYes – Cookie Banner, Cookie Consent &amp; Cookie Notice for GDPR/CCPA - Stable (latest release) in French (France)
+# This file is distributed under the same license as the Plugins - CookieYes – Cookie Banner, Cookie Consent &amp; Cookie Notice for GDPR/CCPA - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-09-12 17:46:56+0000\n"
+"PO-Revision-Date: 2026-11-28 09:28:42+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: GlotPress/4.1.0\n"
 "Language: fr\n"
-"Project-Id-Version: Plugins - CookieYes – Cookie Banner for Cookie Consent (Easy to setup GDPR/CCPA Compliant Cookie Notice) - Stable (latest release)\n"
+"Project-Id-Version: Plugins - CookieYes – Cookie Banner, Cookie Consent &amp; Cookie Notice for GDPR/CCPA - Stable (latest release)\n"
+
+#. translators: %s: cookie category name, for example Functional.
+#: lite/integrations/wp-google-maps/class-wp-google-maps.php:331
+msgid "This map is hidden until you accept %s cookies."
+msgstr "Cette carte est masquée tant que vous n’acceptez pas les cookies de %s."
+
+#: lite/integrations/wp-google-maps/class-wp-google-maps.php:326
+msgid "Performance"
+msgstr "Performances"
+
+#: lite/integrations/wp-google-maps/class-wp-google-maps.php:223
+msgid "6 months"
+msgstr "6 mois"
+
+#: lite/integrations/wp-google-maps/class-wp-google-maps.php:222
+msgid "Google sets this cookie when a Google Maps map is shown, to remember preferences and other information."
+msgstr "Google dépose ce cookie lorsqu’une carte Google Maps s’affiche, afin de mémoriser les préférences et d’autres informations."
+
+#: lite/integrations/wp-google-maps/class-wp-google-maps.php:166
+msgid "WP Go Maps is set to require its own consent before loading maps. With CookieYes active, visitors are asked twice. Turn off \"Require consent before loading\" in the WP Go Maps GDPR settings so CookieYes handles map consent."
+msgstr "WP Go Maps est configuré pour demander son propre consentement avant de charger les cartes. Avec CookieYes actif, les visiteurs sont donc sollicités deux fois. Désactivez « Require consent before loading » dans les réglages RGPD de WP Go Maps pour que CookieYes gère le consentement des cartes."
+
+#: lite/integrations/wp-google-maps/class-wp-google-maps.php:143
+msgid "Cookie settings"
+msgstr "Réglages des cookies"
+
+#: lite/frontend/modules/video-players/class-video-players.php:233
+msgid "Please accept cookies to access this content"
+msgstr "Veuillez accepter les cookies pour accéder à ce contenu"
+
+#: legacy/admin/modules/uninstall-feedback/uninstall-feedback.php:174
+#: lite/admin/modules/uninstall-feedback/class-uninstall-feedback.php:263
+msgid "Having a problem? Ask on the support forum"
+msgstr "Vous rencontrez un problème ? Posez votre question sur le forum d’assistance"
+
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:527
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:545
+#: legacy/admin/partials/wt-cli-update-modals.php:42
+#: legacy/includes/class-cookie-law-info-cookieyes.php:323
+msgid "Get help on the forum"
+msgstr "Obtenir de l’aide sur le forum"
+
+#: legacy/admin/modules/cookies/cookies.php:732
+msgid "Your account is not allowed to add scripts, so these boxes are read-only and changes to them are not saved."
+msgstr "Votre compte n’est pas autorisé à ajouter des scripts : ces champs sont donc en lecture seule et les modifications qui y sont apportées ne sont pas enregistrées."
+
+#. translators: %s: Migration notice expiry notice.
+#: lite/admin/modules/upgrade/class-upgrade.php:547
+msgid "Prefer the previous version? Switch back anytime until %s."
+msgstr "Vous préférez la version précédente ? Vous pouvez y revenir à tout moment jusqu’au %s."
+
+#: lite/admin/modules/settings/api/class-api.php:350
+msgid "Filter not allowed."
+msgstr "Filtre non autorisé."
+
+#: lite/admin/modules/dashboard-widget/class-dashboard-widget.php:121
+msgid "Consent trends preview"
+msgstr "Aperçu des tendances de consentement"
+
+#: lite/admin/class-admin.php:925
+msgid "Affiliate Program"
+msgstr "Programme d’affiliation"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:161
+msgid "Update to new version"
+msgstr "Passer à la nouvelle version"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:156
+msgid "View new features"
+msgstr "Voir les nouvelles fonctionnalités"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:114
+msgid "Some legacy customisation options will be replaced with updated, more compliant approaches."
+msgstr "Certaines anciennes options de personnalisation seront remplacées par des approches actualisées, plus conformes."
+
+#: legacy/admin/partials/wt-cli-update-modals.php:113
+msgid "What changes with the new banner"
+msgstr "Ce qui change avec la nouvelle bannière"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:101
+msgid "Review changes"
+msgstr "Examiner les modifications"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:97
+msgid "Quick update • No pricing impact • Safe rollback within 14 days"
+msgstr "Mise à jour rapide • Aucun impact sur le prix • Retour en arrière sécurisé sous 14 jours"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:93
+msgid "Watch a quick overview of the new features and improvements in the latest banner version."
+msgstr "Regardez une courte présentation des nouvelles fonctionnalités et améliorations de la dernière version de la bannière."
+
+#: legacy/admin/partials/wt-cli-update-modals.php:84
+msgid "See what's new"
+msgstr "Voir les nouveautés"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:80
+msgid "Older banner versions won't receive new features or compliance updates."
+msgstr "Les anciennes versions de la bannière ne recevront plus de nouvelles fonctionnalités ni de mises à jour de conformité."
+
+#: legacy/admin/partials/wt-cli-update-modals.php:80
+msgid "Note:"
+msgstr "Remarque :"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:63
+msgid "Powerful new features to enhance your compliance"
+msgstr "De puissantes nouvelles fonctionnalités pour renforcer votre conformité"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:62
+msgid "What you get"
+msgstr "Ce que vous obtenez"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:55
+msgid "Get the latest improvements with a faster, more flexible cookie banner."
+msgstr "Profitez des dernières améliorations avec une bannière de cookies plus rapide et plus flexible."
+
+#: legacy/admin/partials/wt-cli-update-modals.php:54
+msgid "Update to a faster, more flexible cookie banner"
+msgstr "Passez à une bannière de cookies plus rapide et plus flexible"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:39
+msgid "Get help"
+msgstr "Obtenir de l’aide"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:32
+msgid "Optional connection to CookieYes web app for automated cookie discovery and blocking"
+msgstr "Connexion facultative à l’application web CookieYes pour la détection et le blocage automatiques des cookies"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:32
+msgid "Manual cookie blocking via script URL patterns (Cookie manager → Add cookie → Advanced settings)"
+msgstr "Blocage manuel des cookies au moyen de modèles d’URL de script (Gestionnaire de cookies → Ajouter un cookie → Réglages avancés)"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:32
+msgid "Premium layouts and combined GDPR + US consent templates with geo-targeting"
+msgstr "Mises en page premium et modèles de consentement combinés RGPD + États-Unis avec géociblage"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:30
+msgid "Advanced compliance, cookie blocking, and geo-targeting features"
+msgstr "Fonctionnalités avancées de conformité, de blocage des cookies et de géociblage"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:29
+msgid "Additional capabilities you get"
+msgstr "Fonctionnalités supplémentaires dont vous profitez"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:26
+msgid "Automatic cookie blocking and improved compliance handling"
+msgstr "Blocage automatique des cookies et meilleure gestion de la conformité"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:26
+msgid "Better control over layout, styling, and consent behavior"
+msgstr "Meilleur contrôle de la mise en page, du style et du comportement de consentement"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:26
+msgid "Modern customisation using built-in controls and custom CSS"
+msgstr "Personnalisation moderne grâce à des commandes intégrées et au CSS personnalisé"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:24
+msgid "More flexible styling, layout, and compliance-ready controls"
+msgstr "Style, mise en page et commandes conformes plus flexibles"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:23
+msgid "What you can do instead"
+msgstr "Ce que vous pouvez faire à la place"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:20
+msgid "Consent triggered by scroll or timed delay"
+msgstr "Consentement déclenché par le défilement ou après un délai"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:20
+msgid "Scroll-based banner movement"
+msgstr "Déplacement de la bannière au défilement"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:20
+msgid "Banner animations (on load or hide)"
+msgstr "Animations de la bannière (au chargement ou au masquage)"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:20
+msgid "Turning buttons into links or redirect actions"
+msgstr "Transformation de boutons en liens ou en redirections"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:19
+msgid "These features are being removed to align with evolving privacy standards."
+msgstr "Ces fonctionnalités sont supprimées pour suivre l’évolution des normes de confidentialité."
+
+#: legacy/admin/partials/wt-cli-update-modals.php:17
+msgid "Updates to banner behavior, animation, and consent interactions"
+msgstr "Changements du comportement de la bannière, des animations et des interactions de consentement"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:16
+msgid "Changes in customisation"
+msgstr "Changements dans la personnalisation"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:12
+msgid "Customise styles and layout easily with custom CSS to adjust fonts, button style, and revisit button."
+msgstr "Personnalisez facilement le style et la mise en page avec du CSS personnalisé pour ajuster les polices, le style des boutons et le bouton de modification du consentement."
+
+#: legacy/admin/partials/wt-cli-update-modals.php:12
+msgid "More flexible customisation"
+msgstr "Personnalisation plus flexible"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:11
+msgid "Supports Google Consent Mode, IAB TCF v2.4, and Google Additional Consent Mode."
+msgstr "Prend en charge Google Consent Mode, IAB TCF v2.4 et Google Additional Consent Mode."
+
+#: legacy/admin/partials/wt-cli-update-modals.php:11
+msgid "Built-in compliance standards"
+msgstr "Normes de conformité intégrées"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:10
+msgid "Handle cookie blocking automatically without manual setup."
+msgstr "Gérez le blocage des cookies automatiquement, sans configuration manuelle."
+
+#: legacy/admin/partials/wt-cli-update-modals.php:9
+msgid "Load your banner faster and reduce impact on page speed."
+msgstr "Chargez votre bannière plus rapidement et réduisez l’impact sur la vitesse des pages."
+
+#: legacy/admin/partials/wt-cli-update-modals.php:9
+msgid "Faster performance"
+msgstr "Performances accrues"
+
+#: legacy/admin/partials/wt-cli-update-modals.php:8
+msgid "Deliver a more inclusive experience with WCAG-compliant banner design."
+msgstr "Offrez une expérience plus inclusive avec une bannière conforme aux WCAG."
+
+#: legacy/admin/partials/wt-cli-update-modals.php:8
+msgid "Improved accessibility"
+msgstr "Accessibilité améliorée"
+
+#: legacy/admin/partials/wt-cli-update-banner.php:19
+msgid "Review & update"
+msgstr "Examiner et mettre à jour"
+
+#: legacy/admin/partials/wt-cli-update-banner.php:15
+msgid "Upgrade now for better performance, easier customisations, and continued compliance support. Revert anytime within 14 days."
+msgstr "Passez à la nouvelle version dès maintenant pour de meilleures performances, une personnalisation plus simple et un accompagnement continu en matière de conformité. Vous pouvez revenir en arrière à tout moment sous 14 jours."
+
+#: legacy/admin/partials/wt-cli-update-banner.php:13
+msgid "Your cookie banner is outdated, a new version is available!"
+msgstr "Votre bannière de cookies est obsolète, une nouvelle version est disponible !"
+
+#: lite/admin/cross-promotion-banners/class-wbte-accessibility-banner.php:573
+msgid "Plugin installed successfully."
+msgstr "Extension installée avec succès."
+
+#: lite/admin/cross-promotion-banners/class-wbte-accessibility-banner.php:474
+msgid "Installing..."
+msgstr "Installation..."
+
+#: lite/admin/cross-promotion-banners/class-wbte-accessibility-banner.php:309
+msgid "Install & activate"
+msgstr "Installer et activer"
+
+#: lite/admin/cross-promotion-banners/class-wbte-accessibility-banner.php:301
+msgid "A lightweight accessibility widget to improve accessibility and usability for every users. Set it up in minutes for free."
+msgstr "Un widget d’accessibilité léger pour améliorer l’accessibilité et la facilité d’utilisation pour tous. Configurez-le gratuitement en quelques minutes."
+
+#. translators: 1: a tag opening, 2: a tag closing
+#: lite/admin/cross-promotion-banners/class-wbte-accessibility-banner.php:293
+msgid "Make your site inclusive with %1$s AccessiYes accessibility widget. %2$s"
+msgstr "Rendez votre site inclusif avec le widget d’accessibilité %1$s AccessiYes. %2$s"
+
+#: lite/admin/cross-promotion-banners/class-wbte-accessibility-banner.php:287
+msgid "Accessibility Widget"
+msgstr "Widget d’accessibilité"
+
+#: lite/admin/cross-promotion-banners/class-wbte-accessibility-banner.php:267
+msgid "Activation failed."
+msgstr "Échec de l’activation."
+
+#: lite/admin/cross-promotion-banners/class-wbte-accessibility-banner.php:259
+msgid "You do not have sufficient permissions to activate plugins."
+msgstr "Vous n’avez pas les droits suffisants pour activer des extensions."
+
+#: lite/admin/cross-promotion-banners/class-wbte-accessibility-banner.php:219
+msgid "Plugin installation failed."
+msgstr "Échec de l’installation de l’extension."
+
+#: lite/admin/cross-promotion-banners/class-wbte-accessibility-banner.php:204
+msgid "Plugin download link not found."
+msgstr "Lien de téléchargement de l’extension introuvable."
+
+#: lite/admin/cross-promotion-banners/class-wbte-accessibility-banner.php:186
+msgid "You do not have sufficient permissions to install plugins."
+msgstr "Vous n’avez pas les droits suffisants pour installer des extensions."
+
+#: lite/admin/cross-promotion-banners/class-wbte-accessibility-banner.php:182
+#: lite/admin/cross-promotion-banners/class-wbte-accessibility-banner.php:336
+msgid "Something went wrong. Please try again."
+msgstr "Une erreur s’est produite. Veuillez réessayer."
+
+#: lite/admin/modules/settings/includes/class-controller.php:555
+msgid "Invalid website ID provided"
+msgstr "ID de site fourni non valide"
+
+#. translators: %s: field name
+#: lite/admin/modules/settings/includes/class-controller.php:545
+msgid "Missing required payment data: %s"
+msgstr "Données de paiement obligatoires manquantes : %s"
+
+#: lite/admin/modules/settings/includes/class-controller.php:468
+msgid "Your session has expired. Please verify your connection."
+msgstr "Votre session a expiré. Veuillez vérifier votre connexion."
+
+#: lite/admin/modules/dashboard-widget/class-dashboard-widget.php:225
+msgid "Unable to load consent trends. Please try again later."
+msgstr "Impossible de charger les tendances de consentement. Veuillez réessayer plus tard."
+
+#: lite/admin/modules/settings/api/class-api.php:345
+msgid "Filter name is required."
+msgstr "Le nom du filtre est obligatoire."
+
+#: lite/includes/class-utils.php:286
+msgid "Invalid nonce. Please refresh the page and try again."
+msgstr "Nonce non valide. Veuillez actualiser la page et réessayer."
+
+#: lite/admin/modules/review-feedback/class-review-feedback.php:92
+msgid "CookieYes Logo"
+msgstr "Logo CookieYes"
+
+#: legacy/admin/modules/uninstall-feedback/uninstall-feedback.php:72
+msgid "Invalid nonce."
+msgstr "Nonce non valide."
+
+#: lite/admin/modules/dashboard-widget/class-dashboard-widget.php:127
+msgid "Track your consent rates and unlock advanced features that keep your site in check."
+msgstr "Suivez vos taux de consentement et débloquez des fonctionnalités avancées pour garder votre site sous contrôle."
+
+#: lite/admin/modules/dashboard-widget/class-dashboard-widget.php:126
+msgid "Get cookie consent insights in your Dashboard!"
+msgstr "Des statistiques de consentement aux cookies dans votre tableau de bord !"
+
+#: lite/admin/modules/connect-banner/class-connect-banner.php:86
+#: lite/admin/modules/dashboard-widget/class-dashboard-widget.php:129
+msgid "Connect to CookieYes Web App"
+msgstr "Se connecter à l’application web CookieYes"
+
+#: lite/admin/modules/connect-banner/class-connect-banner.php:84
+msgid "Automate your cookie scan, record consent logs, and access analytics to streamline consent management and enhance compliance by connecting to the web app."
+msgstr "Automatisez l’analyse des cookies, enregistrez les journaux de consentement et accédez à des statistiques pour simplifier la gestion du consentement et renforcer la conformité en vous connectant à l’application web."
+
+#: lite/admin/modules/connect-banner/class-connect-banner.php:81
+msgid "Unlock advanced features for seamless compliance"
+msgstr "Débloquez des fonctionnalités avancées pour une conformité sans effort"
+
+#: lite/integrations/wp-google-maps/class-wp-google-maps.php:325
+#: lite/admin/dist/js/index.js:68397 lite/admin/dist/js/index.js:80355
+msgid "Analytics"
+msgstr "Statistiques"
+
+#: lite/admin/modules/gcm/api/class-api.php:118
+msgid "Default settings."
+msgstr "Réglages par défaut."
+
+#: legacy/includes/class-cookie-law-info-review-request.php:257
+#: lite/admin/modules/review-feedback/class-review-feedback.php:264
+msgid "Give us a 5-star rating!"
+msgstr "Donnez-nous une note de 5 étoiles !"
+
+#: lite/integrations/wp-google-maps/class-wp-google-maps.php:324
+#: lite/admin/dist/js/index.js:68399 lite/admin/dist/js/index.js:80357
+msgid "Functional"
+msgstr "Fonctionnels"
+
+#: lite/integrations/wp-google-maps/class-wp-google-maps.php:327
+#: lite/admin/dist/js/index.js:68398 lite/admin/dist/js/index.js:80356
+msgid "Advertisement"
+msgstr "Publicité"
+
+#: lite/admin/modules/gcm/api/class-api.php:133
+msgid "Redact ads data."
+msgstr "Masquer les données publicitaires."
+
+#: lite/admin/modules/gcm/api/class-api.php:128
+msgid "Pass ad click information through URLs."
+msgstr "Transmettre les informations sur les clics publicitaires via les URL."
+
+#: lite/admin/modules/gcm/api/class-api.php:123
+msgid "Wait for update."
+msgstr "Attendre la mise à jour."
+
+#: lite/admin/modules/gcm/api/class-api.php:113
+msgid "GCM status."
+msgstr "État de GCM."
+
+#: lite/admin/modules/gcm/api/class-api.php:69
+msgid "Invalid method"
+msgstr "Méthode non valide"
+
+#. translators: %1$s: CookieYes plugin name in bold, %2$s: star rating link,
+#. %3$s: WordPress.org link
+#: legacy/includes/class-cookie-law-info-review-request.php:271
+#: lite/admin/modules/review-feedback/class-review-feedback.php:278
+msgid "Please rate %1$s %2$s on %3$s to help us spread the word. Thank you from the team CookieYes!"
+msgstr "Veuillez noter %1$s %2$s sur %3$s pour nous aider à faire connaître l’extension. Merci de la part de l’équipe CookieYes !"
+
+#: legacy/admin/views/admin-settings-help.php:72
+msgid "You need to enter the cookies your website uses via the GDPR Cookie Consent > Cookie List menu in your WordPress dashboard."
+msgstr "Vous devez saisir les cookies utilisés par votre site via le menu GDPR Cookie Consent > Cookie List de votre tableau de bord WordPress."
+
+#: legacy/admin/partials/wt-cli-update-modals.php:10
+#: lite/admin/dist/js/index.js:81696
+msgid "Automatic cookie blocking"
+msgstr "Blocage automatique des cookies"
+
+#: legacy/includes/class-cookie-law-info-review-request.php:64
+#: lite/admin/modules/review-feedback/class-review-feedback.php:101
+#: lite/admin/dist/js/index.js:67338
+msgid "Never show again"
+msgstr "Ne plus afficher"
+
+#: legacy/includes/class-cookie-law-info.php:994
+msgid "Start Migration"
+msgstr "Lancer la migration"
+
+#: legacy/includes/class-cookie-law-info.php:991
+msgid "Get access to additional free features such as cookie scan, consent log, etc. by connecting to the CookieYes web app (Optional)"
+msgstr "Accédez à des fonctionnalités gratuites supplémentaires comme l’analyse des cookies ou le journal des consentements en vous connectant à l’application web CookieYes (facultatif)"
+
+#: legacy/includes/class-cookie-law-info.php:990
+msgid "Use the live preview feature to customize your banner while you are looking at it."
+msgstr "Utilisez l’aperçu en direct pour personnaliser votre bannière tout en la visualisant."
+
+#: legacy/includes/class-cookie-law-info.php:989
+msgid "Access new free features (set consent expiration period, enable/disable prior consent, show/hide categories on the banner, light/dark/custom colour scheme, privacy policy generator, etc.)"
+msgstr "Accédez à de nouvelles fonctionnalités gratuites (durée d’expiration du consentement, activation ou désactivation du consentement préalable, affichage ou masquage des catégories sur la bannière, jeu de couleurs clair, sombre ou personnalisé, générateur de politique de confidentialité, etc.)"
+
+#: legacy/includes/class-cookie-law-info.php:988
+msgid "Display the new cookie consent banner (compliant with the WCAG guidelines) on your website"
+msgstr "Afficher sur votre site la nouvelle bannière de consentement aux cookies (conforme aux directives WCAG)"
+
+#: legacy/includes/class-cookie-law-info.php:986
+msgid "By migrating to the new and improved user interface, you can:"
+msgstr "En migrant vers la nouvelle interface améliorée, vous pouvez :"
+
+#: legacy/includes/class-cookie-law-info.php:985
+msgid "Migrate to the new UI for an enhanced experience and advanced features"
+msgstr "Migrez vers la nouvelle interface pour une meilleure expérience et des fonctionnalités avancées"
 
 #: lite/admin/modules/uninstall-feedback/class-uninstall-feedback.php:209
 msgid "Quick Feedback"
@@ -20,6 +456,430 @@ msgstr "Retour rapide"
 msgid "Please share which plugin"
 msgstr "Veuillez indiquer quelle extension"
 
+#: lite/admin/modules/uninstall-feedback/class-uninstall-feedback.php:167
+msgid "Please describe the issues"
+msgstr "Veuillez décrire les problèmes"
+
+#: legacy/admin/modules/uninstall-feedback/uninstall-feedback.php:120
+#: lite/admin/modules/uninstall-feedback/class-uninstall-feedback.php:185
+msgid "Please share the reason"
+msgstr "Veuillez nous indiquer la raison"
+
+#: legacy/admin/modules/uninstall-feedback/uninstall-feedback.php:104
+#: lite/admin/modules/uninstall-feedback/class-uninstall-feedback.php:149
+msgid "The plugin is affecting website speed"
+msgstr "L’extension ralentit le site"
+
+#: legacy/admin/modules/uninstall-feedback/uninstall-feedback.php:91
+#: lite/admin/modules/uninstall-feedback/class-uninstall-feedback.php:130
+msgid "Describe the challenges that you faced while using our plugin"
+msgstr "Décrivez les difficultés que vous avez rencontrées en utilisant notre extension"
+
+#. translators: %1$s: opening bold tag, %2$s: closing bold tag
+#: lite/admin/modules/review-feedback/class-review-feedback.php:95
+msgid "Hey, we at %1$s CookieYes %2$s would like to thank you for using our plugin. We would really appreciate if you could take a moment to drop a quick review that will inspire us to keep going."
+msgstr "Bonjour, l’équipe %1$s CookieYes %2$s vous remercie d’utiliser notre extension. Nous vous serions très reconnaissants de prendre un moment pour laisser un avis rapide, qui nous encouragera à continuer."
+
+#: legacy/admin/views/admin-settings-advanced.php:16
+msgid "Warning: Resets all your current settings to default. This action will switch you to the new and improved user interface and this action is not reversible."
+msgstr "Avertissement : tous vos réglages actuels seront réinitialisés. Cette action vous fera passer à la nouvelle interface améliorée et ne peut pas être annulée."
+
+#: legacy/admin/views/admin-settings-advanced.php:15
+msgid "Are you sure you want to delete all your settings and switch to the new interface?"
+msgstr "Voulez-vous vraiment supprimer tous vos réglages et passer à la nouvelle interface ?"
+
+#: lite/integrations/cookieyes/includes/class-cloud.php:54
+#: lite/integrations/cookieyes/includes/class-cloud.php:71
+msgid "Invalid method."
+msgstr "Méthode non valide."
+
+#: lite/includes/class-rest-controller.php:107
+msgid "Sorry, you are not allowed to delete this resource."
+msgstr "Désolé, vous n’êtes pas autorisé à supprimer cette ressource."
+
+#: lite/includes/class-rest-controller.php:93
+msgid "Sorry, you are not allowed to edit this resource."
+msgstr "Désolé, vous n’êtes pas autorisé à modifier cette ressource."
+
+#: lite/includes/class-rest-controller.php:79
+msgid "Sorry, you cannot view this resource."
+msgstr "Désolé, vous ne pouvez pas afficher cette ressource."
+
+#: lite/includes/class-rest-controller.php:51
+msgid "Sorry, you cannot list resources."
+msgstr "Désolé, vous ne pouvez pas lister les ressources."
+
+#: legacy/admin/modules/uninstall-feedback/uninstall-feedback.php:66
+#: lite/admin/modules/uninstall-feedback/class-uninstall-feedback.php:95
+#: lite/includes/class-rest-controller.php:65
+msgid "Sorry, you are not allowed to create resources."
+msgstr "Désolé, vous n’êtes pas autorisé à créer des ressources."
+
+#: lite/admin/modules/settings/includes/class-controller.php:346
+msgid "Invalid Website ID"
+msgstr "ID de site non valide"
+
+#: lite/admin/modules/settings/api/class-api.php:549
+#: lite/admin/modules/settings/api/class-api.php:554
+#: lite/admin/modules/settings/api/class-api.php:559
+#: lite/admin/modules/settings/api/class-api.php:564
+#: lite/admin/modules/settings/api/class-api.php:569
+msgid "Language."
+msgstr "Langue."
+
+#: lite/admin/modules/settings/api/class-api.php:521
+msgid "Force fetch data"
+msgstr "Forcer la récupération des données"
+
+#: lite/admin/modules/settings/api/class-api.php:227
+msgid "CCPA (California Consumer Privacy Act)"
+msgstr "CCPA (California Consumer Privacy Act)"
+
+#: lite/admin/modules/languages/class-languages.php:53
+#: lite/admin/modules/languages/class-languages.php:60
+#: lite/admin/dist/js/index.js:65669 lite/admin/dist/js/index.js:80921
+msgid "Languages"
+msgstr "Langues"
+
+#: lite/admin/modules/cookies/class-cookies.php:64
+#: lite/admin/dist/js/index.js:65668
+msgid "Cookie Manager"
+msgstr "Gestionnaire de cookies"
+
+#: lite/admin/modules/cookies/api/class-cookies-api.php:245
+msgid "URL patterns for blocking purposes"
+msgstr "Modèles d’URL à des fins de blocage"
+
+#: lite/admin/modules/cookies/api/class-cookies-api.php:235
+msgid "Cookie domain."
+msgstr "Domaine du cookie."
+
+#: lite/admin/modules/cookies/api/class-cookies-api.php:225
+msgid "Cookie language."
+msgstr "Langue du cookie."
+
+#: lite/admin/modules/cookies/api/class-cookies-api.php:220
+msgid "Cookie duration"
+msgstr "Durée du cookie"
+
+#: lite/admin/modules/cookies/api/class-cookies-api.php:215
+msgid "Cookie description."
+msgstr "Description du cookie."
+
+#: lite/admin/modules/cookies/api/class-cookies-api.php:210
+msgid "Cookie unique name"
+msgstr "Nom unique du cookie"
+
+#: lite/admin/modules/cookies/api/class-categories-api.php:262
+#: lite/admin/modules/cookies/api/class-categories-api.php:267
+#: lite/admin/modules/cookies/api/class-cookies-api.php:230
+msgid "Cookie type."
+msgstr "Type de cookie."
+
+#: lite/admin/modules/cookies/api/class-categories-api.php:257
+#: lite/admin/modules/cookies/api/class-categories-api.php:282
+msgid "Cookie category description."
+msgstr "Description de la catégorie de cookies."
+
+#: lite/admin/modules/cookies/api/class-api-controller.php:273
+msgid "Language of the cookie"
+msgstr "Langue du cookie"
+
+#: lite/admin/modules/consentlogs/api/class-api.php:155
+msgid "Log."
+msgstr "Journal."
+
+#: lite/admin/modules/consentlogs/api/class-api.php:150
+msgid "Consent status."
+msgstr "État du consentement."
+
+#: lite/admin/modules/consentlogs/api/class-api.php:140
+msgid "Visitor IP."
+msgstr "IP du visiteur."
+
+#: lite/admin/modules/banners/class-banners.php:66
+#: lite/admin/dist/js/index.js:65667
+msgid "Cookie Banner"
+msgstr "Bannière de cookies"
+
+#: lite/admin/modules/banners/api/class-api.php:466
+msgid "Banner contents."
+msgstr "Contenu de la bannière."
+
+#: lite/admin/modules/banners/api/class-api.php:461
+msgid "Banner settings."
+msgstr "Réglages de la bannière."
+
+#: lite/admin/modules/banners/api/class-api.php:456
+msgid "Banner unique name"
+msgstr "Nom unique de la bannière"
+
+#: lite/admin/modules/banners/api/class-api.php:424
+msgid "Language of the banner"
+msgstr "Langue de la bannière"
+
+#: lite/admin/modules/banners/api/class-api.php:418
+msgid "Version"
+msgstr "Version"
+
+#: lite/admin/modules/banners/api/class-api.php:231
+#: lite/admin/modules/banners/api/class-api.php:255
+msgid "Invalid banner id"
+msgstr "ID de bannière non valide"
+
+#: lite/admin/modules/banners/api/class-api.php:195
+#: lite/admin/modules/cookies/api/class-api-controller.php:106
+#: lite/admin/modules/cookies/api/class-api-controller.php:157
+#: lite/admin/modules/cookies/api/class-api-controller.php:209
+msgid "Invalid ID."
+msgstr "ID non valide."
+
+#. Author of the plugin
+#: cookie-law-info.php lite/admin/class-admin.php:461
+#: lite/admin/class-admin.php:462
+#: lite/admin/modules/dashboard-widget/class-dashboard-widget.php:85
+msgid "CookieYes"
+msgstr "CookieYes"
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: cookie-law-info.php
+msgid "https://www.cookieyes.com/"
+msgstr "https://www.cookieyes.com/"
+
+#: lite/admin/modules/banners/api/class-api.php:211
+msgid "Cannot create existing banner."
+msgstr "Impossible de créer une bannière existante."
+
+#: uninstall.php:80
+msgid "Failed to delete CookieYes plugin data!"
+msgstr "Impossible de supprimer les données de l’extension CookieYes !"
+
+#: lite/admin/modules/uninstall-feedback/class-uninstall-feedback.php:266
+msgid "Skip & Deactivate"
+msgstr "Ignorer et désactiver"
+
+#: lite/admin/modules/uninstall-feedback/class-uninstall-feedback.php:213
+msgid "If you have a moment, please let us know why you are deactivating the CookieYes plugin."
+msgstr "Si vous avez un instant, dites-nous pourquoi vous désactivez l’extension CookieYes."
+
+#: lite/admin/modules/uninstall-feedback/class-uninstall-feedback.php:173
+msgid "I would like to use the CookieYes web app instead of the plugin"
+msgstr "Je voudrais utiliser l’application web CookieYes plutôt que l’extension"
+
+#: lite/admin/modules/uninstall-feedback/class-uninstall-feedback.php:163
+msgid "I have issues while connecting to the CookieYes web app"
+msgstr "J’ai des problèmes pour me connecter à l’application web CookieYes"
+
+#: legacy/admin/modules/uninstall-feedback/uninstall-feedback.php:89
+#: lite/admin/modules/uninstall-feedback/class-uninstall-feedback.php:126
+msgid "Setup is too difficult/ Lack of documentation"
+msgstr "La configuration est trop difficile/manque de documentation"
+
+#: lite/admin/modules/settings/includes/class-controller.php:525
+msgid "Failed to the update the data to web app"
+msgstr "Impossible de mettre à jour les données dans l’application web"
+
+#: lite/admin/modules/settings/includes/class-controller.php:474
+#: lite/admin/modules/settings/includes/class-controller.php:571
+msgid "Failed to fetch data from the API"
+msgstr "Impossible de récupérer les données depuis l’API"
+
+#: lite/admin/modules/settings/includes/class-controller.php:275
+msgid "Free Plan"
+msgstr "Offre gratuite"
+
+#: lite/admin/modules/settings/api/class-api.php:239
+msgid ""
+"Choose Info if you do not want to block any cookies on your website.\n"
+"\t\t\t\t\t\tIt creates a dismissible banner that provides some general info to your site visitors."
+msgstr ""
+"Choisissez Info si vous ne voulez bloquer aucun cookie sur votre site.\n"
+"\t\t\t\t\t\tCela crée une bannière qu’il est possible de fermer et qui donne des informations générales aux visiteurs de votre site."
+
+#: lite/admin/modules/settings/api/class-api.php:238
+msgid "Choose INFO if you do not want to block any cookies on your website. This will create a dismissible banner that provides some general information to your site visitors."
+msgstr "Choisissez INFO si vous ne voulez bloquer aucun cookie sur votre site. Cela crée une bannière qu’il est possible de fermer et qui donne des informations générales aux visiteurs de votre site."
+
+#: lite/admin/modules/settings/api/class-api.php:237
+msgid "INFO (Information Display Banner)"
+msgstr "INFO (bannière d’information)"
+
+#: lite/admin/modules/settings/api/class-api.php:229
+msgid ""
+"Choose CCPA if most of your targeted audience are from California or US.\n"
+"\t\t\t\t\tIt creates a customizable banner with a \"Do Not Sell My Personal Information\" link that allows your visitors to refuse the use of cookies."
+msgstr ""
+"Choisissez CCPA si la majorité de votre audience se trouve en Californie ou aux États-Unis.\n"
+"\t\t\t\t\tCela crée une bannière personnalisable avec un lien « Do Not Sell My Personal Information » qui permet à vos visiteurs de refuser l’utilisation des cookies."
+
+#: lite/admin/modules/settings/api/class-api.php:228
+msgid "Choose CCPA if most of your targeted audience are from California or US. This will create a customizable banner with a \"Do Not Sell My Personal Information\" link that allows your visitors to refuse the use of cookies."
+msgstr "Choisissez CCPA si la majorité de votre audience se trouve en Californie ou aux États-Unis. Cela crée une bannière personnalisable avec un lien « Do Not Sell My Personal Information » qui permet à vos visiteurs de refuser l’utilisation des cookies."
+
+#: lite/admin/modules/settings/api/class-api.php:219
+msgid ""
+"Choose GDPR if most of your targeted audience are from the EU or UK.\n"
+"\t\t\t\t\tIt creates a customizable banner that allows your visitors to accept/reject cookies or adjust their consent preferences."
+msgstr ""
+"Choisissez RGPD si la majorité de votre audience se trouve dans l’UE ou au Royaume-Uni.\n"
+"\t\t\t\t\tCela crée une bannière personnalisable qui permet à vos visiteurs d’accepter ou de refuser les cookies ou d’ajuster leurs préférences de consentement."
+
+#: lite/admin/modules/settings/api/class-api.php:218
+msgid "Continue with the GDPR template if most of your targeted audience are from the EU or UK. It creates a customizable banner that allows your visitors to accept/reject cookies or adjust their consent preferences."
+msgstr "Continuez avec le modèle RGPD si la majorité de votre audience se trouve dans l’UE ou au Royaume-Uni. Il crée une bannière personnalisable qui permet à vos visiteurs d’accepter ou de refuser les cookies ou d’ajuster leurs préférences de consentement."
+
+#: lite/admin/modules/settings/api/class-api.php:217
+msgid "GDPR (General Data Protection Regulation)"
+msgstr "RGPD (Règlement général sur la protection des données)"
+
+#: lite/admin/modules/languages/api/class-api.php:175
+msgid "Language code"
+msgstr "Code de langue"
+
+#: lite/admin/modules/languages/api/class-api.php:170
+msgid "Native name of the language."
+msgstr "Nom natif de la langue."
+
+#: lite/admin/modules/languages/api/class-api.php:165
+msgid "Name of the language."
+msgstr "Nom de la langue."
+
+#: lite/admin/modules/cookies/api/class-cookies-api.php:240
+msgid "If cookies added from the scanner or not."
+msgstr "Indique si les cookies ont été ajoutés depuis l’outil d’analyse ou non."
+
+#: lite/admin/modules/cookies/api/class-cookies-api.php:200
+msgid "Cookie name."
+msgstr "Nom du cookie."
+
+#: lite/admin/modules/cookies/api/class-categories-api.php:272
+#: lite/admin/modules/cookies/api/class-categories-api.php:277
+msgid "Show cookies on audit table or not"
+msgstr "Indique si les cookies s’affichent dans le tableau d’audit ou non"
+
+#: lite/admin/modules/cookies/api/class-categories-api.php:252
+msgid "Cookie category language"
+msgstr "Langue de la catégorie de cookies"
+
+#: lite/admin/modules/cookies/api/class-categories-api.php:247
+msgid "Cookie category unique name"
+msgstr "Nom unique de la catégorie de cookies"
+
+#: lite/admin/modules/cookies/api/class-categories-api.php:242
+#: lite/admin/modules/cookies/api/class-cookies-api.php:205
+msgid "Cookie category name."
+msgstr "Nom de la catégorie de cookies."
+
+#: lite/admin/modules/cookies/api/class-categories-api.php:236
+#: lite/admin/modules/cookies/api/class-cookies-api.php:195
+msgid "The date the cookie was last modified, as GMT."
+msgstr "Date de la dernière modification du cookie, en GMT."
+
+#: lite/admin/modules/cookies/api/class-categories-api.php:230
+#: lite/admin/modules/cookies/api/class-cookies-api.php:189
+msgid "The date the cookie was created, as GMT."
+msgstr "Date de création du cookie, en GMT."
+
+#: lite/admin/modules/cookies/api/class-categories-api.php:173
+msgid "No data specified to create/edit categories"
+msgstr "Aucune donnée indiquée pour créer ou modifier des catégories"
+
+#: lite/admin/modules/cookies/api/class-api-controller.php:279
+msgid "Cookie category"
+msgstr "Catégorie de cookies"
+
+#: lite/admin/modules/cookies/api/class-api-controller.php:122
+msgid "Cannot create existing post."
+msgstr "Impossible de créer une publication existante."
+
+#. translators: %s: Class method name.
+#: lite/admin/modules/cookies/api/class-api-controller.php:43
+#: lite/admin/modules/cookies/api/class-api-controller.php:53
+#: lite/admin/modules/cookies/api/class-api-controller.php:64
+#: lite/includes/class-store.php:134 lite/includes/class-store.php:145
+#: lite/includes/class-store.php:156 lite/includes/class-store.php:167
+#: lite/includes/class-store.php:516
+#: lite/integrations/cookieyes/includes/class-cloud.php:84
+#: lite/integrations/cookieyes/includes/class-cloud.php:97
+#: lite/integrations/cookieyes/includes/class-cloud.php:110
+#: lite/integrations/cookieyes/includes/class-cloud.php:123
+#: lite/integrations/cookieyes/includes/class-cloud.php:136
+msgid "Method '%s' not implemented. Must be overridden in subclass."
+msgstr "La méthode « %s » n’est pas implémentée. Elle doit être redéfinie dans une sous-classe."
+
+#: lite/admin/modules/consentlogs/class-consentlogs.php:61
+msgid "Consent Log"
+msgstr "Journal des consentements"
+
+#: lite/admin/modules/consentlogs/api/class-api.php:160
+msgid "Unique visitor ID"
+msgstr "ID unique du visiteur"
+
+#: lite/admin/modules/consentlogs/api/class-api.php:145
+msgid "Visitor Country."
+msgstr "Pays du visiteur."
+
+#: lite/admin/modules/consentlogs/api/class-api.php:112
+#: lite/admin/modules/cookies/api/class-api-controller.php:258
+#: lite/admin/modules/pageviews/api/class-api.php:117
+#: lite/admin/modules/settings/api/class-api.php:505
+msgid "Maximum number of items to be returned in result set."
+msgstr "Nombre maximal d’éléments renvoyés dans le jeu de résultats."
+
+#: lite/admin/modules/consentlogs/api/class-api.php:104
+#: lite/admin/modules/cookies/api/class-api-controller.php:250
+#: lite/admin/modules/pageviews/api/class-api.php:109
+#: lite/admin/modules/settings/api/class-api.php:497
+msgid "Current page of the collection."
+msgstr "Page actuelle de la collection."
+
+#: lite/admin/modules/banners/api/class-api.php:482
+msgid "The date the banner was last modified, as GMT."
+msgstr "Date de la dernière modification de la bannière, en GMT."
+
+#: lite/admin/modules/banners/api/class-api.php:476
+msgid "The date the banner was created, as GMT."
+msgstr "Date de création de la bannière, en GMT."
+
+#: lite/admin/modules/banners/api/class-api.php:471
+msgid "Indicates whether the banner is default or not"
+msgstr "Indique si la bannière est la bannière par défaut ou non"
+
+#: lite/admin/modules/banners/api/class-api.php:451
+msgid "Banner name for reference"
+msgstr "Nom de référence de la bannière"
+
+#: lite/admin/modules/banners/api/class-api.php:412
+#: lite/admin/modules/consentlogs/api/class-api.php:121
+#: lite/admin/modules/cookies/api/class-api-controller.php:267
+#: lite/admin/modules/pageviews/api/class-api.php:126
+#: lite/admin/modules/settings/api/class-api.php:514
+msgid "Limit results to those matching a string."
+msgstr "Limiter les résultats à ceux qui correspondent à une chaîne."
+
+#: lite/admin/modules/banners/api/class-api.php:279
+msgid "No data specified to create/edit banners"
+msgstr "Aucune donnée indiquée pour créer ou modifier des bannières"
+
+#: lite/admin/modules/banners/api/class-api.php:103
+#: lite/admin/modules/banners/api/class-api.php:445
+#: lite/admin/modules/cookies/api/class-categories-api.php:94
+#: lite/admin/modules/cookies/api/class-categories-api.php:224
+#: lite/admin/modules/cookies/api/class-cookies-api.php:80
+#: lite/admin/modules/cookies/api/class-cookies-api.php:183
+#: lite/admin/modules/languages/api/class-api.php:159
+#: lite/admin/modules/settings/api/class-api.php:131
+#: lite/admin/modules/settings/api/class-api.php:538
+#: lite/admin/modules/settings/api/class-api.php:544
+msgid "Unique identifier for the resource."
+msgstr "Identifiant unique de la ressource."
+
+#. Plugin Name of the plugin
+#: cookie-law-info.php
+msgid "CookieYes | GDPR Cookie Consent"
+msgstr "CookieYes | GDPR Cookie Consent"
+
 #. translators: %s: action text
 #: legacy/public/modules/script-blocker/views/settings.php:11
 msgid "<a id=\"wt-cli-script-blocker-action\">%s</a>"
@@ -29,9 +889,25 @@ msgstr "<a id=\"wt-cli-script-blocker-action\">%s</a>"
 msgid "Free"
 msgstr "Gratuit"
 
+#: legacy/admin/views/admin-settings-messagebar.php:31
+msgid "Supports shortcodes.(link shortcodes to help link) e.g. [cookie_accept_all] for accept all button, [cookie_button] for accept button, [cookie_reject] for reject button, [cookie_link] for Read more, [cookie_settings] for cookie settings."
+msgstr "Prend en charge les codes courts (lier les codes courts au lien d’aide), par exemple [cookie_accept_all] pour le bouton Tout accepter, [cookie_button] pour le bouton Accepter, [cookie_reject] pour le bouton Refuser, [cookie_link] pour En savoir plus et [cookie_settings] pour les réglages des cookies."
+
 #: legacy/admin/views/admin-settings-buttons.php:323
 msgid "Hide cookie bar in this page/URL"
 msgstr "Masquer la barre des cookies dans cette page/URL"
+
+#: legacy/admin/views/admin-settings-buttons.php:340
+msgid "Customise the appearance of CCPA notice. Enabling ‘Show CCPA notice’ displays the notice on the consent bar and records prior consent from the user. Alternatively, insert CCPA shortcode [wt_cli_ccpa_optout] to render CCPA notice in a specific page of your site, preferably, cookie policy page."
+msgstr "Personnalisez l’apparence de l’avis CCPA. Si vous activez « Afficher l’avis CCPA », l’avis s’affiche dans la barre de consentement et le consentement préalable de l’utilisateur est enregistré. Vous pouvez aussi insérer le code court CCPA [wt_cli_ccpa_optout] pour afficher l’avis CCPA sur une page précise de votre site, de préférence la page de politique de cookies."
+
+#: legacy/admin/views/admin-settings-buttons.php:227
+msgid "Insert the shortcode <strong>[cookie_link]</strong> in <strong>Customise Cookie Bar > Cookie bar > Message</strong> to include ‘Read more’ within the cookie consent bar."
+msgstr "Insérez le code court <strong>[cookie_link]</strong> dans <strong>Customise Cookie Bar > Cookie bar > Message</strong> pour ajouter « En savoir plus » à la barre de consentement aux cookies."
+
+#: legacy/admin/views/admin-settings-buttons.php:224
+msgid "‘Read more’ redirects users to the ‘Privacy & Cookie Policy’ page. Create a ‘Privacy & Cookie Policy’ page for your site from here."
+msgstr "« En savoir plus » redirige les utilisateurs vers la page « Politique de confidentialité et de cookies ». Créez ici une page « Politique de confidentialité et de cookies » pour votre site."
 
 #: legacy/admin/views/admin-settings-buttons.php:14
 #: legacy/admin/views/admin-settings-buttons.php:222
@@ -88,6 +964,66 @@ msgstr "Texte sur le widget"
 msgid "Widget position"
 msgstr "Position du widget"
 
+#: legacy/admin/views/admin-settings-buttons.php:180
+msgid "Customize the cookie settings to match the theme of your site. Insert the shortcode <strong>[cookie_settings]</strong> in <strong>Customise Cookie Bar > Cookie bar > Message</strong> to include cookie settings within the cookie consent bar. Clicking ‘Cookie settings’ opens up a pop up window with provisions to enable/disable cookie categories."
+msgstr "Personnalisez les réglages des cookies selon le thème de votre site. Insérez le code court <strong>[cookie_settings]</strong> dans <strong>Customise Cookie Bar > Cookie bar > Message</strong> pour ajouter les réglages des cookies à la barre de consentement. Un clic sur « Réglages des cookies » ouvre une fenêtre contextuelle permettant d’activer ou de désactiver les catégories de cookies."
+
+#: legacy/admin/views/admin-settings-buttons.php:154
+msgid "Specify the URL to redirect users on reject button click. e.g. Entering the cookie policy page URL will redirect users to the cookie policy page after rejecting cookies."
+msgstr "Indiquez l’URL vers laquelle rediriger les utilisateurs lorsqu’ils cliquent sur le bouton Refuser. Par exemple, si vous saisissez l’URL de la page de politique de cookies, les utilisateurs y seront redirigés après avoir refusé les cookies."
+
+#: legacy/admin/views/admin-settings-buttons.php:99
+msgid "Customize the Reject button to match the theme of your site. Insert the shortcode <strong>[cookie_reject]</strong> in <strong>Customise Cookie Bar > Cookie bar > Message</strong> to include reject button in cookie consent bar."
+msgstr "Personnalisez le bouton Refuser selon le thème de votre site. Insérez le code court <strong>[cookie_reject]</strong> dans <strong>Customise Cookie Bar > Cookie bar > Message</strong> pour ajouter le bouton Refuser à la barre de consentement aux cookies."
+
+#: legacy/admin/views/admin-settings-buttons.php:22
+msgid "Customize the Accept button to match the theme of your site. Insert the shortcode [cookie_button] in Customise Cookie Bar > Cookie bar > Message to include accept button in cookie consent bar."
+msgstr "Personnalisez le bouton Accepter selon le thème de votre site. Insérez le code court [cookie_button] dans Customise Cookie Bar > Cookie bar > Message pour ajouter le bouton Accepter à la barre de consentement aux cookies."
+
+#: legacy/admin/views/admin-settings-messagebar.php:218
+msgid "Input a text to appear on the revisit consent widget."
+msgstr "Saisissez un texte à afficher sur le widget de modification du consentement."
+
+#: legacy/admin/views/admin-settings-messagebar.php:206
+msgid "Specify the widget distance from margin in ‘px’ or  ‘%’ . e.g. 100px or 30%"
+msgstr "Indiquez la distance du widget par rapport au bord en « px » ou en « % », par exemple 100px ou 30%"
+
+#: legacy/admin/views/admin-settings-messagebar.php:161
+msgid "Enable to display a sticky/fixed widget at the footer of your website (remains fixed on page scroll)."
+msgstr "Activez cette option pour afficher un widget fixe dans le pied de page de votre site (il reste en place lors du défilement)."
+
+#: legacy/admin/views/admin-settings-messagebar.php:150
+msgid "Revisit consent will allow the visitors to view/edit/revoke their prior preferences. Enable to display a sticky/fixed widget widget at the footer of your website. You can also manually insert a widget by adding the shortcode <strong>[wt_cli_manage_consent]</strong> to your website."
+msgstr "La modification du consentement permet aux visiteurs de consulter, modifier ou révoquer leurs préférences antérieures. Activez cette option pour afficher un widget fixe dans le pied de page de votre site. Vous pouvez aussi insérer un widget manuellement en ajoutant le code court <strong>[wt_cli_manage_consent]</strong> à votre site."
+
+#: legacy/admin/views/admin-settings-messagebar.php:112
+msgid "Move with the scroll"
+msgstr "Suivre le défilement"
+
+#: legacy/admin/views/admin-settings-messagebar.php:109
+msgid "Fix bar on header"
+msgstr "Fixer la barre dans l’en-tête"
+
+#: legacy/admin/views/admin-settings-help.php:17
+msgid "You can insert the shortcodes in the Settings > Customise Cookie Bar > Cookie bar > Message to get it rendered on the cookie consent bar of your site."
+msgstr "Vous pouvez insérer les codes courts dans Settings > Customise Cookie Bar > Cookie bar > Message pour qu’ils s’affichent dans la barre de consentement aux cookies de votre site."
+
+#: legacy/admin/modules/ccpa/views/ccpa_settings.php:17
+msgid "Displays CCPA notice on the consent bar of your site and records prior consent from the user."
+msgstr "Affiche l’avis CCPA dans la barre de consentement de votre site et enregistre le consentement préalable de l’utilisateur."
+
+#: legacy/admin/modules/ccpa/views/ccpa_settings.php:17
+msgid "Show CCPA notice"
+msgstr "Afficher l’avis CCPA"
+
+#: legacy/admin/partials/cookie-law-info-privacy_overview.php:40
+msgid "Privacy overview is displayed when the user clicks on ‘cookie settings’ from the cookie consent bar. Edit/ modify the title and content of ‘privacy overview’ from here."
+msgstr "L’aperçu de la confidentialité s’affiche lorsque l’utilisateur clique sur « Réglages des cookies » dans la barre de consentement. Modifiez ici le titre et le contenu de l’« Aperçu de la confidentialité »."
+
+#: legacy/admin/class-cookie-law-info-admin.php:381
+msgid "Redirect to URL on click"
+msgstr "Rediriger vers l’URL au clic"
+
 #: legacy/admin/modules/uninstall-feedback/uninstall-feedback.php:114
 #: lite/admin/modules/uninstall-feedback/class-uninstall-feedback.php:177
 msgid "It’s a temporary deactivation"
@@ -102,7 +1038,7 @@ msgstr "Pour analyser les cookies, les tables suivantes doivent être présentes
 msgid "Accept All Button"
 msgstr "Bouton Accepter tout"
 
-#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:518
+#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:520
 msgid "No cookies found"
 msgstr "Aucun cookie trouvé"
 
@@ -115,23 +1051,23 @@ msgid "Are you sure?"
 msgstr "Confirmez-vous ?"
 
 #: legacy/admin/modules/cookie-scaner/views/scan-results.php:33
-#: lite/admin/dist/js/index.js:67119
+#: lite/admin/dist/js/index.js:67548
 msgid "Total cookies"
 msgstr "Nombre total de cookies"
 
-#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:507
+#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:509
 msgid "cookies added."
 msgstr "cookies ajoutés."
 
-#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:512
+#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:514
 msgid "cookies deleted."
 msgstr "cookies supprimés."
 
-#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:509
+#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:511
 msgid "cookies skipped."
 msgstr "cookies ignorés."
 
-#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:411
+#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:413
 msgid "Unable to handle your request"
 msgstr "Impossible de traiter votre demande"
 
@@ -143,49 +1079,49 @@ msgstr "Résultat de l’analyse des cookies pour votre site"
 msgid "Cookie scanner"
 msgstr "Outil d’analyse des cookies"
 
-#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:414
+#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:416
 msgid "You do not have sufficient permissions to access this page."
 msgstr "Vous n’avez pas les droits suffisants pour accéder à cette page."
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:308
+#: legacy/includes/class-cookie-law-info-cookieyes.php:322
 msgid "Could not establish connection with scanner! please try again later"
 msgstr "La connexion à l’outil d’analyse a échoué ! Veuillez réessayer ultérieurement"
 
-#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:394
+#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:396
 msgid "Abort failed"
 msgstr "Échec de l’annulation"
 
-#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:208
+#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:209
 msgid "Scanning initiated successfully"
 msgstr "L’analyse a bien démarré"
 
-#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:194
+#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:195
 msgid "Scanner API is temporarily down please try again later."
 msgstr "L’API de l’outil d’analyse est temporairement indisponible, veuillez réessayer ultérieurement."
 
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1200
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1225
 msgid "Scan website for cookies"
 msgstr "Analyse des cookies sur le site"
 
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1163
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1188
 msgid "Why scan your website for cookies?"
 msgstr "Pourquoi analyser votre site pour les cookies ?"
 
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1017
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1030
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1039
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1052
 msgid "Invalid scan token"
 msgstr "Jeton d’analyse non valide"
 
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1001
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1023
 msgid "Failed to insert"
 msgstr "Échec de l’insertion"
 
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:998
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1020
 msgid "Successfully inserted"
 msgstr "Bien inséré"
 
-#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:265
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:996
+#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:267
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1018
 msgid "Token mismatch"
 msgstr "Mauvaise correspondance des jetons"
 
@@ -259,41 +1195,41 @@ msgstr "Recherche des pages en cours..."
 msgid "Added to cookie list."
 msgstr "Ajoutés à la la liste des cookies."
 
-#: legacy/admin/modules/cookies/cookies.php:814
+#: legacy/admin/modules/cookies/cookies.php:880
 msgid "If you have made any changes to the existing \"Non-necessary\" category we will migrate it to the newly created “Cookie Category” section. If not, we will delete the \"Non-necessary\" category automatically."
 msgstr "Si vous aviez apporté des changements à la catégorie \"Non-necessary\", nous les migrerons vers la nouvelle section \"Cookie Category\". Sinon, la catégorie \"Non-necessary\" sera supprimée automatiquement."
 
-#: legacy/admin/modules/cookies/cookies.php:720
+#: legacy/admin/modules/cookies/cookies.php:780
 msgid "WordPress 4.4 or higher is the required version. Please consider upgrading the WordPress before migrating the cookie categories."
 msgstr "Les versions requises sont WordPress 4.4 ou supérieure. Pensez à mettre WordPress à jour avant de migrer les catégories de cookies."
 
-#: legacy/admin/modules/cookies/cookies.php:600
-#: legacy/admin/modules/cookies/cookies.php:625
+#: legacy/admin/modules/cookies/cookies.php:617
+#: legacy/admin/modules/cookies/cookies.php:642
 msgid "Category default state"
 msgstr "État par défaut de la catégorie"
 
-#: legacy/admin/modules/cookies/cookies.php:320
+#: legacy/admin/modules/cookies/cookies.php:326
 msgid "Edit cookie category"
 msgstr "Modifier la catégorie de cookies"
 
-#: legacy/admin/modules/cookies/cookies.php:319
+#: legacy/admin/modules/cookies/cookies.php:325
 msgid "Add cookie category"
 msgstr "Ajouter la catégorie de cookies"
 
-#: legacy/admin/modules/cookies/cookies.php:318
+#: legacy/admin/modules/cookies/cookies.php:324
 msgid "Cookie Category"
 msgstr "Catégorie de Cookies"
 
-#: legacy/admin/modules/cookies/cookies.php:253
+#: legacy/admin/modules/cookies/cookies.php:259
 msgid "ID"
 msgstr "ID"
 
 #: legacy/admin/modules/cookie-scaner/views/scan-results.php:71
-#: legacy/admin/modules/cookies/cookies.php:248
+#: legacy/admin/modules/cookies/cookies.php:254
 msgid "Cookie Name"
 msgstr "Nom du Cookie"
 
-#: legacy/admin/modules/cookies/cookies.php:213
+#: legacy/admin/modules/cookies/cookies.php:219
 msgid "Cookie Duration:"
 msgstr "Durée du Cookie"
 
@@ -301,80 +1237,80 @@ msgstr "Durée du Cookie"
 msgid "Cookie Compliance Made Easy"
 msgstr "La Conformité des Cookies Facile"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:1081
+#: legacy/includes/class-cookie-law-info-cookieyes.php:1096
 msgid "Login"
 msgstr "Connexion"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:1078
+#: legacy/includes/class-cookie-law-info-cookieyes.php:1093
 msgid "Reset password"
 msgstr "Réinitialiser le mot de passe"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:1072
+#: legacy/includes/class-cookie-law-info-cookieyes.php:1087
 msgid "Password"
 msgstr "Mot de passe"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:1023
+#: legacy/includes/class-cookie-law-info-cookieyes.php:1038
 msgid "Verification link sent"
 msgstr "Lien de confirmation envoyé"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:905
+#: legacy/includes/class-cookie-law-info-cookieyes.php:920
 msgid "Do you really want to delete your website from CookieYes"
 msgstr "Voulez-vous réellement effacer ce site web de CookieYes"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:908
+#: legacy/includes/class-cookie-law-info-cookieyes.php:923
 msgid "Delete this website"
 msgstr "Effacer ce site web"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:899
+#: legacy/includes/class-cookie-law-info-cookieyes.php:914
 msgid "Delete site data from CookieYes"
 msgstr "Effacer les données du site enregistrées chez CookieYes"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:797
+#: legacy/includes/class-cookie-law-info-cookieyes.php:812
 msgid "Successfully connected with Cookieyes"
 msgstr "Connexion réussie à CookieYes"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:789
+#: legacy/includes/class-cookie-law-info-cookieyes.php:804
 msgid "Successfully disconnected with Cookieyes"
 msgstr "Déconnexion réussie de CookieYes"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:329
+#: legacy/includes/class-cookie-law-info-cookieyes.php:344
 msgid "Successfully connected with CookieYes"
 msgstr "Connexion réussie à CookieYes"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:314
+#: legacy/includes/class-cookie-law-info-cookieyes.php:329
 msgid "You already have an account with CookieYes."
 msgstr "Vous avez déjà un compte CookieYes."
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:311
+#: legacy/includes/class-cookie-law-info-cookieyes.php:326
 msgid "Invalid credentials"
 msgstr "Identifiants incorrects"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:290
+#: legacy/includes/class-cookie-law-info-cookieyes.php:291
 msgid "Connect"
 msgstr "Connexion"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:283
+#: legacy/includes/class-cookie-law-info-cookieyes.php:284
 msgid "Welcome to CookieYes"
 msgstr "Bienvenue chez CookieYes"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:269
+#: legacy/includes/class-cookie-law-info-cookieyes.php:270
 msgid "Reset Password"
 msgstr "Réinitialiser le Mot de Passe"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:206
+#: legacy/includes/class-cookie-law-info-cookieyes.php:207
 msgid "Delete failed, please try again later"
 msgstr "La suppression a échoué, essayez à nouveau plus tard"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:182
+#: legacy/includes/class-cookie-law-info-cookieyes.php:183
 msgid "Disconnected from CookieYes"
 msgstr "Déconnexion de CookieYes"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:174
-#: lite/admin/dist/js/index.js:81966
+#: legacy/includes/class-cookie-law-info-cookieyes.php:175
+#: lite/admin/dist/js/index.js:82443
 msgid "Disconnect"
 msgstr "Déconnexion"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:172
+#: legacy/includes/class-cookie-law-info-cookieyes.php:173
 msgid "Connected to CookieYes"
 msgstr "Connecté à CookieYes"
 
@@ -383,9 +1319,9 @@ msgid "Powered by"
 msgstr "Propulsé par"
 
 #: legacy/admin/modules/cookie-scaner/views/scan-results.php:73
-#: legacy/admin/modules/cookies/cookies.php:250
+#: legacy/admin/modules/cookies/cookies.php:256
 #: legacy/public/modules/script-blocker/views/settings.php:167
-#: lite/admin/dist/js/index.js:69316
+#: lite/admin/dist/js/index.js:69745
 msgid "Category"
 msgstr "Catégorie"
 
@@ -410,56 +1346,56 @@ msgstr "Démarrer l’importation"
 msgid "Import options"
 msgstr "Options d’importation"
 
-#: legacy/admin/modules/cookies/cookies.php:811
+#: legacy/admin/modules/cookies/cookies.php:877
 msgid "What happens after migration?"
 msgstr "Que se passe-t-il après la migration ?"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:393
+#: legacy/includes/class-cookie-law-info-cookieyes.php:408
 msgid "Invalid token format"
 msgstr "Format de jeton non valide"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:390
+#: legacy/includes/class-cookie-law-info-cookieyes.php:405
 msgid "Invalid json token"
 msgstr "Jeton json non valide"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:338
+#: legacy/includes/class-cookie-law-info-cookieyes.php:353
 msgid "Email has already verified"
 msgstr "Adresse e-mail déjà vérifiée"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:273
-#: legacy/includes/class-cookie-law-info-cookieyes.php:287
-#: legacy/includes/class-cookie-law-info-cookieyes.php:1071
-#: lite/admin/dist/js/index.js:82118
+#: legacy/includes/class-cookie-law-info-cookieyes.php:274
+#: legacy/includes/class-cookie-law-info-cookieyes.php:288
+#: legacy/includes/class-cookie-law-info-cookieyes.php:1086
+#: lite/admin/dist/js/index.js:82595
 msgid "Email"
 msgstr "Adresse e-mail"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:205
+#: legacy/includes/class-cookie-law-info-cookieyes.php:206
 msgid "Successfully deleted!"
 msgstr "Suppression réussie !"
 
-#: legacy/admin/modules/cookies/cookies.php:813
-msgid "You no longer need to manage static cookie categories. After the migration, new cookie categories (Necessary, Functional, Analytics, Performance, Advertisement, and Others) will be created automatically. Also, you can easily add custom cookie categories and edit/delete the existing categories including the custom categories."
-msgstr "Il n’est plus nécessaire de gérer les catégories statiques de cookies. Après la migration, de nouvelles catégories de cookies (Necessary, Functional, Analytics, Performance, Advertisement, and Others) seront créées automatiquement. De plus, vous pouvez facilement créer, éditer et supprimer des catégories de cookies personnalisées et/ou existantes."
-
-#: legacy/includes/class-cookie-law-info-cookieyes.php:792
+#: legacy/includes/class-cookie-law-info-cookieyes.php:807
 msgid "Could not identify the action"
 msgstr "Impossible d’identifier l’action"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:275
+#: legacy/admin/modules/cookies/cookies.php:879
+msgid "You no longer need to manage static cookie categories. After the migration, new cookie categories (Necessary, Functional, Analytics, Performance, Advertisement, and Others) will be created automatically. Also, you can easily add custom cookie categories and edit/delete the existing categories including the custom categories."
+msgstr "Il n’est plus nécessaire de gérer les catégories statiques de cookies. Après la migration, de nouvelles catégories de cookies (Necessary, Functional, Analytics, Performance, Advertisement, and Others) seront créées automatiquement. De plus, vous pouvez facilement créer, éditer et supprimer des catégories de cookies personnalisées et/ou existantes."
+
+#: legacy/includes/class-cookie-law-info-cookieyes.php:276
 msgid "Send password reset email"
 msgstr "Envoyer un e-mail de réinitialisation de mot de passe"
 
 #: legacy/admin/modules/cookie-scaner/cookie-scaner.php:443
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1214
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1239
 msgid "Connect & scan"
 msgstr "Se connecter et analyser"
 
-#: legacy/admin/modules/cookies/cookies.php:252
+#: legacy/admin/modules/cookies/cookies.php:258
 msgid "Sensitivity"
 msgstr "Sensibilité"
 
-#: legacy/admin/modules/cookies/cookies.php:663
-#: legacy/admin/modules/cookies/cookies.php:691
+#: legacy/admin/modules/cookies/cookies.php:687
+#: legacy/admin/modules/cookies/cookies.php:713
 msgid "Body scripts"
 msgstr "Scripts du corps"
 
@@ -468,11 +1404,11 @@ msgstr "Scripts du corps"
 msgid "Total URLs"
 msgstr "Nombre total d’URL"
 
-#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:209
+#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:210
 msgid "It might take a few minutes to a few hours to complete the scanning of your website. This depends on the number of pages to scan and the website speed. Once the scanning is complete, we will notify you by email."
 msgstr "L’analyse de votre site web peut durer de quelques minutes à quelques heures. Cela dépend du nombre de pages à analyser et de la vitesse du site. Une fois l’analyse terminée, nous vous en informerons par e-mail."
 
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1165
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1190
 msgid "Our cookie scanning solution lets you:"
 msgstr "Notre solution d’analyse des cookies vous permet de :"
 
@@ -546,7 +1482,7 @@ msgid "View scan result"
 msgstr "Voir le résultat de l’analyse"
 
 #: legacy/admin/modules/cookie-scaner/cookie-scaner.php:307
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1209
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1234
 msgid "Scan again"
 msgstr "Analyser à nouveau"
 
@@ -558,19 +1494,19 @@ msgstr "Analyse des pages en cours…"
 msgid "Scanning completed."
 msgstr "Analyse terminée."
 
-#: legacy/admin/modules/cookies/cookies.php:819
+#: legacy/admin/modules/cookies/cookies.php:885
 msgid "Migrate cookie categories"
 msgstr "Migrer les catégories de cookies"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:326
+#: legacy/includes/class-cookie-law-info-cookieyes.php:341
 msgid "A scanning is already in progress please try again after some time"
 msgstr "Une analyse est déjà en cours, veuillez essayez plus tard"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:323
+#: legacy/includes/class-cookie-law-info-cookieyes.php:338
 msgid "Your monthly scan limit is reached please try again later"
 msgstr "Votre limite mensuelle d’analyse est atteinte, veuillez essayer à nouveau ultérieurement"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:320
+#: legacy/includes/class-cookie-law-info-cookieyes.php:335
 msgid "Disconnected with cookieyes, please connect and scan again"
 msgstr "Déconnecté de CookieYes, veuillez vous connecter et analyser à nouveau"
 
@@ -578,32 +1514,32 @@ msgstr "Déconnecté de CookieYes, veuillez vous connecter et analyser à nouvea
 msgid "Sl.No:"
 msgstr "Numéro de série :"
 
-#: legacy/admin/modules/cookies/cookies.php:815
+#: legacy/admin/modules/cookies/cookies.php:881
 msgid "During the migration phase your existing cookie category translations will be lost. Hence we request you to add it manually soon after the migration. You can access the existing translations by navigating to the string translation settings of your translator plugin."
 msgstr "Pendant la migration, vos traductions existantes des catégories de cookies seront perdues. C’est pourquoi nous vous demandons de les ajouter manuellement après la fin de la migration. Vous pouvez accéder aux traductions existantes dans les réglages de traduction des chaînes de caractères de votre extension de traduction."
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:1075
+#: legacy/includes/class-cookie-law-info-cookieyes.php:1090
 msgid "If you did not get the email, click “Reset password” to create a new password."
 msgstr "Si vous ne recevez pas l’ e-mail, cliquez sur « Réinitialiser le mot de passe » pour créer un nouveau mot de passe."
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:1074
+#: legacy/includes/class-cookie-law-info-cookieyes.php:1089
 msgid "Please check if you have received an email with your password from CookieYes."
 msgstr "Veuillez vérifier si vous avez reçu un e-mail avec votre mot de passe CookieYes."
 
 #. translators: %s: user email address
-#: legacy/includes/class-cookie-law-info-cookieyes.php:1068
+#: legacy/includes/class-cookie-law-info-cookieyes.php:1083
 msgid "Looks like you already have an account with CookieYes for email id %s, please login to continue."
 msgstr "Il semble que vous ayez déjà un compte CookieYes avec l’e-mail %s, veuillez vous connecter pour continuer."
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:1012
+#: legacy/includes/class-cookie-law-info-cookieyes.php:1027
 msgid "If you didn't receive the email, click <a id='wt-cli-ckyes-email-resend-link' role='button'>here</a> to resend the verification email."
 msgstr "Si vous n’avez pas reçu l’e-mail, veuillez vérifier votre dossier indésirable ou cliquez <a id='wt-cli-ckyes-email-resend-link' role='button'>ici</a> pour envoyer un nouvel e-mail de confirmation."
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:907
+#: legacy/includes/class-cookie-law-info-cookieyes.php:922
 msgid "This action will clear all your website data from CookieYes. If you have multiple websites added to your CookieYes account, then only the data associated with this website get deleted. Otherwise, your entire account will be deleted."
 msgstr "Cette action va effacer toute les données de votre site web chez CookieYes. Si vous avez plusieurs sites web ajoutés à votre compte CookieYes, seules les données associées avec ce site web-ci seront effacées. Sinon, c’est tout votre compte qui sera supprimé."
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:332
+#: legacy/includes/class-cookie-law-info-cookieyes.php:347
 msgid "A password reset message has been sent to your email address. Click the link in the email to reset your password"
 msgstr "Un message de réinitialisation de mot de passe a été envoyé à votre adresse e-mail. Cliquez sur le lien dans cet e-mail pour réinitialiser votre mot de passe"
 
@@ -624,7 +1560,7 @@ msgstr "Impossible de récupérer les URL, veuillez réessayez"
 msgid "Cookie Scanner"
 msgstr "Analyse des cookies"
 
-#: legacy/admin/modules/cookies/cookies.php:810
+#: legacy/admin/modules/cookies/cookies.php:876
 msgid "Clicking “Migrate cookie categories” will auto migrate your existing cookie categories (Necessary and Non-necessary) to our new Cookie Category taxonomy. This action is required to enable the cookie scanner."
 msgstr "Cliquer sur « Migrer les catégories de cookies » migrera automatiquement vos catégories de cookies existantes (nécessaire et non nécessaire) vers les nouvelles catégories de cookies. Cette opération est nécessaire pour pouvoir utiliser l’outil d’analyse des cookies."
 
@@ -632,20 +1568,20 @@ msgstr "Cliquer sur « Migrer les catégories de cookies » migrera automatiqu
 msgid "Scanned"
 msgstr "Analysés"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:1025
+#: legacy/includes/class-cookie-law-info-cookieyes.php:1040
 msgid "Pending email verification!"
 msgstr "Confirmation de votre e-mail en attente !"
 
 #. translators: %s: user email.
-#: legacy/includes/class-cookie-law-info-cookieyes.php:1007
+#: legacy/includes/class-cookie-law-info-cookieyes.php:1022
 msgid "We've sent an account verification link to the email address %s. Please click on the link given in email to verify your account with CookieYes."
 msgstr "Nous vous avons envoyé un e-mail contenant un lien pour vérifier votre identité à l’adresse e-mail %s. Veuillez cliquer sur ce lien pour confirmer la création de votre compte CookieYes."
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:317
+#: legacy/includes/class-cookie-law-info-cookieyes.php:332
 msgid "License is not activated, please activate your license and try again"
 msgstr "La licence n’est pas activée, veuillez activez votre licence et réessayez"
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:285
+#: legacy/includes/class-cookie-law-info-cookieyes.php:286
 msgid "Enter your email to create an account with CookieYes. By clicking “Connect”, your CookieYes account will be created automatically and you can start scanning your website for cookies right away!"
 msgstr "Saisissez votre adresse e-mail pour créer un compte CookieYes. En cliquant « Connexion », votre compte CookieYes sera créé automatiquement et vous pourrez directement démarrer l’analyse des cookies pour votre site !"
 
@@ -653,24 +1589,24 @@ msgstr "Saisissez votre adresse e-mail pour créer un compte CookieYes. En cliqu
 msgid "Term meta cannot be added to terms that are shared between taxonomies."
 msgstr "Les méta de termes ne peuvent pas être ajoutées à des termes partagés entre plusieurs taxonomies."
 
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1164
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1189
 msgid "Your website needs to obtain prior consent from your users before setting any cookies other than those required for the proper functioning of your website. Therefore, you need to identify and keep track of all the cookies used on your website."
 msgstr "Votre site doit recueillir un consentement préalable de vos utilisateurs et utilisatrices avant de déposer des cookies autres que ceux nécessaires à son bon fonctionnement. Vous devez donc tenir une liste des cookies utilisés sur votre site."
 
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1169
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1194
 msgid "Determine whether you need to comply with the data protection laws governing cookies. Eg:- EU’s GDPR, ePrivacy Directive (EU Cookie Law), California’s CCPA, etc."
 msgstr "Déterminer si vous devez vous conformer aux lois sur la protection des données régissant les cookies. Ex : RGPD de l’UE, la directive ePrivacy (loi sur les cookies de l’UE), CCPA de Californie, etc."
 
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1168
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1193
 msgid "Identify what personal data they collect and what are the other purposes they serve."
 msgstr "Identifier quelles données personnelles ils collectent et quels autres rôles ils jouent."
 
-#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1167
+#: legacy/admin/modules/cookie-scaner/cookie-scaner.php:1192
 msgid "Discover the first-party and third-party cookies that are being used on your website ( Limited upto 100 pages )."
 msgstr "Découvrir les cookies natifs et les cookies tiers utilisés sur votre site (limité à 100 pages)."
 
-#: legacy/admin/modules/cookies/cookies.php:656
-#: legacy/admin/modules/cookies/cookies.php:679
+#: legacy/admin/modules/cookies/cookies.php:680
+#: legacy/admin/modules/cookies/cookies.php:704
 msgid "Head scripts"
 msgstr "Scripts de l’en-tête (header)"
 
@@ -684,10 +1620,18 @@ msgstr "Enregistrer & appliquer"
 msgid "Clicking “Connect & scan” will let you connect with a free <a href=\"%1$s\" target=\"_blank\">CookieYes</a> account and initiate scanning of your website for cookies. These cookies along with their description will be listed under the cookie declaration popup. By continuing, you agree to CookieYes's <a href=\"%2$s\" target=\"_blank\">Privacy Policy</a> & <a href=\"%3$s\" target=\"_blank\">Terms of service</a>."
 msgstr "Cliquer sur « Se connecter et analyser » va vous connecter à un compte gratuit <a href=\"%1$s\" target=\"_blank\">CookieYes</a> et démarrer une analyse des cookies de votre site web. Ces cookies et leur description seront listés sur la fenêtre surgissante de déclaration des cookies. En continuant, vous adhérez aux politiques suivantes de CookieYes : <a href=\"%2$s\" target=\"_blank\">Politique de confidentialité</a> et <a href=\"%3$s\" target=\"_blank\">Conditions d’utilisation</a>."
 
-#: legacy/includes/class-cookie-law-info-cookieyes.php:156
-#: legacy/includes/class-cookie-law-info-cookieyes.php:204
+#: legacy/includes/class-cookie-law-info-cookieyes.php:157
+#: legacy/includes/class-cookie-law-info-cookieyes.php:205
 msgid "Invalid request"
 msgstr "Requête invalide"
+
+#: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:392
+msgid "Abort successful"
+msgstr "Interruption réussie"
+
+#: legacy/includes/class-cookie-law-info-cookieyes.php:350
+msgid "A email verification link has been sent to your email address. Click the link in the email to verify your account"
+msgstr "Un lien de vérification a été envoyé à votre adresse e-mail. Cliquez sur le lien dans l’e-mail pour vérifier votre compte"
 
 #: legacy/admin/modules/uninstall-feedback/uninstall-feedback.php:167
 #: lite/admin/modules/uninstall-feedback/class-uninstall-feedback.php:254
@@ -714,10 +1658,10 @@ msgstr "Nous ne collectons aucune donnée personnelle lorsque vous envoyez ce fo
 #: legacy/admin/modules/cookies/views/necessary-settings.php:36
 #: legacy/admin/modules/cookies/views/non-necessary-settings.php:50
 #: legacy/admin/partials/cookie-law-info-privacy_overview.php:34
-#: lite/admin/dist/js/index.js:75959 lite/admin/dist/js/index.js:76089
-#: lite/admin/dist/js/index.js:77055 lite/admin/dist/js/index.js:83773
-#: lite/admin/dist/js/index.js:83871 lite/admin/dist/js/index.js:84296
-#: lite/admin/dist/js/index.js:84581
+#: lite/admin/dist/js/index.js:76388 lite/admin/dist/js/index.js:76518
+#: lite/admin/dist/js/index.js:77484 lite/admin/dist/js/index.js:84250
+#: lite/admin/dist/js/index.js:84348 lite/admin/dist/js/index.js:84773
+#: lite/admin/dist/js/index.js:85058
 msgid "Title"
 msgstr "Titre"
 
@@ -726,12 +1670,12 @@ msgid "Cookie bar is currently inactive"
 msgstr "La barre de cookie est actuellement inactive"
 
 #: legacy/public/modules/script-blocker/views/settings.php:201
-#: lite/admin/dist/js/index.js:65926
+#: lite/admin/dist/js/index.js:65964
 msgid "Inactive"
 msgstr "Inactif"
 
 #: legacy/public/modules/script-blocker/views/settings.php:164
-#: lite/admin/dist/js/index.js:69436
+#: lite/admin/dist/js/index.js:69865
 msgid "Name"
 msgstr "Références"
 
@@ -763,7 +1707,7 @@ msgstr "Statut mis à jour"
 
 #: legacy/includes/class-cookie-law-info-review-request.php:65
 #: lite/admin/modules/review-feedback/class-review-feedback.php:100
-#: lite/admin/dist/js/index.js:66793
+#: lite/admin/dist/js/index.js:67330
 msgid "Review now"
 msgstr "Noter maintenant"
 
@@ -807,6 +1751,11 @@ msgstr "Activé : les extensions seront bloquées par défaut jusqu’à obtent
 msgid "Below is the list of plugins currently supported for auto blocking. Plugins marked inactive are either not installed or activated on your website. Enabled plugins will be blocked by default on the front-end of your website prior to obtaining user consent and rendered respectively based on consent. <a href=\"%s\" target=\"_blank\">Read more.</a>"
 msgstr "La liste des extensions supportées pour la fonctionnalité de blocage automatique se trouve ci-dessous. Les extensions marquées inactives sont soit non installées soit inactives sur votre site. Les extensions actives seront bloquées par défaut sur l’interface de votre site jusqu’à obtenir le consentement de l’utilisateur ou de l’utilisatrice et traitées en fonction de ce consentement. <a href=\"%s\" target=\"_blank\">En savoir plus.</a>"
 
+#. translators: %1$s: opening bold tag, %2$s: closing bold tag
+#: legacy/includes/class-cookie-law-info-review-request.php:60
+msgid "Hey, we at %1$sCookieYes%2$s would like to thank you for using our plugin. We would really appreciate if you could take a moment to drop a quick review that will inspire us to keep going."
+msgstr "Bonjour, l’équipe %1$sCookieYes%2$s vous remercie d’utiliser notre extension. Nous vous serions très reconnaissants de prendre un moment pour laisser un avis rapide, qui nous encouragera à continuer."
+
 #: legacy/admin/modules/uninstall-feedback/uninstall-feedback.php:177
 msgid "I rather wouldn't say"
 msgstr "Je préfère ne pas le dire"
@@ -815,11 +1764,6 @@ msgstr "Je préfère ne pas le dire"
 #: lite/admin/modules/uninstall-feedback/class-uninstall-feedback.php:259
 msgid "Submit & Deactivate"
 msgstr "Envoyer & désactiver"
-
-#: legacy/admin/modules/uninstall-feedback/uninstall-feedback.php:174
-#: lite/admin/modules/uninstall-feedback/class-uninstall-feedback.php:263
-msgid "Go to support"
-msgstr "Aller à l’aide"
 
 #: legacy/admin/modules/uninstall-feedback/uninstall-feedback.php:136
 msgid "If you have a moment, please let us know why you are deactivating:"
@@ -853,7 +1797,7 @@ msgid "Show cookie bar as"
 msgstr "Afficher la barre de cookie en tant que"
 
 #: legacy/admin/views/admin-settings-buttons.php:353
-#: lite/admin/dist/js/index.js:77107 lite/admin/dist/js/index.js:84648
+#: lite/admin/dist/js/index.js:77536 lite/admin/dist/js/index.js:85125
 msgid "Checkbox"
 msgstr "Case à cocher"
 
@@ -877,16 +1821,16 @@ msgstr "CCPA & RGPD"
 msgid "CCPA"
 msgstr "CCPA"
 
-#: legacy/public/modules/shortcode/shortcode.php:514
+#: legacy/public/modules/shortcode/shortcode.php:519
 msgid "Close the cookie bar"
 msgstr "Fermer la barre de cookie"
 
-#: legacy/public/modules/shortcode/shortcode.php:514
+#: legacy/public/modules/shortcode/shortcode.php:519
 msgid "Close and Accept"
 msgstr "Fermer et Accepter"
 
-#: legacy/admin/modules/ccpa/ccpa.php:149 lite/admin/dist/js/index.js:82473
-#: lite/admin/dist/js/index.js:82536
+#: legacy/admin/modules/ccpa/ccpa.php:149 lite/admin/dist/js/index.js:82950
+#: lite/admin/dist/js/index.js:83013
 msgid "GDPR"
 msgstr "RGPD"
 
@@ -897,10 +1841,10 @@ msgstr "Sélectionner le type de loi"
 #: legacy/admin/modules/ccpa/ccpa.php:105
 #: legacy/admin/modules/cookie-scaner/cookie-scaner.php:317
 #: legacy/admin/modules/uninstall-feedback/uninstall-feedback.php:176
-#: lite/admin/dist/js/index.js:67945 lite/admin/dist/js/index.js:68091
-#: lite/admin/dist/js/index.js:68544 lite/admin/dist/js/index.js:69405
-#: lite/admin/dist/js/index.js:69480 lite/admin/dist/js/index.js:69492
-#: lite/admin/dist/js/index.js:80557 lite/admin/dist/js/index.js:82148
+#: lite/admin/dist/js/index.js:68374 lite/admin/dist/js/index.js:68520
+#: lite/admin/dist/js/index.js:68973 lite/admin/dist/js/index.js:69834
+#: lite/admin/dist/js/index.js:69909 lite/admin/dist/js/index.js:69921
+#: lite/admin/dist/js/index.js:80995 lite/admin/dist/js/index.js:82625
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -928,9 +1872,13 @@ msgstr "Le droit de refus dans le California Consumer Privacy Act donne aux cons
 msgid "Enable cookie bar"
 msgstr "Activer la barre de cookie"
 
+#: legacy/admin/views/admin-settings-buttons.php:354
+msgid "The shortcode will be represented as a link wherever used."
+msgstr "Le code court sera affiché sous forme de lien partout où il est utilisé."
+
 #: legacy/admin/partials/wt-cli-update-modals.php:36
 #: legacy/public/views/cookie-law-info_bar.php:34
-#: lite/admin/dist/js/index.js:30821 lite/admin/dist/js/index.js:66904
+#: lite/admin/dist/js/index.js:32815
 msgid "Close"
 msgstr "Fermer"
 
@@ -938,8 +1886,8 @@ msgstr "Fermer"
 msgid "Default state"
 msgstr "État par défaut"
 
-#: legacy/admin/modules/cookies/cookies.php:603
-#: legacy/admin/modules/cookies/cookies.php:629
+#: legacy/admin/modules/cookies/cookies.php:620
+#: legacy/admin/modules/cookies/cookies.php:646
 #: legacy/admin/modules/cookies/views/non-necessary-settings.php:44
 msgid "If you enable this option, the category toggle button will be in the active state for cookie consent."
 msgstr "Si vous activez cette option, le bouton pour permuter la catégorie sera à l’état actif pour l’autorisation de cookie."
@@ -992,31 +1940,31 @@ msgstr "Sans Serif"
 msgid "Default theme font"
 msgstr "Police par défaut du thème"
 
-#: legacy/admin/modules/cookies/cookies.php:180
+#: legacy/admin/modules/cookies/cookies.php:186
 msgid "Cookie Type"
 msgstr "Type de cookie"
 
-#: legacy/admin/modules/cookies/cookies.php:404
-#: legacy/admin/modules/cookies/cookies.php:405
+#: legacy/admin/modules/cookies/cookies.php:421
+#: legacy/admin/modules/cookies/cookies.php:422
 #: legacy/public/modules/script-blocker/views/settings.php:200
 msgid "Non-necessary"
 msgstr "Non nécessaire"
 
-#: legacy/admin/modules/cookies/cookies.php:412
-#: legacy/admin/modules/cookies/cookies.php:413
-#: lite/admin/dist/js/index.js:67971 lite/admin/dist/js/index.js:79920
+#: legacy/admin/modules/cookies/cookies.php:429
+#: legacy/admin/modules/cookies/cookies.php:430
+#: lite/admin/dist/js/index.js:68400 lite/admin/dist/js/index.js:80358
 msgid "Necessary"
 msgstr "Nécessaire"
 
-#: legacy/admin/modules/cookies/cookies.php:602
-#: legacy/admin/modules/cookies/cookies.php:628
+#: legacy/admin/modules/cookies/cookies.php:619
+#: legacy/admin/modules/cookies/cookies.php:645
 #: legacy/admin/modules/cookies/views/non-necessary-settings.php:42
 #: legacy/public/views/cookie-law-info_popup_content.php:12
 msgid "Disabled"
 msgstr "Désactivé"
 
-#: legacy/admin/modules/cookies/cookies.php:601
-#: legacy/admin/modules/cookies/cookies.php:627
+#: legacy/admin/modules/cookies/cookies.php:618
+#: legacy/admin/modules/cookies/cookies.php:644
 #: legacy/admin/modules/cookies/views/non-necessary-settings.php:41
 #: legacy/public/modules/script-blocker/views/settings.php:165
 #: legacy/public/views/cookie-law-info_popup_content.php:11
@@ -1056,7 +2004,7 @@ msgstr "Réglages des cookies nécessaires"
 msgid "Save Settings"
 msgstr "Enregistrer les réglages"
 
-#: legacy/admin/modules/cookies/cookies.php:182
+#: legacy/admin/modules/cookies/cookies.php:188
 msgid "Cookie Sensitivity"
 msgstr "Sensibilité du cookie"
 
@@ -1111,7 +2059,7 @@ msgid "Click"
 msgstr "Cliquez"
 
 #: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:28
-#: lite/admin/dist/js/index.js:79981 lite/admin/dist/js/index.js:80246
+#: lite/admin/dist/js/index.js:80419 lite/admin/dist/js/index.js:80684
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -1190,6 +2138,10 @@ msgstr "Votre état actuel :"
 msgid "Heading"
 msgstr "Titre"
 
+#: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:72
+msgid "Enabling this option will help us spread the word by placing a credit to CookieYes at the very end of the Cookie Policy page."
+msgstr "Activer cette option nous aide à faire connaître CookieYes en ajoutant une mention de CookieYes tout en bas de la page de politique de cookies."
+
 #: legacy/admin/views/admin-settings-messagebar.php:193
 msgid "Top Right"
 msgstr "En haut à droite"
@@ -1207,7 +2159,7 @@ msgid "Bottom Right"
 msgstr "En bas à droite"
 
 #: legacy/admin/views/admin-settings-messagebar.php:73
-#: lite/admin/dist/js/index.js:76373 lite/admin/dist/js/index.js:85031
+#: lite/admin/dist/js/index.js:76802 lite/admin/dist/js/index.js:85508
 msgid "Position"
 msgstr "Position"
 
@@ -1216,12 +2168,12 @@ msgid "Widget"
 msgstr "Widget"
 
 #: legacy/admin/views/admin-settings-messagebar.php:68
-#: lite/admin/dist/js/index.js:82207
+#: lite/admin/dist/js/index.js:82684
 msgid "Popup"
 msgstr "Fenêtre surgissante"
 
 #: legacy/admin/views/admin-settings-messagebar.php:67
-#: lite/admin/dist/js/index.js:82206
+#: lite/admin/dist/js/index.js:82683
 msgid "Banner"
 msgstr "Bannière"
 
@@ -1309,7 +2261,7 @@ msgstr "Oui"
 #: legacy/admin/views/admin-settings-buttons.php:279
 #: legacy/admin/views/admin-settings-buttons.php:286
 #: legacy/admin/views/admin-settings-buttons.php:412
-#: lite/admin/dist/js/index.js:76011 lite/admin/dist/js/index.js:84015
+#: lite/admin/dist/js/index.js:76440 lite/admin/dist/js/index.js:84492
 msgid "URL"
 msgstr "URL"
 
@@ -1322,7 +2274,7 @@ msgid "Background colour"
 msgstr "Couleur d’arrière-plan"
 
 #: legacy/admin/class-cookie-law-info-admin.php:269
-#: lite/admin/class-admin.php:925 lite/admin/dist/js/index.js:65357
+#: lite/admin/class-admin.php:933 lite/admin/dist/js/index.js:65383
 msgid "Support"
 msgstr "Support"
 
@@ -1372,9 +2324,9 @@ msgstr "Couleur du texte"
 #: legacy/admin/views/admin-settings-buttons.php:190
 #: legacy/admin/views/admin-settings-buttons.php:246
 #: legacy/admin/views/admin-settings-buttons.php:374
-#: lite/admin/dist/js/index.js:75534 lite/admin/dist/js/index.js:76530
-#: lite/admin/dist/js/index.js:77187 lite/admin/dist/js/index.js:84725
-#: lite/admin/dist/js/index.js:85274
+#: lite/admin/dist/js/index.js:75963 lite/admin/dist/js/index.js:76959
+#: lite/admin/dist/js/index.js:77616 lite/admin/dist/js/index.js:85202
+#: lite/admin/dist/js/index.js:85751
 msgid "Text"
 msgstr "Texte"
 
@@ -1470,7 +2422,7 @@ msgstr "Voici le lien « en savoir plus » que vous personnalisez ci-dessus."
 
 #: legacy/admin/partials/cookie-law-info-admin_settings.php:72
 #: legacy/admin/views/admin-settings-general.php:9
-#: lite/admin/dist/js/index.js:82156
+#: lite/admin/dist/js/index.js:82633
 msgid "General"
 msgstr "Général"
 
@@ -1508,31 +2460,31 @@ msgstr "Recharger la page au clic sur le bouton de consentement"
 
 #: legacy/admin/modules/cli-policy-generator/views/policy-generator.php:56
 #: legacy/admin/modules/cookie-scaner/views/scan-results.php:74
-#: legacy/admin/modules/cookies/cookies.php:254
+#: legacy/admin/modules/cookies/cookies.php:260
 #: legacy/admin/modules/cookies/views/necessary-settings.php:42
 #: legacy/admin/modules/cookies/views/non-necessary-settings.php:56
 #: legacy/public/modules/script-blocker/views/settings.php:169
-#: legacy/public/modules/shortcode/shortcode.php:239
-#: lite/admin/dist/js/index.js:68622 lite/admin/dist/js/index.js:69335
-#: lite/admin/dist/js/index.js:69457
+#: legacy/public/modules/shortcode/shortcode.php:244
+#: lite/admin/dist/js/index.js:69051 lite/admin/dist/js/index.js:69764
+#: lite/admin/dist/js/index.js:69886
 msgid "Description"
 msgstr "Description"
 
 #: legacy/admin/modules/cookie-scaner/views/scan-results.php:72
-#: legacy/admin/modules/cookies/cookies.php:251
-#: legacy/public/modules/shortcode/shortcode.php:236
-#: lite/admin/dist/js/index.js:68618 lite/admin/dist/js/index.js:69293
+#: legacy/admin/modules/cookies/cookies.php:257
+#: legacy/public/modules/shortcode/shortcode.php:241
+#: lite/admin/dist/js/index.js:69047 lite/admin/dist/js/index.js:69722
 msgid "Duration"
 msgstr "Durée"
 
-#: legacy/admin/modules/cookies/cookies.php:249
-#: legacy/public/modules/shortcode/shortcode.php:233
+#: legacy/admin/modules/cookies/cookies.php:255
+#: legacy/public/modules/shortcode/shortcode.php:238
 msgid "Type"
 msgstr "Type"
 
 #: legacy/admin/modules/cookies/cookies.php:121
-#: legacy/public/modules/shortcode/shortcode.php:230
-#: lite/admin/dist/js/index.js:68614
+#: legacy/public/modules/shortcode/shortcode.php:235
+#: lite/admin/dist/js/index.js:69043
 msgid "Cookie"
 msgstr "Cookie"
 
@@ -1549,8 +2501,8 @@ msgid "Add New Cookie Type"
 msgstr "Ajouter un nouveau type de Cookie"
 
 #: legacy/admin/modules/cookies/cookies.php:120
-#: lite/admin/dist/js/index.js:69186 lite/admin/dist/js/index.js:76192
-#: lite/admin/dist/js/index.js:78978 lite/admin/dist/js/index.js:84850
+#: lite/admin/dist/js/index.js:69615 lite/admin/dist/js/index.js:76621
+#: lite/admin/dist/js/index.js:79416 lite/admin/dist/js/index.js:85327
 msgid "Cookie List"
 msgstr "Liste des Cookies"
 
@@ -1582,22 +2534,22 @@ msgid "Font"
 msgstr "Police"
 
 #: legacy/admin/views/admin-settings-messagebar.php:25
-#: lite/admin/dist/js/index.js:75971 lite/admin/dist/js/index.js:83817
-#: lite/admin/dist/js/index.js:83880
+#: lite/admin/dist/js/index.js:76400 lite/admin/dist/js/index.js:84294
+#: lite/admin/dist/js/index.js:84357
 msgid "Message"
 msgstr "Message"
 
 #: legacy/admin/views/admin-settings-messagebar.php:77
 #: legacy/admin/views/admin-settings-messagebar.php:175
-#: lite/admin/dist/js/index.js:76401 lite/admin/dist/js/index.js:82316
-#: lite/admin/dist/js/index.js:85065
+#: lite/admin/dist/js/index.js:76830 lite/admin/dist/js/index.js:82793
+#: lite/admin/dist/js/index.js:85542
 msgid "Left"
 msgstr "Gauche"
 
 #: legacy/admin/views/admin-settings-messagebar.php:78
 #: legacy/admin/views/admin-settings-messagebar.php:174
-#: lite/admin/dist/js/index.js:76418 lite/admin/dist/js/index.js:82317
-#: lite/admin/dist/js/index.js:85082
+#: lite/admin/dist/js/index.js:76847 lite/admin/dist/js/index.js:82794
+#: lite/admin/dist/js/index.js:85559
 msgid "Right"
 msgstr "Droite"
 
@@ -1624,13 +2576,13 @@ msgstr "Au masquage"
 #: legacy/admin/class-cookie-law-info-admin.php:193
 #: legacy/admin/class-cookie-law-info-admin.php:268
 #: legacy/admin/partials/cookie-law-info-admin_settings.php:33
-#: lite/admin/class-admin.php:926
+#: lite/admin/class-admin.php:934
 msgid "Settings"
 msgstr "Réglages"
 
 #: legacy/admin/class-cookie-law-info-admin.php:262
 #: legacy/admin/class-cookie-law-info-admin.php:301
-#: legacy/admin/modules/cookies/cookies.php:787
+#: legacy/admin/modules/cookies/cookies.php:853
 msgid "Settings Updated."
 msgstr "Réglages mis à jour."
 
@@ -1643,7 +2595,7 @@ msgstr "Une manière simple de montrer que votre site se rend conforme à la loi
 msgid "GDPR Cookie Consent"
 msgstr "GDPR Cookie Consent"
 
-#: legacy/admin/modules/cookies/cookies.php:201
+#: legacy/admin/modules/cookies/cookies.php:207
 msgid "Cookie Type: (persistent, session, third party )"
 msgstr "Type de cookie : (persistant, session, tierce partie)"
 
@@ -1683,7 +2635,7 @@ msgstr "Réglages de cookies non indispensables"
 msgid "Enable Non-necessary Cookie"
 msgstr "Activer les cookies non indispensables"
 
-#: legacy/admin/modules/cookies/cookies.php:224
+#: legacy/admin/modules/cookies/cookies.php:230
 msgid "Cookie Sensitivity: ( necessary , non-necessary )"
 msgstr "Sensibilité du cookie : (nécessaire, non indipensables)"
 
@@ -1740,10 +2692,6 @@ msgstr "Animer"
 msgid "Footer"
 msgstr "Pied de page"
 
-#: legacy/admin/views/admin-settings-messagebar.php:97
-msgid "Header"
-msgstr "En-tête"
-
 #: legacy/admin/views/admin-settings-general.php:69
 msgid "Reload after \"scroll accept\" event?"
 msgstr "Recharger après l’événement d’acceptation lié au défilement ?"
@@ -1757,10 +2705,10 @@ msgstr "Millièmes de secondes avant le masquage"
 #: legacy/admin/modules/cli-policy-generator/classes/class-policy-generator-ajax.php:19
 #: legacy/admin/modules/cookie-scaner/classes/class-cookie-law-info-cookie-scanner-ajax.php:24
 #: legacy/admin/modules/cookie-scaner/cookie-scaner.php:282
-#: legacy/admin/modules/cookies/cookies.php:738
-#: legacy/admin/modules/cookies/cookies.php:751
+#: legacy/admin/modules/cookies/cookies.php:798
+#: legacy/admin/modules/cookies/cookies.php:811
 #: legacy/includes/class-cookie-law-info-cookieyes.php:126
-#: legacy/includes/class-cookie-law-info-cookieyes.php:922
+#: legacy/includes/class-cookie-law-info-cookieyes.php:937
 #: legacy/public/modules/script-blocker/script-blocker.php:180
 #: legacy/public/modules/script-blocker/script-blocker.php:221
 #: legacy/public/modules/script-blocker/script-blocker.php:356
@@ -1776,13 +2724,13 @@ msgstr "Ouvrir l’URL dans une nouvelle fenêtre ?"
 msgid "Specify milliseconds (not seconds)"
 msgstr "Spécifiez en millisecondes (et non en secondes)"
 
-#: legacy/admin/modules/cookies/cookies.php:179
-#: legacy/admin/modules/cookies/cookies.php:190
-#: lite/admin/dist/js/index.js:69261
+#: legacy/admin/modules/cookies/cookies.php:185
+#: legacy/admin/modules/cookies/cookies.php:196
+#: lite/admin/dist/js/index.js:69690
 msgid "Cookie ID"
 msgstr "ID du cookie :"
 
-#: legacy/admin/modules/cookies/cookies.php:181
+#: legacy/admin/modules/cookies/cookies.php:187
 msgid "Cookie Duration"
 msgstr "Durée du cookie :"
 
@@ -1798,3 +2746,7 @@ msgstr "Aucun résultat"
 #: legacy/admin/views/admin-settings-messagebar.php:138
 msgid "Sticky"
 msgstr "Épinglé"
+
+#: legacy/admin/views/admin-settings-messagebar.php:97
+msgid "Header"
+msgstr "Entête"
